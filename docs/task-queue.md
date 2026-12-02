@@ -204,7 +204,7 @@ _Last updated: 2026-12-02T04-35Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
-- 2026-12-02T04-35Z - Item 60 fixed (0.34.0): the installers' initrd emergency shell is reachable on the console without a password (R-A4; design §7.8.3, v0.45; user: no site override).
+- 2026-12-02T04-35Z - Item 60 fixed (0.34.0), merged in trbarbour/NixOS-boot-image#366 (CI green, Codex clean): the installers' initrd emergency shell is reachable on the console without a password (R-A4; design §7.8.3, v0.45; user: no site override).
   - Found: the ISO already had it (nixpkgs' installation-CD profile, initrd `/etc/shadow` `root::`); the SD installer was locked (`root:*`), as on the CM4 (#364).
   - Fix: `boot.initrd.systemd.emergencyAccess = true` in the installer module.
   - Tests first:
