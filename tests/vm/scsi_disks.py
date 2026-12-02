@@ -26,7 +26,7 @@ from __future__ import annotations
 import enum
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Union
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 SSD_ROTATION_RATE = 1
 HDD_ROTATION_RATE = 7200
@@ -106,6 +106,20 @@ def scsi_hd_properties(disk: ScsiDisk, *, index: int, drive: str) -> Dict[str, U
         properties["product"] = disk.model
     properties.update({"serial": disk.serial, "scsi-id": index, "id": scsi_device_id(index)})
     return properties
+
+
+def accelerators_for(disks: Sequence[ScsiDisk], default: Tuple[str, ...]) -> Tuple[str, ...]:
+    """The QEMU accelerators for a VM with ``disks``: TCG only when one is
+    behind the LSI HBA, else ``default``.
+
+    With mptsas1068 and KVM the x86 boot stalled right after the initrd
+    loaded, with no further serial output (CI run 46887553410, 2026-12-02);
+    the same test passed under TCG (local run, 2026-12-02T13:43Z).  Task
+    queue item 18."""
+
+    if any(disk.bus is Bus.MPTSAS for disk in disks):
+        return ("tcg",)
+    return default
 
 
 def scsi_disk_args(disks: Sequence[ScsiDisk]) -> List[str]:

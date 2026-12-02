@@ -6,6 +6,7 @@ helpers, SSH key generation, and storage for common constants.
 """
 
 from __future__ import annotations
+import dataclasses
 import datetime
 import importlib.util
 import json
@@ -27,7 +28,7 @@ from tests.root_password_data import TEST_ROOT_PASSWORD_HASH
 from tests.vm.boot_medium import UsbStick, make_usb_stick
 from tests.vm.machines import KVM_THEN_TCG, Machine, x86_machine
 from tests.vm.qmp import allocate_qmp_socket_path
-from tests.vm.scsi_disks import Bus, ScsiDisk, scsi_disk_args
+from tests.vm.scsi_disks import Bus, ScsiDisk, accelerators_for, scsi_disk_args
 from tests.vm.metadata import (
     append_run_ledger_entry,
     record_run_timings,
@@ -573,6 +574,9 @@ def _launch_boot_image_vm(
         started_at=datetime.datetime.now(datetime.timezone.utc),
     )
 
+    machine = dataclasses.replace(
+        machine, accelerators=accelerators_for(scsi_disks, machine.accelerators)
+    )
     cmd = qemu_base_command(machine)
     if vm_disk_image is not None:
         cmd.extend(["-drive", f"file={vm_disk_image},if=virtio,format=raw"])

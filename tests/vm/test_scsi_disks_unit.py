@@ -83,3 +83,20 @@ def test_mptsas_disks_attach_to_an_lsi_sas1068(tmp_path: Path) -> None:
         in args
     )
     assert f"file={tmp_path / 'hba.img'},if=none,id=sasdisk0,format=raw" in args
+
+
+def test_an_lsi_hba_runs_on_tcg(tmp_path: Path) -> None:
+    """Item 18: with QEMU's mptsas1068 and KVM, the x86 boot stalled right
+    after the initrd loaded (CI run 46887553410, 2026-12-02); the same test
+    passes under TCG (local, 2026-12-02T13:43Z).  A VM with an LSI HBA runs
+    on TCG; every other keeps the machine's own accelerators."""
+
+    from tests.vm.machines import KVM_THEN_TCG, TCG_ONLY
+    from tests.vm.scsi_disks import accelerators_for
+
+    plain = [ScsiDisk(tmp_path / "ssd.img", rotational=False, serial="ssd")]
+    hba = plain + [ScsiDisk(tmp_path / "hdd.img", rotational=True, serial="hbahdd", bus=Bus.MPTSAS)]
+    assert accelerators_for(plain, KVM_THEN_TCG) == KVM_THEN_TCG
+    assert accelerators_for([], KVM_THEN_TCG) == KVM_THEN_TCG
+    assert accelerators_for(hba, KVM_THEN_TCG) == TCG_ONLY
+    assert accelerators_for(plain, TCG_ONLY) == TCG_ONLY
