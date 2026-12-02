@@ -508,6 +508,24 @@ def _low_space_handler(vm: Any, child: Any, log: Callable[[str], None]) -> Calla
     return on_low
 
 
+def qemu_base_command(machine: Machine) -> List[str]:
+    """QEMU with the machine, 2 GiB, 2 CPUs, no display, serial on stdio."""
+
+    return [
+        machine.executable,
+        "-m",
+        "2048",
+        "-smp",
+        "2",
+        "-display",
+        "none",
+        "-no-reboot",
+        "-serial",
+        "stdio",
+        *machine.platform_args,
+    ]
+
+
 def _launch_boot_image_vm(
     *,
     _pexpect: ModuleType,
@@ -544,19 +562,7 @@ def _launch_boot_image_vm(
         started_at=datetime.datetime.now(datetime.timezone.utc),
     )
 
-    cmd = [
-        machine.executable,
-        "-m",
-        "2048",
-        "-smp",
-        "2",
-        "-display",
-        "none",
-        "-no-reboot",
-        "-serial",
-        "stdio",
-        *machine.platform_args,
-    ]
+    cmd = qemu_base_command(machine)
     if vm_disk_image is not None:
         cmd.extend(["-drive", f"file={vm_disk_image},if=virtio,format=raw"])
     cmd.extend(scsi_disk_args(scsi_disks))
@@ -1040,6 +1046,7 @@ __all__ = [
     "_require_executable",
     "_launch_boot_image_vm",
     "allocate_ssh_forward_port",
+    "qemu_base_command",
     "boot_image_build",
     "boot_image_iso",
     "boot_ssh_key_pair",

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Optional, Sequence, Tuple
 
 from tests.vm.boot_medium import UsbStick, boot_medium_args
 
@@ -42,9 +42,12 @@ class Aarch64System:
     def kernel_params(self) -> str:
         return (self.toplevel / "kernel-params").read_text(encoding="utf-8").strip()
 
-    def kernel_command_line(self) -> str:
+    def kernel_command_line(self, extra: Sequence[str] = ()) -> str:
+        """The image's parameters, its init, the test-only ones, then ``extra``
+        (last, so that e.g. ``rd.systemd.unit=`` wins; item 60)."""
+
         return " ".join(
-            [self.kernel_params, f"init={self.toplevel}/init", *AARCH64_TEST_KERNEL_PARAMS]
+            [self.kernel_params, f"init={self.toplevel}/init", *AARCH64_TEST_KERNEL_PARAMS, *extra]
         )
 
 
@@ -58,7 +61,13 @@ def x86_machine(
     )
 
 
-def aarch64_machine(executable: str, system: Aarch64System, sd_card: Path) -> Machine:
+def aarch64_machine(
+    executable: str,
+    system: Aarch64System,
+    sd_card: Path,
+    *,
+    extra_kernel_params: Sequence[str] = (),
+) -> Machine:
     """``virt`` with the SD card as the first virtio disk (``/dev/vda``)."""
 
     return Machine(
@@ -68,7 +77,7 @@ def aarch64_machine(executable: str, system: Aarch64System, sd_card: Path) -> Ma
             "-cpu", "cortex-a72",
             "-kernel", str(system.toplevel / "kernel"),
             "-initrd", str(system.toplevel / "initrd"),
-            "-append", system.kernel_command_line(),
+            "-append", system.kernel_command_line(extra_kernel_params),
             "-drive", f"file={sd_card},if=virtio,format=raw",
         ),
         login_timeout=AARCH64_LOGIN_TIMEOUT,
