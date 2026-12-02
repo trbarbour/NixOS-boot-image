@@ -1,0 +1,49 @@
+[    6.171001] systemd[1]: Starting Create Static Device Nodes in /dev...
+
+[    6.485681] systemd[1]: Finished Apply Kernel Variables.
+
+[    6.713217] systemd[1]: Finished Create Static Device Nodes in /dev.
+
+[    6.719788] systemd[1]: Reached target Preparation for Local File Systems.
+
+[    6.721118] systemd[1]: Reached target Local File Systems.
+
+[    6.744508] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+
+[    7.182804] systemd[1]: Started Journal Service.
+
+[   29.358810] virtio_net virtio1 enp0s2: renamed from eth0
+
+[   33.707887] EXT4-fs (vda2): mounted filesystem 44444444-4444-4444-8888-888888888888 r/w with ordered data mode. Quota mode: none.
+
+[   48.376379] systemd-journald[78]: Received SIGTERM from PID 1 (systemd).
+
+[   49.864806] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+
+[   49.865262] systemd[1]: Detected virtualization qemu.
+
+[   49.865817] systemd[1]: Detected architecture arm64.
+
+[   49.866871] systemd[1]: Detected first boot.
+
+[   49.889853] systemd[1]: Cannot create '/etc/machine-id': No space left on device
+
+[   50.942570] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+
+[   51.938952] systemd[1]: Applying preset policy.
+
+[   51.962746] systemd[1]: Populated /etc with preset unit settings.
+
+[   52.893294] systemd[1]: systemd-journald.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+
+[   52.956501] systemd[1]: systemd-journald-dev-log.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+
+[   53.004656] systemd[1]: systemd-udevd-kernel.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+
+[   53.060856] systemd[1]: Unit default.target not found.
+
+[   53.061160] systemd[1]: Falling back to rescue.target.
+
+[   53.061782] systemd[1]: Unit rescue.target not found.
+
+[   53.130395] systemd[1]: Freezing execution.

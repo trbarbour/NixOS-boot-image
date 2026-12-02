@@ -1,0 +1,723 @@
+[2026-12-02T02:42:27.038835+00:00] Boot image artifact metadata
+[2026-12-02T02:42:27.038916+00:00] Harness metadata written to /home/user/NixOS-boot-image/notes/2026-12-02T024226Z-vm-run/logs/metadata.json
+[2026-12-02T02:42:27.038942+00:00] Starting login sequence
+[2026-12-02T02:42:27.039399+00:00] Awaiting patterns: login: , \[nixos@[^]]+\]\$ ?, root@.*# ?, (?:^|[\r\n])(?:sh-[0-9.]+)?# ? (timeout=900s)
+[2026-12-02T02:57:27.056835+00:00] Serial output: [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[2026-12-02T02:57:27.058426+00:00] Serial output: [    0.000000] Linux version 6.18.60 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1-NixOS SMP PREEMPT Fri Oct 30 12:06:41 UTC 2026
+[2026-12-02T02:57:27.058507+00:00] Serial output: [    0.000000] KASLR enabled
+[2026-12-02T02:57:27.058528+00:00] Serial output: [    0.000000] random: crng init done
+[2026-12-02T02:57:27.058549+00:00] Serial output: [    0.000000] Machine model: linux,dummy-virt
+[2026-12-02T02:57:27.058604+00:00] Serial output: [    0.000000] efi: UEFI not found.
+[2026-12-02T02:57:27.058623+00:00] Serial output: [    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[2026-12-02T02:57:27.058639+00:00] Serial output: [    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.058653+00:00] Serial output: [    0.000000] NODE_DATA(0) allocated [mem 0xbfa06500-0xbfa09c7f]
+[2026-12-02T02:57:27.058666+00:00] Serial output: [    0.000000] Zone ranges:
+[2026-12-02T02:57:27.058682+00:00] Serial output: [    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.058695+00:00] Serial output: [    0.000000]   DMA32    empty
+[2026-12-02T02:57:27.058710+00:00] Serial output: [    0.000000]   Normal   empty
+[2026-12-02T02:57:27.058724+00:00] Serial output: [    0.000000]   Device   empty
+[2026-12-02T02:57:27.058755+00:00] Serial output: [    0.000000] Movable zone start for each node
+[2026-12-02T02:57:27.058770+00:00] Serial output: [    0.000000] Early memory node ranges
+[2026-12-02T02:57:27.058786+00:00] Serial output: [    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.058801+00:00] Serial output: [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.058815+00:00] Serial output: [    0.000000] cma: Reserved 32 MiB at 0x00000000bb800000
+[2026-12-02T02:57:27.058828+00:00] Serial output: [    0.000000] psci: probing for conduit method from DT.
+[2026-12-02T02:57:27.058842+00:00] Serial output: [    0.000000] psci: PSCIv1.1 detected in firmware.
+[2026-12-02T02:57:27.058855+00:00] Serial output: [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[2026-12-02T02:57:27.058877+00:00] Serial output: [    0.000000] psci: Trusted OS migration not required
+[2026-12-02T02:57:27.058893+00:00] Serial output: [    0.000000] psci: SMC Calling Convention v1.0
+[2026-12-02T02:57:27.058906+00:00] Serial output: [    0.000000] percpu: Embedded 76 pages/cpu s186968 r8192 d116136 u311296
+[2026-12-02T02:57:27.058918+00:00] Serial output: [    0.000000] Detected PIPT I-cache on CPU0
+[2026-12-02T02:57:27.058962+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v2
+[2026-12-02T02:57:27.058986+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v3a
+[2026-12-02T02:57:27.059003+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v4
+[2026-12-02T02:57:27.059017+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-BHB
+[2026-12-02T02:57:27.059030+00:00] Serial output: [    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[2026-12-02T02:57:27.059050+00:00] Serial output: [    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[2026-12-02T02:57:27.059064+00:00] Serial output: [    0.000000] CPU features: detected: ARM erratum 1742098
+[2026-12-02T02:57:27.059077+00:00] Serial output: [    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[2026-12-02T02:57:27.059092+00:00] Serial output: [    0.000000] alternatives: applying boot alternatives
+[2026-12-02T02:57:27.059123+00:00] Serial output: [    0.000000] Kernel command line: console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/rh545mca7f6kd2xfrmpvqskl84k4fnlr-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900
+[2026-12-02T02:57:27.059152+00:00] Serial output: [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[2026-12-02T02:57:27.059166+00:00] Serial output: [    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[2026-12-02T02:57:27.059179+00:00] Serial output: [    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[2026-12-02T02:57:27.059192+00:00] Serial output: [    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[2026-12-02T02:57:27.059205+00:00] Serial output: [    0.000000] software IO TLB: area num 2.
+[2026-12-02T02:57:27.059218+00:00] Serial output: [    0.000000] software IO TLB: mapped [mem 0x00000000bb400000-0x00000000bb600000] (2MB)
+[2026-12-02T02:57:27.059232+00:00] Serial output: [    0.000000] Fallback order for Node 0: 0
+[2026-12-02T02:57:27.059245+00:00] Serial output: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[2026-12-02T02:57:27.059257+00:00] Serial output: [    0.000000] Policy zone: DMA
+[2026-12-02T02:57:27.059271+00:00] Serial output: [    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[2026-12-02T02:57:27.059283+00:00] Serial output: [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[2026-12-02T02:57:27.059296+00:00] Serial output: [    0.000000] allocated 4194304 bytes of page_ext
+[2026-12-02T02:57:27.059314+00:00] Serial output: [    0.000000] ftrace: allocating 75000 entries in 294 pages
+[2026-12-02T02:57:27.059328+00:00] Serial output: [    0.000000] ftrace: allocated 294 pages with 4 groups
+[2026-12-02T02:57:27.059341+00:00] Serial output: [    0.000000] rcu: Hierarchical RCU implementation.
+[2026-12-02T02:57:27.059354+00:00] Serial output: [    0.000000] rcu: 	RCU event tracing is enabled.
+[2026-12-02T02:57:27.059366+00:00] Serial output: [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=384 to nr_cpu_ids=2.
+[2026-12-02T02:57:27.059378+00:00] Serial output: [    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[2026-12-02T02:57:27.059391+00:00] Serial output: [    0.000000] 	Rude variant of Tasks RCU enabled.
+[2026-12-02T02:57:27.059404+00:00] Serial output: [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[2026-12-02T02:57:27.059418+00:00] Serial output: [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[2026-12-02T02:57:27.059432+00:00] Serial output: [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[2026-12-02T02:57:27.059444+00:00] Serial output: [    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T02:57:27.059456+00:00] Serial output: [    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T02:57:27.059469+00:00] Serial output: [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T02:57:27.059482+00:00] Serial output: [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[2026-12-02T02:57:27.059494+00:00] Serial output: [    0.000000] Root IRQ handler: gic_handle_irq
+[2026-12-02T02:57:27.059506+00:00] Serial output: [    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[2026-12-02T02:57:27.059518+00:00] Serial output: [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[2026-12-02T02:57:27.059530+00:00] Serial output: [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[2026-12-02T02:57:27.059542+00:00] Serial output: [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[2026-12-02T02:57:27.059554+00:00] Serial output: [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[2026-12-02T02:57:27.059567+00:00] Serial output: [    0.000067] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[2026-12-02T02:57:27.059578+00:00] Serial output: [    0.006110] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[2026-12-02T02:57:27.059590+00:00] Serial output: [    0.014041] Console: colour dummy device 80x25
+[2026-12-02T02:57:27.059602+00:00] Serial output: [    0.014552] printk: legacy console [tty0] enabled
+[2026-12-02T02:57:27.059685+00:00] Serial output: [    0.019313] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[2026-12-02T02:57:27.059713+00:00] Serial output: [    0.019541] pid_max: default: 32768 minimum: 301
+[2026-12-02T02:57:27.059736+00:00] Serial output: [    0.022176] LSM: initializing lsm=capability,landlock,yama,bpf,ima
+[2026-12-02T02:57:27.059748+00:00] Serial output: [    0.023605] landlock: Up and running.
+[2026-12-02T02:57:27.059761+00:00] Serial output: [    0.023661] Yama: becoming mindful.
+[2026-12-02T02:57:27.059781+00:00] Serial output: [    0.027742] LSM support for eBPF active
+[2026-12-02T02:57:27.059805+00:00] Serial output: [    0.030135] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-02T02:57:27.059821+00:00] Serial output: [    0.030233] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-02T02:57:27.059832+00:00] Serial output: [    0.080795] rcu: Hierarchical SRCU implementation.
+[2026-12-02T02:57:27.059843+00:00] Serial output: [    0.080897] rcu: 	Max phase no-delay instances is 1000.
+[2026-12-02T02:57:27.059861+00:00] Serial output: [    0.082643] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[2026-12-02T02:57:27.059883+00:00] Serial output: [    0.090416] EFI services will not be available.
+[2026-12-02T02:57:27.059896+00:00] Serial output: [    0.092386] smp: Bringing up secondary CPUs ...
+[2026-12-02T02:57:27.059907+00:00] Serial output: [    0.096984] Detected PIPT I-cache on CPU1
+[2026-12-02T02:57:27.059918+00:00] Serial output: [    0.097934] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[2026-12-02T02:57:27.059954+00:00] Serial output: [    0.103161] smp: Brought up 1 node, 2 CPUs
+[2026-12-02T02:57:27.062961+00:00] Serial output: [    0.103257] SMP: Total of 2 processors activated.
+[2026-12-02T02:57:27.063015+00:00] Serial output: [    0.103304] CPU: All CPU(s) started at EL1
+[2026-12-02T02:57:27.063030+00:00] Serial output: [    0.103630] CPU features: detected: 32-bit EL0 Support
+[2026-12-02T02:57:27.063044+00:00] Serial output: [    0.103665] CPU features: detected: 32-bit EL1 Support
+[2026-12-02T02:57:27.063056+00:00] Serial output: [    0.103756] CPU features: detected: CRC32 instructions
+[2026-12-02T02:57:27.063067+00:00] Serial output: [    0.103965] CPU features: detected: PMUv3
+[2026-12-02T02:57:27.063079+00:00] Serial output: [    0.114738] alternatives: applying system-wide alternatives
+[2026-12-02T02:57:27.063092+00:00] Serial output: [    0.149076] Memory: 1915124K/2097152K available (24384K kernel code, 7094K rwdata, 26608K rodata, 4736K init, 1103K bss, 138192K reserved, 32768K cma-reserved)
+[2026-12-02T02:57:27.063104+00:00] Serial output: [    0.181698] devtmpfs: initialized
+[2026-12-02T02:57:27.063116+00:00] Serial output: [    0.228498] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-02T02:57:27.063127+00:00] Serial output: [    0.228917] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[2026-12-02T02:57:27.063139+00:00] Serial output: [    0.233107] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[2026-12-02T02:57:27.063150+00:00] Serial output: [    0.233197] 0 pages in range for non-PLT usage
+[2026-12-02T02:57:27.063162+00:00] Serial output: [    0.233258] 508240 pages in range for PLT usage
+[2026-12-02T02:57:27.063174+00:00] Serial output: [    0.237534] pinctrl core: initialized pinctrl subsystem
+[2026-12-02T02:57:27.063185+00:00] Serial output: [    0.251337] DMI not present or invalid.
+[2026-12-02T02:57:27.063196+00:00] Serial output: [    0.273877] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[2026-12-02T02:57:27.063208+00:00] Serial output: [    0.289930] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[2026-12-02T02:57:27.063221+00:00] Serial output: [    0.292132] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[2026-12-02T02:57:27.063231+00:00] Serial output: [    0.294528] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[2026-12-02T02:57:27.063243+00:00] Serial output: [    0.295605] audit: initializing netlink subsys (disabled)
+[2026-12-02T02:57:27.063254+00:00] Serial output: [    0.299223] audit: type=2000 audit(0.260:1): state=initialized audit_enabled=0 res=1
+[2026-12-02T02:57:27.063265+00:00] Serial output: [    0.308491] thermal_sys: Registered thermal governor 'fair_share'
+[2026-12-02T02:57:27.063276+00:00] Serial output: [    0.308554] thermal_sys: Registered thermal governor 'bang_bang'
+[2026-12-02T02:57:27.063287+00:00] Serial output: [    0.308601] thermal_sys: Registered thermal governor 'step_wise'
+[2026-12-02T02:57:27.063298+00:00] Serial output: [    0.308623] thermal_sys: Registered thermal governor 'user_space'
+[2026-12-02T02:57:27.063310+00:00] Serial output: [    0.308640] thermal_sys: Registered thermal governor 'power_allocator'
+[2026-12-02T02:57:27.063321+00:00] Serial output: [    0.309405] cpuidle: using governor ladder
+[2026-12-02T02:57:27.063333+00:00] Serial output: [    0.309832] cpuidle: using governor menu
+[2026-12-02T02:57:27.063352+00:00] Serial output: [    0.311750] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[2026-12-02T02:57:27.063364+00:00] Serial output: [    0.312579] ASID allocator initialised with 32768 entries
+[2026-12-02T02:57:27.063375+00:00] Serial output: [    0.318724] Serial: AMBA PL011 UART driver
+[2026-12-02T02:57:27.063386+00:00] Serial output: [    0.371297] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[2026-12-02T02:57:27.063397+00:00] Serial output: [    0.373694] printk: console [ttyAMA0] enabled
+[2026-12-02T02:57:27.063409+00:00] Serial output: [    0.457247] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.063421+00:00] Serial output: [    0.457968] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[2026-12-02T02:57:27.063432+00:00] Serial output: [    0.458020] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.063464+00:00] Serial output: [    0.458040] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[2026-12-02T02:57:27.063481+00:00] Serial output: [    0.458060] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.063493+00:00] Serial output: [    0.458076] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[2026-12-02T02:57:27.063504+00:00] Serial output: [    0.458094] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.063515+00:00] Serial output: [    0.458109] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[2026-12-02T02:57:27.063526+00:00] Serial output: [    0.481685] fbcon: Taking over console
+[2026-12-02T02:57:27.063537+00:00] Serial output: [    0.482038] ACPI: Interpreter disabled.
+[2026-12-02T02:57:27.063549+00:00] Serial output: [    0.489570] iommu: Default domain type: Translated
+[2026-12-02T02:57:27.063561+00:00] Serial output: [    0.489643] iommu: DMA domain TLB invalidation policy: strict mode
+[2026-12-02T02:57:27.063573+00:00] Serial output: [    0.494043] SCSI subsystem initialized
+[2026-12-02T02:57:27.063584+00:00] Serial output: [    0.498420] usbcore: registered new interface driver usbfs
+[2026-12-02T02:57:27.063643+00:00] Serial output: [    0.499457] usbcore: registered new interface driver hub
+[2026-12-02T02:57:27.063663+00:00] Serial output: [    0.499697] usbcore: registered new device driver usb
+[2026-12-02T02:57:27.063675+00:00] Serial output: [    0.501982] pps_core: LinuxPPS API ver. 1 registered
+[2026-12-02T02:57:27.063688+00:00] Serial output: [    0.502031] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[2026-12-02T02:57:27.063700+00:00] Serial output: [    0.502120] PTP clock support registered
+[2026-12-02T02:57:27.063712+00:00] Serial output: [    0.502437] EDAC MC: Ver: 3.0.0
+[2026-12-02T02:57:27.063723+00:00] Serial output: [    0.511866] scmi_core: SCMI protocol bus registered
+[2026-12-02T02:57:27.063734+00:00] Serial output: [    0.516032] FPGA manager framework
+[2026-12-02T02:57:27.063746+00:00] Serial output: [    0.528584] vgaarb: loaded
+[2026-12-02T02:57:27.063759+00:00] Serial output: [    0.535715] clocksource: Switched to clocksource arch_sys_counter
+[2026-12-02T02:57:27.063771+00:00] Serial output: [    0.557212] VFS: Disk quotas dquot_6.6.0
+[2026-12-02T02:57:27.063782+00:00] Serial output: [    0.557421] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[2026-12-02T02:57:27.063793+00:00] Serial output: [    0.564955] netfs: FS-Cache loaded
+[2026-12-02T02:57:27.063804+00:00] Serial output: [    0.566924] pnp: PnP ACPI: disabled
+[2026-12-02T02:57:27.063817+00:00] Serial output: [    0.595964] NET: Registered PF_INET protocol family
+[2026-12-02T02:57:27.063829+00:00] Serial output: [    0.597501] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[2026-12-02T02:57:27.063840+00:00] Serial output: [    0.688867] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-02T02:57:27.063851+00:00] Serial output: [    0.689195] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[2026-12-02T02:57:27.063877+00:00] Serial output: [    0.689377] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[2026-12-02T02:57:27.063891+00:00] Serial output: [    0.689973] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[2026-12-02T02:57:27.063902+00:00] Serial output: [    0.690242] TCP: Hash tables configured (established 16384 bind 16384)
+[2026-12-02T02:57:27.063913+00:00] Serial output: [    0.693575] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[2026-12-02T02:57:27.063924+00:00] Serial output: [    0.694067] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[2026-12-02T02:57:27.063966+00:00] Serial output: [    0.695152] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[2026-12-02T02:57:27.063983+00:00] Serial output: [    0.697231] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[2026-12-02T02:57:27.063997+00:00] Serial output: [    0.697797] NET: Registered PF_XDP protocol family
+[2026-12-02T02:57:27.064008+00:00] Serial output: [    0.698021] PCI: CLS 0 bytes, default 64
+[2026-12-02T02:57:27.064019+00:00] Serial output: [    0.701603] kvm [1]: HYP mode not available
+[2026-12-02T02:57:27.064031+00:00] Serial output: [    0.704332] Trying to unpack rootfs image as initramfs...
+[2026-12-02T02:57:27.064042+00:00] Serial output: [    0.860099] Initialise system trusted keyrings
+[2026-12-02T02:57:27.064054+00:00] Serial output: [    0.868054] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[2026-12-02T02:57:27.064065+00:00] Serial output: [    0.879950] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[2026-12-02T02:57:27.064077+00:00] Serial output: [    0.880649] 9p: Installing v9fs 9p2000 file system support
+[2026-12-02T02:57:27.064089+00:00] Serial output: [    0.928142] Key type asymmetric registered
+[2026-12-02T02:57:27.064100+00:00] Serial output: [    0.928343] Asymmetric key parser 'x509' registered
+[2026-12-02T02:57:27.064112+00:00] Serial output: [    0.928842] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[2026-12-02T02:57:27.064123+00:00] Serial output: [    0.929934] io scheduler mq-deadline registered
+[2026-12-02T02:57:27.064135+00:00] Serial output: [    0.930037] io scheduler kyber registered
+[2026-12-02T02:57:27.064146+00:00] Serial output: [    0.961168] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[2026-12-02T02:57:27.064158+00:00] Serial output: [    0.967708] ledtrig-cpu: registered to indicate activity on CPUs
+[2026-12-02T02:57:27.064169+00:00] Serial output: [    0.973299] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[2026-12-02T02:57:27.064180+00:00] Serial output: [    0.974062] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[2026-12-02T02:57:27.064192+00:00] Serial output: [    0.974670] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[2026-12-02T02:57:27.064204+00:00] Serial output: [    0.974768] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[2026-12-02T02:57:27.064215+00:00] Serial output: [    0.978512] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[2026-12-02T02:57:27.064231+00:00] Serial output: [    0.980058] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[2026-12-02T02:57:27.064242+00:00] Serial output: [    0.982247] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[2026-12-02T02:57:27.064254+00:00] Serial output: [    0.982762] pci_bus 0000:00: root bus resource [bus 00-ff]
+[2026-12-02T02:57:27.064265+00:00] Serial output: [    0.982898] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[2026-12-02T02:57:27.064276+00:00] Serial output: [    0.982971] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[2026-12-02T02:57:27.064288+00:00] Serial output: [    0.982999] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[2026-12-02T02:57:27.064303+00:00] Serial output: [    0.988571] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[2026-12-02T02:57:27.064315+00:00] Serial output: [    0.998734] pci 0000:00:01.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+[2026-12-02T02:57:27.064326+00:00] Serial output: [    0.999056] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[2026-12-02T02:57:27.064338+00:00] Serial output: [    1.000145] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.064349+00:00] Serial output: [    1.000233] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.064361+00:00] Serial output: [    1.000954] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[2026-12-02T02:57:27.064371+00:00] Serial output: [    1.001038] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+[2026-12-02T02:57:27.064382+00:00] Serial output: [    1.001067] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.064393+00:00] Serial output: [    1.001092] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.064409+00:00] Serial output: [    1.001129] pci 0000:00:02.0: ROM [mem 0x00000000-0x0007ffff pref]
+[2026-12-02T02:57:27.064434+00:00] Serial output: [    1.001557] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[2026-12-02T02:57:27.064446+00:00] Serial output: [    1.001625] pci 0000:00:03.0: BAR 0 [io  0x0000-0x007f]
+[2026-12-02T02:57:27.064457+00:00] Serial output: [    1.001652] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.064469+00:00] Serial output: [    1.001678] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.064480+00:00] Serial output: [    1.002046] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[2026-12-02T02:57:27.064491+00:00] Serial output: [    1.002109] pci 0000:00:04.0: BAR 0 [io  0x0000-0x007f]
+[2026-12-02T02:57:27.064502+00:00] Serial output: [    1.002135] pci 0000:00:04.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.064516+00:00] Serial output: [    1.002159] pci 0000:00:04.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.064527+00:00] Serial output: [    1.008733] pci 0000:00:02.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[2026-12-02T02:57:27.064539+00:00] Serial output: [    1.009086] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[2026-12-02T02:57:27.064551+00:00] Serial output: [    1.009301] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[2026-12-02T02:57:27.064562+00:00] Serial output: [    1.009379] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[2026-12-02T02:57:27.064573+00:00] Serial output: [    1.009433] pci 0000:00:04.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[2026-12-02T02:57:27.064586+00:00] Serial output: [    1.009534] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[2026-12-02T02:57:27.064598+00:00] Serial output: [    1.009595] pci 0000:00:02.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[2026-12-02T02:57:27.064611+00:00] Serial output: [    1.009642] pci 0000:00:03.0: BAR 1 [mem 0x10082000-0x10082fff]: assigned
+[2026-12-02T02:57:27.064622+00:00] Serial output: [    1.009685] pci 0000:00:04.0: BAR 1 [mem 0x10083000-0x10083fff]: assigned
+[2026-12-02T02:57:27.064633+00:00] Serial output: [    1.009744] pci 0000:00:03.0: BAR 0 [io  0x1000-0x107f]: assigned
+[2026-12-02T02:57:27.064644+00:00] Serial output: [    1.009810] pci 0000:00:04.0: BAR 0 [io  0x1080-0x10ff]: assigned
+[2026-12-02T02:57:27.064655+00:00] Serial output: [    1.009837] pci 0000:00:01.0: BAR 0 [io  0x1100-0x111f]: assigned
+[2026-12-02T02:57:27.064665+00:00] Serial output: [    1.009861] pci 0000:00:02.0: BAR 0 [io  0x1120-0x113f]: assigned
+[2026-12-02T02:57:27.064676+00:00] Serial output: [    1.010250] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[2026-12-02T02:57:27.064686+00:00] Serial output: [    1.010322] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[2026-12-02T02:57:27.064700+00:00] Serial output: [    1.010361] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[2026-12-02T02:57:27.064711+00:00] Serial output: [    1.088477] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.064722+00:00] Serial output: [    1.093363] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.064733+00:00] Serial output: [    1.095083] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.064744+00:00] Serial output: [    1.097733] virtio-pci 0000:00:04.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.064755+00:00] Serial output: [    1.115574] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[2026-12-02T02:57:27.064765+00:00] Serial output: [    1.125269] msm_serial: driver initialized
+[2026-12-02T02:57:27.064776+00:00] Serial output: [    1.126083] SuperH (H)SCI(F) driver initialized
+[2026-12-02T02:57:27.064786+00:00] Serial output: [    1.126443] STM32 USART driver initialized
+[2026-12-02T02:57:27.064798+00:00] Serial output: [    1.171865] loop: module loaded
+[2026-12-02T02:57:27.064810+00:00] Serial output: [    1.172681] virtio_blk virtio2: 2/0/0 default/read/poll queues
+[2026-12-02T02:57:27.064820+00:00] Serial output: [    1.177982] virtio_blk virtio2: [vda] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[2026-12-02T02:57:27.064831+00:00] Serial output: [    1.190486]  vda: vda1 vda2
+[2026-12-02T02:57:27.064842+00:00] Serial output: [    1.193151] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[2026-12-02T02:57:27.064853+00:00] Serial output: [    1.194760] virtio_blk virtio3: [vdb] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[2026-12-02T02:57:27.064863+00:00] Serial output: [    1.200985] megasas: 07.734.00.00-rc1
+[2026-12-02T02:57:27.064886+00:00] Serial output: [    1.207745] physmap-flash 0.flash: physmap platform flash device: [mem 0x00000000-0x03ffffff]
+[2026-12-02T02:57:27.064897+00:00] Serial output: [    1.209643] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[2026-12-02T02:57:27.064909+00:00] Serial output: [    1.210182] Intel/Sharp Extended Query Table at 0x0031
+[2026-12-02T02:57:27.064919+00:00] Serial output: [    1.214926] Using buffer write method
+[2026-12-02T02:57:27.064956+00:00] Serial output: [    1.216123] physmap-flash 0.flash: physmap platform flash device: [mem 0x04000000-0x07ffffff]
+[2026-12-02T02:57:27.064975+00:00] Serial output: [    1.216913] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[2026-12-02T02:57:27.064990+00:00] Serial output: [    1.217010] Intel/Sharp Extended Query Table at 0x0031
+[2026-12-02T02:57:27.065002+00:00] Serial output: [    1.217775] Using buffer write method
+[2026-12-02T02:57:27.065014+00:00] Serial output: [    1.217922] Concatenating MTD devices:
+[2026-12-02T02:57:27.065025+00:00] Serial output: [    1.217959] (0): "0.flash"
+[2026-12-02T02:57:27.065036+00:00] Serial output: [    1.217981] (1): "0.flash"
+[2026-12-02T02:57:27.065049+00:00] Serial output: [    1.217999] into device "0.flash"
+[2026-12-02T02:57:27.065060+00:00] Serial output: [    2.000710] Freeing initrd memory: 27888K
+[2026-12-02T02:57:27.065072+00:00] Serial output: [    2.202225] tun: Universal TUN/TAP device driver, 1.6
+[2026-12-02T02:57:27.065083+00:00] Serial output: [    2.217308] thunder_xcv, ver 1.0
+[2026-12-02T02:57:27.065094+00:00] Serial output: [    2.217549] thunder_bgx, ver 1.0
+[2026-12-02T02:57:27.065105+00:00] Serial output: [    2.217709] nicpf, ver 1.0
+[2026-12-02T02:57:27.065117+00:00] Serial output: [    2.221835] e1000: Intel(R) PRO/1000 Network Driver
+[2026-12-02T02:57:27.065128+00:00] Serial output: [    2.221891] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[2026-12-02T02:57:27.065139+00:00] Serial output: [    2.222138] e1000e: Intel(R) PRO/1000 Network Driver
+[2026-12-02T02:57:27.065150+00:00] Serial output: [    2.222190] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[2026-12-02T02:57:27.065165+00:00] Serial output: [    2.222517] igb: Intel(R) Gigabit Ethernet Network Driver
+[2026-12-02T02:57:27.065176+00:00] Serial output: [    2.222579] igb: Copyright (c) 2007-2014 Intel Corporation.
+[2026-12-02T02:57:27.065188+00:00] Serial output: [    2.222765] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[2026-12-02T02:57:27.065198+00:00] Serial output: [    2.222812] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[2026-12-02T02:57:27.065210+00:00] Serial output: [    2.224657] sky2: driver version 1.30
+[2026-12-02T02:57:27.065221+00:00] Serial output: [    2.241871] usbcore: registered new interface driver usb-storage
+[2026-12-02T02:57:27.065232+00:00] Serial output: [    2.242716] usbcore: registered new interface driver usbserial_generic
+[2026-12-02T02:57:27.065243+00:00] Serial output: [    2.242948] usbserial: USB Serial support registered for generic
+[2026-12-02T02:57:27.065255+00:00] Serial output: [    2.249055] hv_vmbus: registering driver hyperv_keyboard
+[2026-12-02T02:57:27.065266+00:00] Serial output: [    2.260630] rtc-pl031 9010000.pl031: registered as rtc0
+[2026-12-02T02:57:27.065277+00:00] Serial output: [    2.261432] rtc-pl031 9010000.pl031: setting system clock to 2026-12-02T02:42:31 UTC (1796179351)
+[2026-12-02T02:57:27.065288+00:00] Serial output: [    2.265547] i2c_dev: i2c /dev entries driver
+[2026-12-02T02:57:27.065300+00:00] Serial output: [    2.280342] sdhci: Secure Digital Host Controller Interface driver
+[2026-12-02T02:57:27.065313+00:00] Serial output: [    2.280409] sdhci: Copyright(c) Pierre Ossman
+[2026-12-02T02:57:27.065324+00:00] Serial output: [    2.281833] Synopsys Designware Multimedia Card Interface Driver
+[2026-12-02T02:57:27.065335+00:00] Serial output: [    2.284084] sdhci-pltfm: SDHCI platform and OF driver helper
+[2026-12-02T02:57:27.065360+00:00] Serial output: [    2.292220] hid: raw HID events driver (C) Jiri Kosina
+[2026-12-02T02:57:27.065374+00:00] Serial output: [    2.296354] usbcore: registered new interface driver usbhid
+[2026-12-02T02:57:27.065387+00:00] Serial output: [    2.296415] usbhid: USB HID core driver
+[2026-12-02T02:57:27.065399+00:00] Serial output: [    2.308118] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[2026-12-02T02:57:27.065410+00:00] Serial output: [    2.316693] drop_monitor: Initializing network drop monitor service
+[2026-12-02T02:57:27.065421+00:00] Serial output: [    2.317998] NET: Registered PF_INET6 protocol family
+[2026-12-02T02:57:27.065431+00:00] Serial output: [    2.331953] Segment Routing with IPv6
+[2026-12-02T02:57:27.065442+00:00] Serial output: [    2.332446] In-situ OAM (IOAM) with IPv6
+[2026-12-02T02:57:27.065453+00:00] Serial output: [    2.333576] NET: Registered PF_PACKET protocol family
+[2026-12-02T02:57:27.065464+00:00] Serial output: [    2.334920] 9pnet: Installing 9P2000 support
+[2026-12-02T02:57:27.065475+00:00] Serial output: [    2.336126] Key type dns_resolver registered
+[2026-12-02T02:57:27.065486+00:00] Serial output: [    2.369139] registered taskstats version 1
+[2026-12-02T02:57:27.065497+00:00] Serial output: [    2.372431] Loading compiled-in X.509 certificates
+[2026-12-02T02:57:27.065508+00:00] Serial output: [    2.420816] Demotion targets for Node 0: null
+[2026-12-02T02:57:27.065519+00:00] Serial output: [    2.422266] Key type .fscrypt registered
+[2026-12-02T02:57:27.065530+00:00] Serial output: [    2.422323] Key type fscrypt-provisioning registered
+[2026-12-02T02:57:27.065541+00:00] Serial output: [    2.426011] ima: No TPM chip found, activating TPM-bypass!
+[2026-12-02T02:57:27.065552+00:00] Serial output: [    2.426184] ima: Allocated hash algorithm: sha1
+[2026-12-02T02:57:27.065563+00:00] Serial output: [    2.460670] ima: No architecture policies found
+[2026-12-02T02:57:27.065574+00:00] Serial output: [    2.473098] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[2026-12-02T02:57:27.065585+00:00] Serial output: [    2.521614] clk: Disabling unused clocks
+[2026-12-02T02:57:27.065600+00:00] Serial output: [    2.521895] PM: genpd: Disabling unused power domains
+[2026-12-02T02:57:27.065611+00:00] Serial output: [    2.605967] Freeing unused kernel memory: 4736K
+[2026-12-02T02:57:27.065622+00:00] Serial output: [    2.607613] Run /init as init process
+[2026-12-02T02:57:27.065633+00:00] Serial output: [    2.888421] systemd[1]: Successfully made /usr/ read-only.
+[2026-12-02T02:57:27.065645+00:00] Serial output: [    3.245334] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[2026-12-02T02:57:27.065658+00:00] Serial output: [    3.245716] systemd[1]: Detected virtualization qemu.
+[2026-12-02T02:57:27.065669+00:00] Serial output: [    3.246247] systemd[1]: Detected architecture arm64.
+[2026-12-02T02:57:27.065680+00:00] Serial output: [    3.246380] systemd[1]: Running in initrd.
+[2026-12-02T02:57:27.065691+00:00] Serial output: [    3.270772] systemd[1]: Initializing machine ID from random generator.
+[2026-12-02T02:57:27.065702+00:00] Serial output: [    3.276137] systemd[1]: Hostname set to <nixos>.
+[2026-12-02T02:57:27.065712+00:00] Serial output: [    4.598834] systemd[1]: Queued start job for default target Initrd Default Target.
+[2026-12-02T02:57:27.065746+00:00] Serial output: [    4.666784] systemd[1]: Created slice Slice /system/modprobe.
+[2026-12-02T02:57:27.065758+00:00] Serial output: [    4.676217] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[2026-12-02T02:57:27.065768+00:00] Serial output: [    4.678947] systemd[1]: Expecting device /dev/disk/by-label/NIXOS_SD...
+[2026-12-02T02:57:27.065778+00:00] Serial output: [    4.682845] systemd[1]: Reached target Path Units.
+[2026-12-02T02:57:27.065788+00:00] Serial output: [    4.685750] systemd[1]: Reached target Slice Units.
+[2026-12-02T02:57:27.065799+00:00] Serial output: [    4.688930] systemd[1]: Reached target Swaps.
+[2026-12-02T02:57:27.065809+00:00] Serial output: [    4.691015] systemd[1]: Reached target Timer Units.
+[2026-12-02T02:57:27.065820+00:00] Serial output: [    4.702035] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[2026-12-02T02:57:27.065830+00:00] Serial output: [    4.706542] systemd[1]: Listening on Journal Socket (/dev/log).
+[2026-12-02T02:57:27.065841+00:00] Serial output: [    4.710492] systemd[1]: Listening on Journal Sockets.
+[2026-12-02T02:57:27.065851+00:00] Serial output: [    4.714940] systemd[1]: Listening on udev Control Socket.
+[2026-12-02T02:57:27.065861+00:00] Serial output: [    4.718679] systemd[1]: Listening on udev Kernel Socket.
+[2026-12-02T02:57:27.065880+00:00] Serial output: [    4.720714] systemd[1]: Reached target Socket Units.
+[2026-12-02T02:57:27.065891+00:00] Serial output: [    4.757577] systemd[1]: Starting Create List of Static Device Nodes...
+[2026-12-02T02:57:27.065902+00:00] Serial output: [    4.760730] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[2026-12-02T02:57:27.065913+00:00] Serial output: [    4.793189] systemd[1]: Mounting Kernel Configuration File System...
+[2026-12-02T02:57:27.065923+00:00] Serial output: [    4.921183] systemd[1]: Starting Journal Service...
+[2026-12-02T02:57:27.065964+00:00] Serial output: [    4.993708] systemd[1]: Starting Load Kernel Modules...
+[2026-12-02T02:57:27.065982+00:00] Serial output: [    4.995878] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-02T02:57:27.065996+00:00] Serial output: [    5.129183] systemd[1]: Starting Coldplug All udev Devices...
+[2026-12-02T02:57:27.066007+00:00] Serial output: [    5.233165] systemd[1]: Finished Create List of Static Device Nodes.
+[2026-12-02T02:57:27.066019+00:00] Serial output: [    5.329352] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[2026-12-02T02:57:27.066034+00:00] Serial output: [    5.429356] systemd[1]: Mounted Kernel Configuration File System.
+[2026-12-02T02:57:27.066045+00:00] Serial output: [    5.613099] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[2026-12-02T02:57:27.066057+00:00] Serial output: [    5.622327] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[2026-12-02T02:57:27.066070+00:00] Serial output: [    5.697281] systemd[1]: Finished Load Kernel Modules.
+[2026-12-02T02:57:27.066080+00:00] Serial output: [    5.773774] systemd[1]: Starting Apply Kernel Variables...
+[2026-12-02T02:57:27.066092+00:00] Serial output: [    6.008446] systemd-journald[78]: Collecting audit messages is disabled.
+[2026-12-02T02:57:27.066103+00:00] Serial output: [    6.122849] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[2026-12-02T02:57:27.066116+00:00] Serial output: [    6.171001] systemd[1]: Starting Create Static Device Nodes in /dev...
+[2026-12-02T02:57:27.066127+00:00] Serial output: [    6.485681] systemd[1]: Finished Apply Kernel Variables.
+[2026-12-02T02:57:27.066138+00:00] Serial output: [    6.713217] systemd[1]: Finished Create Static Device Nodes in /dev.
+[2026-12-02T02:57:27.066149+00:00] Serial output: [    6.719788] systemd[1]: Reached target Preparation for Local File Systems.
+[2026-12-02T02:57:27.066160+00:00] Serial output: [    6.721118] systemd[1]: Reached target Local File Systems.
+[2026-12-02T02:57:27.066171+00:00] Serial output: [    6.744508] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[2026-12-02T02:57:27.066182+00:00] Serial output: [    7.182804] systemd[1]: Started Journal Service.
+[2026-12-02T02:57:27.066194+00:00] Serial output: [   29.358810] virtio_net virtio1 enp0s2: renamed from eth0
+[2026-12-02T02:57:27.066205+00:00] Serial output: [   33.707887] EXT4-fs (vda2): mounted filesystem 44444444-4444-4444-8888-888888888888 r/w with ordered data mode. Quota mode: none.
+[2026-12-02T02:57:27.066216+00:00] Serial output: [   48.376379] systemd-journald[78]: Received SIGTERM from PID 1 (systemd).
+[2026-12-02T02:57:27.066228+00:00] Serial output: [   49.864806] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[2026-12-02T02:57:27.066240+00:00] Serial output: [   49.865262] systemd[1]: Detected virtualization qemu.
+[2026-12-02T02:57:27.066267+00:00] Serial output: [   49.865817] systemd[1]: Detected architecture arm64.
+[2026-12-02T02:57:27.066280+00:00] Serial output: [   49.866871] systemd[1]: Detected first boot.
+[2026-12-02T02:57:27.066291+00:00] Serial output: [   49.889853] systemd[1]: Cannot create '/etc/machine-id': No space left on device
+[2026-12-02T02:57:27.066303+00:00] Serial output: [   50.942570] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[2026-12-02T02:57:27.066315+00:00] Serial output: [   51.938952] systemd[1]: Applying preset policy.
+[2026-12-02T02:57:27.066326+00:00] Serial output: [   51.962746] systemd[1]: Populated /etc with preset unit settings.
+[2026-12-02T02:57:27.066338+00:00] Serial output: [   52.893294] systemd[1]: systemd-journald.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+[2026-12-02T02:57:27.066350+00:00] Serial output: [   52.956501] systemd[1]: systemd-journald-dev-log.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+[2026-12-02T02:57:27.066361+00:00] Serial output: [   53.004656] systemd[1]: systemd-udevd-kernel.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+[2026-12-02T02:57:27.066374+00:00] Serial output: [   53.060856] systemd[1]: Unit default.target not found.
+[2026-12-02T02:57:27.066385+00:00] Serial output: [   53.061160] systemd[1]: Falling back to rescue.target.
+[2026-12-02T02:57:27.066397+00:00] Serial output: [   53.061782] systemd[1]: Unit rescue.target not found.
+[2026-12-02T02:57:27.066408+00:00] Serial output: [   53.130395] systemd[1]: Freezing execution.
+[2026-12-02T02:57:27.066427+00:00] pexpect reported TIMEOUT while awaiting patterns
+[2026-12-02T02:57:27.066532+00:00] Serial output: [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[2026-12-02T02:57:27.066547+00:00] Serial output: [    0.000000] Linux version 6.18.60 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1-NixOS SMP PREEMPT Fri Oct 30 12:06:41 UTC 2026
+[2026-12-02T02:57:27.066560+00:00] Serial output: [    0.000000] KASLR enabled
+[2026-12-02T02:57:27.066572+00:00] Serial output: [    0.000000] random: crng init done
+[2026-12-02T02:57:27.066584+00:00] Serial output: [    0.000000] Machine model: linux,dummy-virt
+[2026-12-02T02:57:27.066612+00:00] Serial output: [    0.000000] efi: UEFI not found.
+[2026-12-02T02:57:27.066633+00:00] Serial output: [    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[2026-12-02T02:57:27.066644+00:00] Serial output: [    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.066654+00:00] Serial output: [    0.000000] NODE_DATA(0) allocated [mem 0xbfa06500-0xbfa09c7f]
+[2026-12-02T02:57:27.066665+00:00] Serial output: [    0.000000] Zone ranges:
+[2026-12-02T02:57:27.066675+00:00] Serial output: [    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.066688+00:00] Serial output: [    0.000000]   DMA32    empty
+[2026-12-02T02:57:27.066701+00:00] Serial output: [    0.000000]   Normal   empty
+[2026-12-02T02:57:27.066712+00:00] Serial output: [    0.000000]   Device   empty
+[2026-12-02T02:57:27.066723+00:00] Serial output: [    0.000000] Movable zone start for each node
+[2026-12-02T02:57:27.066735+00:00] Serial output: [    0.000000] Early memory node ranges
+[2026-12-02T02:57:27.066745+00:00] Serial output: [    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.066756+00:00] Serial output: [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T02:57:27.066767+00:00] Serial output: [    0.000000] cma: Reserved 32 MiB at 0x00000000bb800000
+[2026-12-02T02:57:27.066777+00:00] Serial output: [    0.000000] psci: probing for conduit method from DT.
+[2026-12-02T02:57:27.066788+00:00] Serial output: [    0.000000] psci: PSCIv1.1 detected in firmware.
+[2026-12-02T02:57:27.066799+00:00] Serial output: [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[2026-12-02T02:57:27.066812+00:00] Serial output: [    0.000000] psci: Trusted OS migration not required
+[2026-12-02T02:57:27.066824+00:00] Serial output: [    0.000000] psci: SMC Calling Convention v1.0
+[2026-12-02T02:57:27.066836+00:00] Serial output: [    0.000000] percpu: Embedded 76 pages/cpu s186968 r8192 d116136 u311296
+[2026-12-02T02:57:27.066848+00:00] Serial output: [    0.000000] Detected PIPT I-cache on CPU0
+[2026-12-02T02:57:27.066859+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v2
+[2026-12-02T02:57:27.066878+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v3a
+[2026-12-02T02:57:27.066892+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v4
+[2026-12-02T02:57:27.066903+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-BHB
+[2026-12-02T02:57:27.066915+00:00] Serial output: [    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[2026-12-02T02:57:27.066950+00:00] Serial output: [    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[2026-12-02T02:57:27.066971+00:00] Serial output: [    0.000000] CPU features: detected: ARM erratum 1742098
+[2026-12-02T02:57:27.066985+00:00] Serial output: [    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[2026-12-02T02:57:27.067002+00:00] Serial output: [    0.000000] alternatives: applying boot alternatives
+[2026-12-02T02:57:27.067014+00:00] Serial output: [    0.000000] Kernel command line: console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/rh545mca7f6kd2xfrmpvqskl84k4fnlr-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900
+[2026-12-02T02:57:27.067027+00:00] Serial output: [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[2026-12-02T02:57:27.067041+00:00] Serial output: [    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[2026-12-02T02:57:27.067053+00:00] Serial output: [    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[2026-12-02T02:57:27.067064+00:00] Serial output: [    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[2026-12-02T02:57:27.067074+00:00] Serial output: [    0.000000] software IO TLB: area num 2.
+[2026-12-02T02:57:27.067085+00:00] Serial output: [    0.000000] software IO TLB: mapped [mem 0x00000000bb400000-0x00000000bb600000] (2MB)
+[2026-12-02T02:57:27.067097+00:00] Serial output: [    0.000000] Fallback order for Node 0: 0
+[2026-12-02T02:57:27.067109+00:00] Serial output: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[2026-12-02T02:57:27.067120+00:00] Serial output: [    0.000000] Policy zone: DMA
+[2026-12-02T02:57:27.067131+00:00] Serial output: [    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[2026-12-02T02:57:27.067143+00:00] Serial output: [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[2026-12-02T02:57:27.067154+00:00] Serial output: [    0.000000] allocated 4194304 bytes of page_ext
+[2026-12-02T02:57:27.067166+00:00] Serial output: [    0.000000] ftrace: allocating 75000 entries in 294 pages
+[2026-12-02T02:57:27.067177+00:00] Serial output: [    0.000000] ftrace: allocated 294 pages with 4 groups
+[2026-12-02T02:57:27.067188+00:00] Serial output: [    0.000000] rcu: Hierarchical RCU implementation.
+[2026-12-02T02:57:27.067200+00:00] Serial output: [    0.000000] rcu: 	RCU event tracing is enabled.
+[2026-12-02T02:57:27.067211+00:00] Serial output: [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=384 to nr_cpu_ids=2.
+[2026-12-02T02:57:27.067222+00:00] Serial output: [    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[2026-12-02T02:57:27.067234+00:00] Serial output: [    0.000000] 	Rude variant of Tasks RCU enabled.
+[2026-12-02T02:57:27.067245+00:00] Serial output: [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[2026-12-02T02:57:27.067257+00:00] Serial output: [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[2026-12-02T02:57:27.067281+00:00] Serial output: [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[2026-12-02T02:57:27.067302+00:00] Serial output: [    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T02:57:27.067316+00:00] Serial output: [    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T02:57:27.067328+00:00] Serial output: [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T02:57:27.067339+00:00] Serial output: [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[2026-12-02T02:57:27.067351+00:00] Serial output: [    0.000000] Root IRQ handler: gic_handle_irq
+[2026-12-02T02:57:27.067363+00:00] Serial output: [    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[2026-12-02T02:57:27.067374+00:00] Serial output: [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[2026-12-02T02:57:27.067386+00:00] Serial output: [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[2026-12-02T02:57:27.067402+00:00] Serial output: [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[2026-12-02T02:57:27.067414+00:00] Serial output: [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[2026-12-02T02:57:27.067426+00:00] Serial output: [    0.000067] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[2026-12-02T02:57:27.067438+00:00] Serial output: [    0.006110] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[2026-12-02T02:57:27.067450+00:00] Serial output: [    0.014041] Console: colour dummy device 80x25
+[2026-12-02T02:57:27.067462+00:00] Serial output: [    0.014552] printk: legacy console [tty0] enabled
+[2026-12-02T02:57:27.067474+00:00] Serial output: [    0.019313] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[2026-12-02T02:57:27.067489+00:00] Serial output: [    0.019541] pid_max: default: 32768 minimum: 301
+[2026-12-02T02:57:27.067501+00:00] Serial output: [    0.022176] LSM: initializing lsm=capability,landlock,yama,bpf,ima
+[2026-12-02T02:57:27.067512+00:00] Serial output: [    0.023605] landlock: Up and running.
+[2026-12-02T02:57:27.067524+00:00] Serial output: [    0.023661] Yama: becoming mindful.
+[2026-12-02T02:57:27.067535+00:00] Serial output: [    0.027742] LSM support for eBPF active
+[2026-12-02T02:57:27.067547+00:00] Serial output: [    0.030135] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-02T02:57:27.067559+00:00] Serial output: [    0.030233] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-02T02:57:27.067573+00:00] Serial output: [    0.080795] rcu: Hierarchical SRCU implementation.
+[2026-12-02T02:57:27.067585+00:00] Serial output: [    0.080897] rcu: 	Max phase no-delay instances is 1000.
+[2026-12-02T02:57:27.067597+00:00] Serial output: [    0.082643] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[2026-12-02T02:57:27.067648+00:00] Serial output: [    0.090416] EFI services will not be available.
+[2026-12-02T02:57:27.067673+00:00] Serial output: [    0.092386] smp: Bringing up secondary CPUs ...
+[2026-12-02T02:57:27.067690+00:00] Serial output: [    0.096984] Detected PIPT I-cache on CPU1
+[2026-12-02T02:57:27.067705+00:00] Serial output: [    0.097934] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[2026-12-02T02:57:27.067720+00:00] Serial output: [    0.103161] smp: Brought up 1 node, 2 CPUs
+[2026-12-02T02:57:27.067733+00:00] Serial output: [    0.103257] SMP: Total of 2 processors activated.
+[2026-12-02T02:57:27.067745+00:00] Serial output: [    0.103304] CPU: All CPU(s) started at EL1
+[2026-12-02T02:57:27.067757+00:00] Serial output: [    0.103630] CPU features: detected: 32-bit EL0 Support
+[2026-12-02T02:57:27.067769+00:00] Serial output: [    0.103665] CPU features: detected: 32-bit EL1 Support
+[2026-12-02T02:57:27.067781+00:00] Serial output: [    0.103756] CPU features: detected: CRC32 instructions
+[2026-12-02T02:57:27.067797+00:00] Serial output: [    0.103965] CPU features: detected: PMUv3
+[2026-12-02T02:57:27.067826+00:00] Serial output: [    0.114738] alternatives: applying system-wide alternatives
+[2026-12-02T02:57:27.067841+00:00] Serial output: [    0.149076] Memory: 1915124K/2097152K available (24384K kernel code, 7094K rwdata, 26608K rodata, 4736K init, 1103K bss, 138192K reserved, 32768K cma-reserved)
+[2026-12-02T02:57:27.067853+00:00] Serial output: [    0.181698] devtmpfs: initialized
+[2026-12-02T02:57:27.067864+00:00] Serial output: [    0.228498] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-02T02:57:27.067887+00:00] Serial output: [    0.228917] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[2026-12-02T02:57:27.067898+00:00] Serial output: [    0.233107] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[2026-12-02T02:57:27.067914+00:00] Serial output: [    0.233197] 0 pages in range for non-PLT usage
+[2026-12-02T02:57:27.067925+00:00] Serial output: [    0.233258] 508240 pages in range for PLT usage
+[2026-12-02T02:57:27.067967+00:00] Serial output: [    0.237534] pinctrl core: initialized pinctrl subsystem
+[2026-12-02T02:57:27.067980+00:00] Serial output: [    0.251337] DMI not present or invalid.
+[2026-12-02T02:57:27.067991+00:00] Serial output: [    0.273877] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[2026-12-02T02:57:27.068002+00:00] Serial output: [    0.289930] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[2026-12-02T02:57:27.068014+00:00] Serial output: [    0.292132] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[2026-12-02T02:57:27.068024+00:00] Serial output: [    0.294528] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[2026-12-02T02:57:27.068035+00:00] Serial output: [    0.295605] audit: initializing netlink subsys (disabled)
+[2026-12-02T02:57:27.068045+00:00] Serial output: [    0.299223] audit: type=2000 audit(0.260:1): state=initialized audit_enabled=0 res=1
+[2026-12-02T02:57:27.068056+00:00] Serial output: [    0.308491] thermal_sys: Registered thermal governor 'fair_share'
+[2026-12-02T02:57:27.068067+00:00] Serial output: [    0.308554] thermal_sys: Registered thermal governor 'bang_bang'
+[2026-12-02T02:57:27.068078+00:00] Serial output: [    0.308601] thermal_sys: Registered thermal governor 'step_wise'
+[2026-12-02T02:57:27.068088+00:00] Serial output: [    0.308623] thermal_sys: Registered thermal governor 'user_space'
+[2026-12-02T02:57:27.068099+00:00] Serial output: [    0.308640] thermal_sys: Registered thermal governor 'power_allocator'
+[2026-12-02T02:57:27.068109+00:00] Serial output: [    0.309405] cpuidle: using governor ladder
+[2026-12-02T02:57:27.068119+00:00] Serial output: [    0.309832] cpuidle: using governor menu
+[2026-12-02T02:57:27.068129+00:00] Serial output: [    0.311750] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[2026-12-02T02:57:27.068140+00:00] Serial output: [    0.312579] ASID allocator initialised with 32768 entries
+[2026-12-02T02:57:27.068150+00:00] Serial output: [    0.318724] Serial: AMBA PL011 UART driver
+[2026-12-02T02:57:27.068161+00:00] Serial output: [    0.371297] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[2026-12-02T02:57:27.068172+00:00] Serial output: [    0.373694] printk: console [ttyAMA0] enabled
+[2026-12-02T02:57:27.068182+00:00] Serial output: [    0.457247] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.068192+00:00] Serial output: [    0.457968] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[2026-12-02T02:57:27.068203+00:00] Serial output: [    0.458020] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.068214+00:00] Serial output: [    0.458040] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[2026-12-02T02:57:27.068224+00:00] Serial output: [    0.458060] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.068235+00:00] Serial output: [    0.458076] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[2026-12-02T02:57:27.068246+00:00] Serial output: [    0.458094] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[2026-12-02T02:57:27.068257+00:00] Serial output: [    0.458109] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[2026-12-02T02:57:27.068268+00:00] Serial output: [    0.481685] fbcon: Taking over console
+[2026-12-02T02:57:27.068279+00:00] Serial output: [    0.482038] ACPI: Interpreter disabled.
+[2026-12-02T02:57:27.068290+00:00] Serial output: [    0.489570] iommu: Default domain type: Translated
+[2026-12-02T02:57:27.068301+00:00] Serial output: [    0.489643] iommu: DMA domain TLB invalidation policy: strict mode
+[2026-12-02T02:57:27.068312+00:00] Serial output: [    0.494043] SCSI subsystem initialized
+[2026-12-02T02:57:27.068331+00:00] Serial output: [    0.498420] usbcore: registered new interface driver usbfs
+[2026-12-02T02:57:27.068342+00:00] Serial output: [    0.499457] usbcore: registered new interface driver hub
+[2026-12-02T02:57:27.068353+00:00] Serial output: [    0.499697] usbcore: registered new device driver usb
+[2026-12-02T02:57:27.068365+00:00] Serial output: [    0.501982] pps_core: LinuxPPS API ver. 1 registered
+[2026-12-02T02:57:27.068375+00:00] Serial output: [    0.502031] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[2026-12-02T02:57:27.068387+00:00] Serial output: [    0.502120] PTP clock support registered
+[2026-12-02T02:57:27.068398+00:00] Serial output: [    0.502437] EDAC MC: Ver: 3.0.0
+[2026-12-02T02:57:27.068410+00:00] Serial output: [    0.511866] scmi_core: SCMI protocol bus registered
+[2026-12-02T02:57:27.068421+00:00] Serial output: [    0.516032] FPGA manager framework
+[2026-12-02T02:57:27.068432+00:00] Serial output: [    0.528584] vgaarb: loaded
+[2026-12-02T02:57:27.068443+00:00] Serial output: [    0.535715] clocksource: Switched to clocksource arch_sys_counter
+[2026-12-02T02:57:27.068454+00:00] Serial output: [    0.557212] VFS: Disk quotas dquot_6.6.0
+[2026-12-02T02:57:27.068467+00:00] Serial output: [    0.557421] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[2026-12-02T02:57:27.068479+00:00] Serial output: [    0.564955] netfs: FS-Cache loaded
+[2026-12-02T02:57:27.068490+00:00] Serial output: [    0.566924] pnp: PnP ACPI: disabled
+[2026-12-02T02:57:27.068501+00:00] Serial output: [    0.595964] NET: Registered PF_INET protocol family
+[2026-12-02T02:57:27.068512+00:00] Serial output: [    0.597501] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[2026-12-02T02:57:27.068523+00:00] Serial output: [    0.688867] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-02T02:57:27.068534+00:00] Serial output: [    0.689195] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[2026-12-02T02:57:27.068546+00:00] Serial output: [    0.689377] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[2026-12-02T02:57:27.068567+00:00] Serial output: [    0.689973] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[2026-12-02T02:57:27.068581+00:00] Serial output: [    0.690242] TCP: Hash tables configured (established 16384 bind 16384)
+[2026-12-02T02:57:27.068595+00:00] Serial output: [    0.693575] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[2026-12-02T02:57:27.068609+00:00] Serial output: [    0.694067] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[2026-12-02T02:57:27.068631+00:00] Serial output: [    0.695152] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[2026-12-02T02:57:27.068642+00:00] Serial output: [    0.697231] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[2026-12-02T02:57:27.068653+00:00] Serial output: [    0.697797] NET: Registered PF_XDP protocol family
+[2026-12-02T02:57:27.068664+00:00] Serial output: [    0.698021] PCI: CLS 0 bytes, default 64
+[2026-12-02T02:57:27.068674+00:00] Serial output: [    0.701603] kvm [1]: HYP mode not available
+[2026-12-02T02:57:27.068685+00:00] Serial output: [    0.704332] Trying to unpack rootfs image as initramfs...
+[2026-12-02T02:57:27.068695+00:00] Serial output: [    0.860099] Initialise system trusted keyrings
+[2026-12-02T02:57:27.068706+00:00] Serial output: [    0.868054] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[2026-12-02T02:57:27.068717+00:00] Serial output: [    0.879950] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[2026-12-02T02:57:27.068727+00:00] Serial output: [    0.880649] 9p: Installing v9fs 9p2000 file system support
+[2026-12-02T02:57:27.068738+00:00] Serial output: [    0.928142] Key type asymmetric registered
+[2026-12-02T02:57:27.068748+00:00] Serial output: [    0.928343] Asymmetric key parser 'x509' registered
+[2026-12-02T02:57:27.068758+00:00] Serial output: [    0.928842] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[2026-12-02T02:57:27.068773+00:00] Serial output: [    0.929934] io scheduler mq-deadline registered
+[2026-12-02T02:57:27.068783+00:00] Serial output: [    0.930037] io scheduler kyber registered
+[2026-12-02T02:57:27.068794+00:00] Serial output: [    0.961168] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[2026-12-02T02:57:27.068804+00:00] Serial output: [    0.967708] ledtrig-cpu: registered to indicate activity on CPUs
+[2026-12-02T02:57:27.068815+00:00] Serial output: [    0.973299] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[2026-12-02T02:57:27.068825+00:00] Serial output: [    0.974062] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[2026-12-02T02:57:27.068836+00:00] Serial output: [    0.974670] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[2026-12-02T02:57:27.068847+00:00] Serial output: [    0.974768] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[2026-12-02T02:57:27.068857+00:00] Serial output: [    0.978512] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[2026-12-02T02:57:27.068876+00:00] Serial output: [    0.980058] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[2026-12-02T02:57:27.068890+00:00] Serial output: [    0.982247] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[2026-12-02T02:57:27.068900+00:00] Serial output: [    0.982762] pci_bus 0000:00: root bus resource [bus 00-ff]
+[2026-12-02T02:57:27.068915+00:00] Serial output: [    0.982898] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[2026-12-02T02:57:27.068951+00:00] Serial output: [    0.982971] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[2026-12-02T02:57:27.068978+00:00] Serial output: [    0.982999] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[2026-12-02T02:57:27.068994+00:00] Serial output: [    0.988571] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[2026-12-02T02:57:27.069025+00:00] Serial output: [    0.998734] pci 0000:00:01.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+[2026-12-02T02:57:27.069036+00:00] Serial output: [    0.999056] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[2026-12-02T02:57:27.069056+00:00] Serial output: [    1.000145] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.069072+00:00] Serial output: [    1.000233] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.069083+00:00] Serial output: [    1.000954] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[2026-12-02T02:57:27.069093+00:00] Serial output: [    1.001038] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+[2026-12-02T02:57:27.069103+00:00] Serial output: [    1.001067] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.069113+00:00] Serial output: [    1.001092] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.069124+00:00] Serial output: [    1.001129] pci 0000:00:02.0: ROM [mem 0x00000000-0x0007ffff pref]
+[2026-12-02T02:57:27.069134+00:00] Serial output: [    1.001557] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[2026-12-02T02:57:27.069143+00:00] Serial output: [    1.001625] pci 0000:00:03.0: BAR 0 [io  0x0000-0x007f]
+[2026-12-02T02:57:27.069153+00:00] Serial output: [    1.001652] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.069163+00:00] Serial output: [    1.001678] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.069173+00:00] Serial output: [    1.002046] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[2026-12-02T02:57:27.069183+00:00] Serial output: [    1.002109] pci 0000:00:04.0: BAR 0 [io  0x0000-0x007f]
+[2026-12-02T02:57:27.069194+00:00] Serial output: [    1.002135] pci 0000:00:04.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T02:57:27.069211+00:00] Serial output: [    1.002159] pci 0000:00:04.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T02:57:27.069229+00:00] Serial output: [    1.008733] pci 0000:00:02.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[2026-12-02T02:57:27.069241+00:00] Serial output: [    1.009086] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[2026-12-02T02:57:27.069253+00:00] Serial output: [    1.009301] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[2026-12-02T02:57:27.069265+00:00] Serial output: [    1.009379] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[2026-12-02T02:57:27.069296+00:00] Serial output: [    1.009433] pci 0000:00:04.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[2026-12-02T02:57:27.069309+00:00] Serial output: [    1.009534] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[2026-12-02T02:57:27.069320+00:00] Serial output: [    1.009595] pci 0000:00:02.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[2026-12-02T02:57:27.069331+00:00] Serial output: [    1.009642] pci 0000:00:03.0: BAR 1 [mem 0x10082000-0x10082fff]: assigned
+[2026-12-02T02:57:27.069342+00:00] Serial output: [    1.009685] pci 0000:00:04.0: BAR 1 [mem 0x10083000-0x10083fff]: assigned
+[2026-12-02T02:57:27.069353+00:00] Serial output: [    1.009744] pci 0000:00:03.0: BAR 0 [io  0x1000-0x107f]: assigned
+[2026-12-02T02:57:27.069364+00:00] Serial output: [    1.009810] pci 0000:00:04.0: BAR 0 [io  0x1080-0x10ff]: assigned
+[2026-12-02T02:57:27.069375+00:00] Serial output: [    1.009837] pci 0000:00:01.0: BAR 0 [io  0x1100-0x111f]: assigned
+[2026-12-02T02:57:27.069386+00:00] Serial output: [    1.009861] pci 0000:00:02.0: BAR 0 [io  0x1120-0x113f]: assigned
+[2026-12-02T02:57:27.069397+00:00] Serial output: [    1.010250] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[2026-12-02T02:57:27.069409+00:00] Serial output: [    1.010322] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[2026-12-02T02:57:27.069420+00:00] Serial output: [    1.010361] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[2026-12-02T02:57:27.069430+00:00] Serial output: [    1.088477] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.069441+00:00] Serial output: [    1.093363] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.069452+00:00] Serial output: [    1.095083] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.069463+00:00] Serial output: [    1.097733] virtio-pci 0000:00:04.0: enabling device (0000 -> 0003)
+[2026-12-02T02:57:27.069474+00:00] Serial output: [    1.115574] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[2026-12-02T02:57:27.069485+00:00] Serial output: [    1.125269] msm_serial: driver initialized
+[2026-12-02T02:57:27.069498+00:00] Serial output: [    1.126083] SuperH (H)SCI(F) driver initialized
+[2026-12-02T02:57:27.069509+00:00] Serial output: [    1.126443] STM32 USART driver initialized
+[2026-12-02T02:57:27.069523+00:00] Serial output: [    1.171865] loop: module loaded
+[2026-12-02T02:57:27.069534+00:00] Serial output: [    1.172681] virtio_blk virtio2: 2/0/0 default/read/poll queues
+[2026-12-02T02:57:27.069545+00:00] Serial output: [    1.177982] virtio_blk virtio2: [vda] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[2026-12-02T02:57:27.069556+00:00] Serial output: [    1.190486]  vda: vda1 vda2
+[2026-12-02T02:57:27.069567+00:00] Serial output: [    1.193151] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[2026-12-02T02:57:27.069578+00:00] Serial output: [    1.194760] virtio_blk virtio3: [vdb] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[2026-12-02T02:57:27.069589+00:00] Serial output: [    1.200985] megasas: 07.734.00.00-rc1
+[2026-12-02T02:57:27.069600+00:00] Serial output: [    1.207745] physmap-flash 0.flash: physmap platform flash device: [mem 0x00000000-0x03ffffff]
+[2026-12-02T02:57:27.069612+00:00] Serial output: [    1.209643] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[2026-12-02T02:57:27.069626+00:00] Serial output: [    1.210182] Intel/Sharp Extended Query Table at 0x0031
+[2026-12-02T02:57:27.069637+00:00] Serial output: [    1.214926] Using buffer write method
+[2026-12-02T02:57:27.069649+00:00] Serial output: [    1.216123] physmap-flash 0.flash: physmap platform flash device: [mem 0x04000000-0x07ffffff]
+[2026-12-02T02:57:27.069660+00:00] Serial output: [    1.216913] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[2026-12-02T02:57:27.069671+00:00] Serial output: [    1.217010] Intel/Sharp Extended Query Table at 0x0031
+[2026-12-02T02:57:27.069682+00:00] Serial output: [    1.217775] Using buffer write method
+[2026-12-02T02:57:27.069693+00:00] Serial output: [    1.217922] Concatenating MTD devices:
+[2026-12-02T02:57:27.069704+00:00] Serial output: [    1.217959] (0): "0.flash"
+[2026-12-02T02:57:27.069715+00:00] Serial output: [    1.217981] (1): "0.flash"
+[2026-12-02T02:57:27.069726+00:00] Serial output: [    1.217999] into device "0.flash"
+[2026-12-02T02:57:27.069737+00:00] Serial output: [    2.000710] Freeing initrd memory: 27888K
+[2026-12-02T02:57:27.069747+00:00] Serial output: [    2.202225] tun: Universal TUN/TAP device driver, 1.6
+[2026-12-02T02:57:27.069757+00:00] Serial output: [    2.217308] thunder_xcv, ver 1.0
+[2026-12-02T02:57:27.069768+00:00] Serial output: [    2.217549] thunder_bgx, ver 1.0
+[2026-12-02T02:57:27.069779+00:00] Serial output: [    2.217709] nicpf, ver 1.0
+[2026-12-02T02:57:27.069790+00:00] Serial output: [    2.221835] e1000: Intel(R) PRO/1000 Network Driver
+[2026-12-02T02:57:27.069802+00:00] Serial output: [    2.221891] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[2026-12-02T02:57:27.069813+00:00] Serial output: [    2.222138] e1000e: Intel(R) PRO/1000 Network Driver
+[2026-12-02T02:57:27.069824+00:00] Serial output: [    2.222190] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[2026-12-02T02:57:27.069835+00:00] Serial output: [    2.222517] igb: Intel(R) Gigabit Ethernet Network Driver
+[2026-12-02T02:57:27.069847+00:00] Serial output: [    2.222579] igb: Copyright (c) 2007-2014 Intel Corporation.
+[2026-12-02T02:57:27.069874+00:00] Serial output: [    2.222765] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[2026-12-02T02:57:27.069890+00:00] Serial output: [    2.222812] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[2026-12-02T02:57:27.069902+00:00] Serial output: [    2.224657] sky2: driver version 1.30
+[2026-12-02T02:57:27.069914+00:00] Serial output: [    2.241871] usbcore: registered new interface driver usb-storage
+[2026-12-02T02:57:27.069951+00:00] Serial output: [    2.242716] usbcore: registered new interface driver usbserial_generic
+[2026-12-02T02:57:27.069972+00:00] Serial output: [    2.242948] usbserial: USB Serial support registered for generic
+[2026-12-02T02:57:27.069986+00:00] Serial output: [    2.249055] hv_vmbus: registering driver hyperv_keyboard
+[2026-12-02T02:57:27.070001+00:00] Serial output: [    2.260630] rtc-pl031 9010000.pl031: registered as rtc0
+[2026-12-02T02:57:27.070013+00:00] Serial output: [    2.261432] rtc-pl031 9010000.pl031: setting system clock to 2026-12-02T02:42:31 UTC (1796179351)
+[2026-12-02T02:57:27.070026+00:00] Serial output: [    2.265547] i2c_dev: i2c /dev entries driver
+[2026-12-02T02:57:27.070038+00:00] Serial output: [    2.280342] sdhci: Secure Digital Host Controller Interface driver
+[2026-12-02T02:57:27.070050+00:00] Serial output: [    2.280409] sdhci: Copyright(c) Pierre Ossman
+[2026-12-02T02:57:27.070062+00:00] Serial output: [    2.281833] Synopsys Designware Multimedia Card Interface Driver
+[2026-12-02T02:57:27.070075+00:00] Serial output: [    2.284084] sdhci-pltfm: SDHCI platform and OF driver helper
+[2026-12-02T02:57:27.070087+00:00] Serial output: [    2.292220] hid: raw HID events driver (C) Jiri Kosina
+[2026-12-02T02:57:27.070099+00:00] Serial output: [    2.296354] usbcore: registered new interface driver usbhid
+[2026-12-02T02:57:27.070114+00:00] Serial output: [    2.296415] usbhid: USB HID core driver
+[2026-12-02T02:57:27.070127+00:00] Serial output: [    2.308118] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[2026-12-02T02:57:27.070139+00:00] Serial output: [    2.316693] drop_monitor: Initializing network drop monitor service
+[2026-12-02T02:57:27.070151+00:00] Serial output: [    2.317998] NET: Registered PF_INET6 protocol family
+[2026-12-02T02:57:27.070163+00:00] Serial output: [    2.331953] Segment Routing with IPv6
+[2026-12-02T02:57:27.070176+00:00] Serial output: [    2.332446] In-situ OAM (IOAM) with IPv6
+[2026-12-02T02:57:27.070188+00:00] Serial output: [    2.333576] NET: Registered PF_PACKET protocol family
+[2026-12-02T02:57:27.070200+00:00] Serial output: [    2.334920] 9pnet: Installing 9P2000 support
+[2026-12-02T02:57:27.070211+00:00] Serial output: [    2.336126] Key type dns_resolver registered
+[2026-12-02T02:57:27.070222+00:00] Serial output: [    2.369139] registered taskstats version 1
+[2026-12-02T02:57:27.070233+00:00] Serial output: [    2.372431] Loading compiled-in X.509 certificates
+[2026-12-02T02:57:27.070244+00:00] Serial output: [    2.420816] Demotion targets for Node 0: null
+[2026-12-02T02:57:27.070255+00:00] Serial output: [    2.422266] Key type .fscrypt registered
+[2026-12-02T02:57:27.070266+00:00] Serial output: [    2.422323] Key type fscrypt-provisioning registered
+[2026-12-02T02:57:27.070277+00:00] Serial output: [    2.426011] ima: No TPM chip found, activating TPM-bypass!
+[2026-12-02T02:57:27.070288+00:00] Serial output: [    2.426184] ima: Allocated hash algorithm: sha1
+[2026-12-02T02:57:27.070299+00:00] Serial output: [    2.460670] ima: No architecture policies found
+[2026-12-02T02:57:27.070310+00:00] Serial output: [    2.473098] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[2026-12-02T02:57:27.070321+00:00] Serial output: [    2.521614] clk: Disabling unused clocks
+[2026-12-02T02:57:27.070332+00:00] Serial output: [    2.521895] PM: genpd: Disabling unused power domains
+[2026-12-02T02:57:27.070343+00:00] Serial output: [    2.605967] Freeing unused kernel memory: 4736K
+[2026-12-02T02:57:27.070354+00:00] Serial output: [    2.607613] Run /init as init process
+[2026-12-02T02:57:27.070365+00:00] Serial output: [    2.888421] systemd[1]: Successfully made /usr/ read-only.
+[2026-12-02T02:57:27.070376+00:00] Serial output: [    3.245334] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[2026-12-02T02:57:27.070389+00:00] Serial output: [    3.245716] systemd[1]: Detected virtualization qemu.
+[2026-12-02T02:57:27.070399+00:00] Serial output: [    3.246247] systemd[1]: Detected architecture arm64.
+[2026-12-02T02:57:27.070410+00:00] Serial output: [    3.246380] systemd[1]: Running in initrd.
+[2026-12-02T02:57:27.070420+00:00] Serial output: [    3.270772] systemd[1]: Initializing machine ID from random generator.
+[2026-12-02T02:57:27.070430+00:00] Serial output: [    3.276137] systemd[1]: Hostname set to <nixos>.
+[2026-12-02T02:57:27.070441+00:00] Serial output: [    4.598834] systemd[1]: Queued start job for default target Initrd Default Target.
+[2026-12-02T02:57:27.070451+00:00] Serial output: [    4.666784] systemd[1]: Created slice Slice /system/modprobe.
+[2026-12-02T02:57:27.070461+00:00] Serial output: [    4.676217] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[2026-12-02T02:57:27.070472+00:00] Serial output: [    4.678947] systemd[1]: Expecting device /dev/disk/by-label/NIXOS_SD...
+[2026-12-02T02:57:27.070482+00:00] Serial output: [    4.682845] systemd[1]: Reached target Path Units.
+[2026-12-02T02:57:27.070494+00:00] Serial output: [    4.685750] systemd[1]: Reached target Slice Units.
+[2026-12-02T02:57:27.070505+00:00] Serial output: [    4.688930] systemd[1]: Reached target Swaps.
+[2026-12-02T02:57:27.070532+00:00] Serial output: [    4.691015] systemd[1]: Reached target Timer Units.
+[2026-12-02T02:57:27.070544+00:00] Serial output: [    4.702035] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[2026-12-02T02:57:27.070555+00:00] Serial output: [    4.706542] systemd[1]: Listening on Journal Socket (/dev/log).
+[2026-12-02T02:57:27.070566+00:00] Serial output: [    4.710492] systemd[1]: Listening on Journal Sockets.
+[2026-12-02T02:57:27.070577+00:00] Serial output: [    4.714940] systemd[1]: Listening on udev Control Socket.
+[2026-12-02T02:57:27.070588+00:00] Serial output: [    4.718679] systemd[1]: Listening on udev Kernel Socket.
+[2026-12-02T02:57:27.070599+00:00] Serial output: [    4.720714] systemd[1]: Reached target Socket Units.
+[2026-12-02T02:57:27.070618+00:00] Serial output: [    4.757577] systemd[1]: Starting Create List of Static Device Nodes...
+[2026-12-02T02:57:27.070631+00:00] Serial output: [    4.760730] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[2026-12-02T02:57:27.070642+00:00] Serial output: [    4.793189] systemd[1]: Mounting Kernel Configuration File System...
+[2026-12-02T02:57:27.070652+00:00] Serial output: [    4.921183] systemd[1]: Starting Journal Service...
+[2026-12-02T02:57:27.070663+00:00] Serial output: [    4.993708] systemd[1]: Starting Load Kernel Modules...
+[2026-12-02T02:57:27.070675+00:00] Serial output: [    4.995878] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-02T02:57:27.070686+00:00] Serial output: [    5.129183] systemd[1]: Starting Coldplug All udev Devices...
+[2026-12-02T02:57:27.070696+00:00] Serial output: [    5.233165] systemd[1]: Finished Create List of Static Device Nodes.
+[2026-12-02T02:57:27.070708+00:00] Serial output: [    5.329352] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[2026-12-02T02:57:27.070719+00:00] Serial output: [    5.429356] systemd[1]: Mounted Kernel Configuration File System.
+[2026-12-02T02:57:27.070729+00:00] Serial output: [    5.613099] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[2026-12-02T02:57:27.070740+00:00] Serial output: [    5.622327] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[2026-12-02T02:57:27.070750+00:00] Serial output: [    5.697281] systemd[1]: Finished Load Kernel Modules.
+[2026-12-02T02:57:27.070761+00:00] Serial output: [    5.773774] systemd[1]: Starting Apply Kernel Variables...
+[2026-12-02T02:57:27.070771+00:00] Serial output: [    6.008446] systemd-journald[78]: Collecting audit messages is disabled.
+[2026-12-02T02:57:27.070781+00:00] Serial output: [    6.122849] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[2026-12-02T02:57:27.070792+00:00] Serial output: [    6.171001] systemd[1]: Starting Create Static Device Nodes in /dev...
+[2026-12-02T02:57:27.070803+00:00] Serial output: [    6.485681] systemd[1]: Finished Apply Kernel Variables.
+[2026-12-02T02:57:27.070814+00:00] Serial output: [    6.713217] systemd[1]: Finished Create Static Device Nodes in /dev.
+[2026-12-02T02:57:27.070824+00:00] Serial output: [    6.719788] systemd[1]: Reached target Preparation for Local File Systems.
+[2026-12-02T02:57:27.070835+00:00] Serial output: [    6.721118] systemd[1]: Reached target Local File Systems.
+[2026-12-02T02:57:27.070845+00:00] Serial output: [    6.744508] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[2026-12-02T02:57:27.070855+00:00] Serial output: [    7.182804] systemd[1]: Started Journal Service.
+[2026-12-02T02:57:27.070871+00:00] Serial output: [   29.358810] virtio_net virtio1 enp0s2: renamed from eth0
+[2026-12-02T02:57:27.070885+00:00] Serial output: [   33.707887] EXT4-fs (vda2): mounted filesystem 44444444-4444-4444-8888-888888888888 r/w with ordered data mode. Quota mode: none.
+[2026-12-02T02:57:27.070898+00:00] Serial output: [   48.376379] systemd-journald[78]: Received SIGTERM from PID 1 (systemd).
+[2026-12-02T02:57:27.070909+00:00] Serial output: [   49.864806] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[2026-12-02T02:57:27.070921+00:00] Serial output: [   49.865262] systemd[1]: Detected virtualization qemu.
+[2026-12-02T02:57:27.070958+00:00] Serial output: [   49.865817] systemd[1]: Detected architecture arm64.
+[2026-12-02T02:57:27.070974+00:00] Serial output: [   49.866871] systemd[1]: Detected first boot.
+[2026-12-02T02:57:27.070989+00:00] Serial output: [   49.889853] systemd[1]: Cannot create '/etc/machine-id': No space left on device
+[2026-12-02T02:57:27.071001+00:00] Serial output: [   50.942570] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[2026-12-02T02:57:27.071011+00:00] Serial output: [   51.938952] systemd[1]: Applying preset policy.
+[2026-12-02T02:57:27.071022+00:00] Serial output: [   51.962746] systemd[1]: Populated /etc with preset unit settings.
+[2026-12-02T02:57:27.071033+00:00] Serial output: [   52.893294] systemd[1]: systemd-journald.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+[2026-12-02T02:57:27.071044+00:00] Serial output: [   52.956501] systemd[1]: systemd-journald-dev-log.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+[2026-12-02T02:57:27.071055+00:00] Serial output: [   53.004656] systemd[1]: systemd-udevd-kernel.socket: Unit configuration changed while unit was running, and no socket file descriptors are open. Unit not functional until restarted.
+[2026-12-02T02:57:27.071066+00:00] Serial output: [   53.060856] systemd[1]: Unit default.target not found.
+[2026-12-02T02:57:27.071076+00:00] Serial output: [   53.061160] systemd[1]: Falling back to rescue.target.
+[2026-12-02T02:57:27.071086+00:00] Serial output: [   53.061782] systemd[1]: Unit rescue.target not found.
+[2026-12-02T02:57:27.071097+00:00] Serial output: [   53.130395] systemd[1]: Freezing execution.
