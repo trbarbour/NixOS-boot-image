@@ -508,11 +508,19 @@ def _low_space_handler(vm: Any, child: Any, log: Callable[[str], None]) -> Calla
     return on_low
 
 
-def qemu_base_command(machine: Machine) -> List[str]:
-    """QEMU with the machine, 2 GiB, 2 CPUs, no display, serial on stdio."""
+def qemu_common_args() -> List[str]:
+    """Every VM's QEMU arguments: 2 GiB, 2 CPUs, no display, no reboot.
+
+    ``-accel kvm -accel tcg``: QEMU takes the first that works, so KVM where
+    the host has it (CI's x86 runners) and TCG elsewhere (verified
+    2026-12-02: without /dev/kvm both emulators start, "kvm support:
+    disabled" / "not compiled"; task queue item 18, design D3)."""
 
     return [
-        machine.executable,
+        "-accel",
+        "kvm",
+        "-accel",
+        "tcg",
         "-m",
         "2048",
         "-smp",
@@ -520,10 +528,13 @@ def qemu_base_command(machine: Machine) -> List[str]:
         "-display",
         "none",
         "-no-reboot",
-        "-serial",
-        "stdio",
-        *machine.platform_args,
     ]
+
+
+def qemu_base_command(machine: Machine) -> List[str]:
+    """QEMU with the machine and the common arguments, serial on stdio."""
+
+    return [machine.executable, *qemu_common_args(), "-serial", "stdio", *machine.platform_args]
 
 
 def _launch_boot_image_vm(
@@ -1047,6 +1058,7 @@ __all__ = [
     "_launch_boot_image_vm",
     "allocate_ssh_forward_port",
     "qemu_base_command",
+    "qemu_common_args",
     "boot_image_build",
     "boot_image_iso",
     "boot_ssh_key_pair",

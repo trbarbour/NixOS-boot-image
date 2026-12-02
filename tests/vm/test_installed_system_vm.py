@@ -42,7 +42,7 @@ import pytest
 
 from tests.root_password_data import TEST_ROOT_PASSWORD_HASH
 from tests.vm.controller import BootImageVM
-from tests.vm.fixtures import SSHKeyPair, allocate_ssh_forward_port
+from tests.vm.fixtures import SSHKeyPair, allocate_ssh_forward_port, qemu_common_args
 from tests.vm.scsi_disks import ScsiDisk, scsi_disk_args
 
 pytestmark = [pytest.mark.vm, pytest.mark.slow]
@@ -162,7 +162,7 @@ def test_installed_system_with_a_static_address_is_reachable(
     port = allocate_ssh_forward_port()
     serial = tmp_path / "installed-serial.log"
     cmd = [
-        qemu_executable, "-m", "2048", "-smp", "2", "-display", "none", "-no-reboot",
+        qemu_executable, *qemu_common_args(),
         "-serial", f"file:{serial}",
         *scsi_disk_args(raid_scsi_disks),
         "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{port}-{STATIC_ADDRESS}:22",
