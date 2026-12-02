@@ -1,6 +1,6 @@
 # Automated Pre-NixOS Setup — Design (per Design-Debate Template)
 
-**Doc status:** Draft v0.44
+**Doc status:** Draft v0.45
 **Date:** 2026-10-30 (UTC)
 **Author:** ChatGPT  
 **Based on:** `generic-debate-design-prompt-template.md` → applied to `automated-pre-nixos-setup.md` requirements
@@ -236,6 +236,12 @@ Provision bare-metal servers to a **known, repeatable disk + network baseline** 
 - Rejected:
   - growing the partition in the initrd before activation (it changes the stock boot order and writes to the card earlier);
   - building the filesystem ourselves (a fork of nixpkgs' builder).
+
+### 7.8.3 Installer initrd emergency shell [R-A4]
+- `boot.initrd.systemd.emergencyAccess = true` in the installer module, so a stage-1 failure drops to a root shell on `/dev/console` (the primary console, R-C2) without a password. NixOS's default locks it ("Cannot open access to console, the root account is locked", #364).
+- The ISO already had it from nixpkgs' installation-CD profile; the SD installer did not.
+- No site override (user, 2026-12-02): anyone at the console can already log in as root without a password in stage 2, so locking stage 1 alone protects nothing. If an installer ever gets a console password, the initrd shell should take the same hash (`emergencyAccess` accepts one).
+- The installed system is unchanged.
 
 ### 7.9 Outputs
 - `/var/log/pre‑nixos/plan.json` — full machine‑readable plan.

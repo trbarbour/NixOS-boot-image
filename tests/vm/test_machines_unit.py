@@ -41,3 +41,17 @@ def test_aarch64_machine_boots_the_closure_with_the_card_first(tmp_path: Path) -
     assert args[args.index("-kernel") + 1] == str(top / "kernel")
     assert args[args.index("-initrd") + 1] == str(top / "initrd")
     assert args[-2:] == ("-drive", f"file={card},if=virtio,format=raw")
+
+
+def test_aarch64_extra_kernel_parameters_come_last(tmp_path: Path) -> None:
+    """Item 60: a test can boot to a given target (rd.systemd.unit=...).
+    The extra parameters follow everything else, so they win over defaults."""
+
+    top = _toplevel(tmp_path)
+    line = Aarch64System(top).kernel_command_line(("rd.systemd.unit=emergency.target",))
+    assert line == Aarch64System(top).kernel_command_line() + " rd.systemd.unit=emergency.target"
+    card = tmp_path / "sd.img"
+    args = aarch64_machine(
+        "qemu-system-aarch64", Aarch64System(top), card, extra_kernel_params=("rd.systemd.unit=emergency.target",)
+    ).platform_args
+    assert args[args.index("-append") + 1] == line

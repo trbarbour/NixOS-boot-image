@@ -241,3 +241,10 @@ Closed task-queue items, kept verbatim with their full history when they leave `
    - Last AArch64 passes: VM 4/4 at 0.22.0 (2026-10-23), CM4 acceptance at 0.22.1 (2026-10-24). Everything since (nixpkgs 26.05.20261031, kernel 6.18.60; 0.23.0–0.33.1) was tested on x86 only.
    - 2026-12-02T02:23Z: `tests/vm/test_aarch64_boot.py` started on main (71983ed) to reproduce.
    - Asked the user: the image's version and how the card was written; whether the installer's initrd emergency shell should be reachable.
+
+## Closed 2026-12-02: item 60 (fixed in 0.34.0)
+
+60. **Make the installers' initrd emergency shell reachable.** *(user decision, 2026-12-02, during item 59 / #364)*
+   - On the CM4 the stage-1 failure ended in "Cannot open access to console, the root account is locked", so its cause could not be read on the board.
+   - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). **User, 2026-12-02: "OK, no override; go ahead with item 60 after the merge."**
+   - Plan, test first: `boot.initrd.systemd.emergencyAccess = true` in the installer module (ISO and SD); a requirement in reqs §2.7; a flake check on both configurations; an AArch64 VM test booting with `rd.systemd.unit=emergency.target` that expects a root shell on serial.

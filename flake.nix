@@ -1021,6 +1021,22 @@
             pkgs.runCommand "sd-root-headroom" {} ''
               touch $out
             '';
+          # Item 60 (reqs R-A4): both installers' initrd emergency shell is
+          # reachable on the console, without a password, as their stage-2
+          # console login is.  The initrd's /etc/shadow gives root an empty
+          # password; NixOS's default "*" locks it (#364: "Cannot open access
+          # to console, the root account is locked").
+          installer-initrd-emergency-access =
+            let
+              shadowOf = c: c.config.boot.initrd.systemd.contents."/etc/shadow".text;
+              open = c: c.config.boot.initrd.systemd.emergencyAccess == true
+                && pkgs.lib.hasPrefix "root::" (shadowOf c);
+            in
+            assert pkgs.lib.assertMsg (open preInstallerConfig && open aarch64Config)
+              "an installer's initrd emergency shell is locked: ISO ${shadowOf preInstallerConfig}, SD ${shadowOf aarch64Config}";
+            pkgs.runCommand "installer-initrd-emergency-access" {} ''
+              touch $out
+            '';
         };
         devShells = {
           default = pkgs.mkShell {

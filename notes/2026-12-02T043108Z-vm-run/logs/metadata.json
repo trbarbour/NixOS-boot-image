@@ -1,0 +1,61 @@
+{
+  "artifact": {
+    "deriver": "/nix/store/qpcjx31i24jl4b7b4mj19616g59sckvs-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso.drv",
+    "iso_path": "/nix/store/4i7gr2lva4r2fjbdlc9ilpsvsfpr0qfh-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso/iso/pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso",
+    "nar_hash": "sha256-/hUZliJ2S5pI839zq/cf6UgdjLfkZi2br8AIC+gky/U=",
+    "root_key_fingerprint": "256 SHA256:qu09I7tNvjHuiZdeAAjZf6o2D2f7YnuizUPO9BgRaZM boot-image-vm-test (ED25519)",
+    "store_path": "/nix/store/4i7gr2lva4r2fjbdlc9ilpsvsfpr0qfh-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso"
+  },
+  "diagnostics": {
+    "artifacts": [],
+    "directory": "/home/user/NixOS-boot-image/notes/2026-12-02T043108Z-vm-run/logs/diagnostics"
+  },
+  "generated_at": "2026-12-02T04:31:10.016352+00:00",
+  "logs": {
+    "harness": "/home/user/NixOS-boot-image/notes/2026-12-02T043108Z-vm-run/logs/harness.log",
+    "serial": "/home/user/NixOS-boot-image/notes/2026-12-02T043108Z-vm-run/logs/serial.log"
+  },
+  "qemu": {
+    "command": [
+      "/usr/bin/qemu-system-x86_64",
+      "-m",
+      "2048",
+      "-smp",
+      "2",
+      "-display",
+      "none",
+      "-no-reboot",
+      "-serial",
+      "stdio",
+      "-boot",
+      "d",
+      "-cdrom",
+      "/nix/store/4i7gr2lva4r2fjbdlc9ilpsvsfpr0qfh-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso/iso/pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso",
+      "-drive",
+      "file=/tmp/pytest-of-root/pytest-37/boot-image-disk-primary0/disk.img,if=virtio,format=raw",
+      "-qmp",
+      "unix:/tmp/qmp-q6xyyrf7/qmp.sock,server=on,wait=off",
+      "-device",
+      "virtio-rng-pci",
+      "-netdev",
+      "user,id=net0,hostfwd=tcp:127.0.0.1:46999-:22",
+      "-device",
+      "virtio-net-pci,netdev=net0"
+    ],
+    "disk_image": "/tmp/pytest-of-root/pytest-37/boot-image-disk-primary0/disk.img",
+    "version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  },
+  "ssh": {
+    "executable": "/usr/bin/ssh",
+    "host": "127.0.0.1",
+    "port": 46999
+  },
+  "timings": {
+    "boot_to_login_seconds": 92.846,
+    "boot_to_ssh_seconds": 181.783,
+    "build_seconds": 183.48,
+    "end": "2026-12-02T04:34:17.267423+00:00",
+    "start": "2026-12-02T04:31:08.946027+00:00",
+    "total_seconds": 187.243
+  }
+}

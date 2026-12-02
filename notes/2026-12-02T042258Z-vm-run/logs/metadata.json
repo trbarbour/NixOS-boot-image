@@ -1,0 +1,69 @@
+{
+  "artifact": {
+    "deriver": "/nix/store/rv48dmrl546070nrr8djrd9r50y3zpqz-pre-nixos-0.34.0-20261202041536-s3aba9d81-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst.drv",
+    "iso_path": "/nix/store/yy864735rjcck8y8ymzv16dqr75am1ln-pre-nixos-0.34.0-20261202041536-s3aba9d81-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst/sd-image/pre-nixos-0.34.0-20261202041536-s3aba9d81-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst",
+    "nar_hash": "sha256-Z1DoAQp02mEIH05LSZziymfXHveS5R61Qut6JiHRy2w=",
+    "root_key_fingerprint": "256 SHA256:R5rycZ3yp8MNf0fWeRzAumybTtbxbmUtTo7sJMBCab0 boot-image-vm-test (ED25519)",
+    "store_path": "/nix/store/yy864735rjcck8y8ymzv16dqr75am1ln-pre-nixos-0.34.0-20261202041536-s3aba9d81-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst"
+  },
+  "diagnostics": {
+    "artifacts": [],
+    "directory": "/home/user/NixOS-boot-image/notes/2026-12-02T042258Z-vm-run/logs/diagnostics"
+  },
+  "generated_at": "2026-12-02T04:22:58.280834+00:00",
+  "logs": {
+    "harness": "/home/user/NixOS-boot-image/notes/2026-12-02T042258Z-vm-run/logs/harness.log",
+    "serial": "/home/user/NixOS-boot-image/notes/2026-12-02T042258Z-vm-run/logs/serial.log"
+  },
+  "qemu": {
+    "command": [
+      "/usr/bin/qemu-system-aarch64",
+      "-m",
+      "2048",
+      "-smp",
+      "2",
+      "-display",
+      "none",
+      "-no-reboot",
+      "-serial",
+      "stdio",
+      "-M",
+      "virt",
+      "-cpu",
+      "cortex-a72",
+      "-kernel",
+      "/nix/store/i6yd1zrxzs4fzcp6shbpacdb7vjjs51l-nixos-system-nixos-sd-card-26.05.20261031.fa13731/kernel",
+      "-initrd",
+      "/nix/store/i6yd1zrxzs4fzcp6shbpacdb7vjjs51l-nixos-system-nixos-sd-card-26.05.20261031.fa13731/initrd",
+      "-append",
+      "console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/i6yd1zrxzs4fzcp6shbpacdb7vjjs51l-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900",
+      "-drive",
+      "file=/tmp/pytest-of-root/pytest-36/aarch64-sd-card1/sd.img,if=virtio,format=raw",
+      "-drive",
+      "file=/tmp/pytest-of-root/pytest-36/boot-image-disk-aarch64-target0/disk.img,if=virtio,format=raw",
+      "-qmp",
+      "unix:/tmp/qmp-mdkiwu8_/qmp.sock,server=on,wait=off",
+      "-device",
+      "virtio-rng-pci",
+      "-netdev",
+      "user,id=net0,hostfwd=tcp:127.0.0.1:60027-:22",
+      "-device",
+      "virtio-net-pci,netdev=net0"
+    ],
+    "disk_image": "/tmp/pytest-of-root/pytest-36/boot-image-disk-aarch64-target0/disk.img",
+    "version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  },
+  "ssh": {
+    "executable": "/usr/bin/ssh",
+    "host": "127.0.0.1",
+    "port": 60027
+  },
+  "timings": {
+    "boot_to_login_seconds": 168.307,
+    "boot_to_ssh_seconds": 275.639,
+    "build_seconds": 422.04,
+    "end": "2026-12-02T04:27:49.937252+00:00",
+    "start": "2026-12-02T04:22:58.268177+00:00",
+    "total_seconds": 291.651
+  }
+}

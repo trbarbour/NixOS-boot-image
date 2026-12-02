@@ -185,3 +185,6 @@
 
 ### v0.44 — 2026-12-02
 - §7.8.2 (new): the SD image's root filesystem is grown by 256 MiB at build time, and the build fails without 8192 free inodes and 128 MiB; nixpkgs' shrink-to-minimum had left 49 free inodes and the first boot failed at Switch Root (R-P3, #364, task queue item 59).
+
+### v0.45 — 2026-12-02
+- §7.8.3 (new): the installers' initrd emergency shell is reachable on the console without a password; the SD installer's was locked (R-A4, task queue item 60, #364).
