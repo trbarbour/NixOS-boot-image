@@ -248,3 +248,21 @@ Closed task-queue items, kept verbatim with their full history when they leave `
    - On the CM4 the stage-1 failure ended in "Cannot open access to console, the root account is locked", so its cause could not be read on the board.
    - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). **User, 2026-12-02: "OK, no override; go ahead with item 60 after the merge."**
    - Plan, test first: `boot.initrd.systemd.emergencyAccess = true` in the installer module (ISO and SD); a requirement in reqs §2.7; a flake check on both configurations; an AArch64 VM test booting with `rd.systemd.unit=emergency.target` that expects a root shell on serial.
+
+## Closed 2026-12-02: item 18 (done in 0.34.1, #367)
+
+18. **CI tiers 2 and 3, and the mypy ratchet.** *(user request, 2026-10-21; tier 1 is trbarbour/NixOS-boot-image#318)*
+    - 2026-10-21: #318 merged; `pre_nixos/boot_order.py` added to `[tool.mypy] files` on #317's branch.
+    - Tier 2: x86 VM tests (about 1 h), nightly or on a label.
+    - Tier 3: AArch64 image and VM tests under emulation; needs a binary cache (e.g. Cachix) to fit a 6-hour job.
+    - 2026-12-02 (after #364, which this would have caught): design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`.
+      - Probe run 46880929833: `ubuntu-24.04` has usable KVM; `ubuntu-24.04-arm` is native AArch64 without KVM; free for this public repo (billable 0 ms). So no binary cache is needed: tier 3 builds natively.
+      - User: run on image-relevant PRs and weekly, the weekly run skipping a commit a weekly run already passed; blocking.
+      - Built test first: `.github/workflows/vm.yml`, `scripts/vm_tier_gate.py`, the `aarch64` marker, `-accel kvm -accel tcg` in one `qemu_common_args` (also used by `test_installed_system_vm.py`); `tests/test_ci_vm_tiers.py`. R-Q2. 0.34.1.
+      - Local x86 VM `test_pre_nixos_vm.py` through the new harness (no KVM here, so TCG by fallback): **3 passed** (`notes/2026-12-02T124016Z-vm-run`, 12:35–12:44Z).
+      - First CI runs of the tiers (PR #367), each failure fixed test first:
+        - SD card read-only for the runner user (`zstd -d` keeps the store mode);
+        - `efi-virtio.rom` missing (`ipxe-qemu` is only recommended);
+        - Codex: the AArch64 machine's named CPU model cannot run under KVM, so TCG only;
+        - the HBA test stalled under KVM after the initrd loaded. H2 (a regression) was refuted locally under TCG (passes, 13:35–13:43Z); H1 (mptsas1068 + KVM) was confirmed by CI with that VM on TCG.
+      - Green on 7945d46 (run 13:44–14:10Z): **tier 2: 16 passed, 25 min 13 s; tier 3: 5 passed, 12 min 43 s**; tier 1 about 3 min.

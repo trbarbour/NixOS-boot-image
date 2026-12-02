@@ -1,6 +1,6 @@
 # Task Queue
 
-_Last updated: 2026-12-02T04-35Z_
+_Last updated: 2026-12-02T14-15Z_
 
 ## Rules
 - **CI minutes (user decision, 2026-11-11):** record-keeping commits (notes, the task queue, VM run logs) go out with the next code push. When one must come after the last code push of a PR, its commit message carries `[skip ci]`. Not before the PR is opened: CI runs only for pull requests (and pushes to `main`), so the PR's first run would land on a `[skip ci]` head and be skipped (2026-11-11, item 52). Never write the skip marker in any other commit message, not even to describe this rule: GitHub matches it anywhere in the head commit's message. Commit d5e1bb0's subject quoted it and suppressed all of PR #353's CI, even after a close and reopen (2026-11-12). Most of #352's CI runs came from record-keeping pushes, and the account's free Actions minutes ran out.
@@ -30,22 +30,6 @@ _Last updated: 2026-12-02T04-35Z_
 
 17. **Report a second installer boot after a successful install (AArch64 item 9b).** *(plan §3.9)*
     - When the installer boots again on a board that already has an installed system, say on serial and in the TUI that the boot order is the likely cause.
-
-18. **CI tiers 2 and 3, and the mypy ratchet.** *(user request, 2026-10-21; tier 1 is trbarbour/NixOS-boot-image#318)*
-    - 2026-10-21: #318 merged; `pre_nixos/boot_order.py` added to `[tool.mypy] files` on #317's branch.
-    - Tier 2: x86 VM tests (about 1 h), nightly or on a label.
-    - Tier 3: AArch64 image and VM tests under emulation; needs a binary cache (e.g. Cachix) to fit a 6-hour job.
-    - 2026-12-02 (after #364, which this would have caught): design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`.
-      - Probe run 46880929833: `ubuntu-24.04` has usable KVM; `ubuntu-24.04-arm` is native AArch64 without KVM; free for this public repo (billable 0 ms). So no binary cache is needed: tier 3 builds natively.
-      - User: run on image-relevant PRs and weekly, the weekly run skipping a commit a weekly run already passed; blocking.
-      - Built test first: `.github/workflows/vm.yml`, `scripts/vm_tier_gate.py`, the `aarch64` marker, `-accel kvm -accel tcg` in one `qemu_common_args` (also used by `test_installed_system_vm.py`); `tests/test_ci_vm_tiers.py`. R-Q2. 0.34.1.
-      - Local x86 VM `test_pre_nixos_vm.py` through the new harness (no KVM here, so TCG by fallback): **3 passed** (`notes/2026-12-02T124016Z-vm-run`, 12:35–12:44Z).
-      - First CI runs of the tiers (PR #367), each failure fixed test first:
-        - SD card read-only for the runner user (`zstd -d` keeps the store mode);
-        - `efi-virtio.rom` missing (`ipxe-qemu` is only recommended);
-        - Codex: the AArch64 machine's named CPU model cannot run under KVM, so TCG only;
-        - the HBA test stalled under KVM after the initrd loaded. H2 (a regression) was refuted locally under TCG (passes, 13:35–13:43Z); H1 (mptsas1068 + KVM) was confirmed by CI with that VM on TCG.
-      - Green on 7945d46 (run 13:44–14:10Z): **tier 2: 16 passed, 25 min 13 s; tier 3: 5 passed, 12 min 43 s**; tier 1 about 3 min.
 
 20. **CMA pool exhausted on the CM4 during provisioning.** *(anomaly, 2026-10-22, item 10 attempt 1)*
     - `cma: __cma_alloc: linux,cma: alloc failed, req-size: 256 pages` (also 512 pages), with 176 of 16384 pages free.
@@ -231,6 +215,11 @@ _Last updated: 2026-12-02T04-35Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
+- 2026-12-02T14-15Z - Item 18 done (0.34.1), merged in trbarbour/NixOS-boot-image#367 (all CI green, Codex clean after re-review): CI tiers 2 and 3.
+  - Tier 2 runs the x86 VM tests under KVM on `ubuntu-24.04` (16 tests, 25 min). Tier 3 builds the AArch64 SD image natively on `ubuntu-24.04-arm` and runs its VM tests (5 tests, 13 min).
+  - When: image-relevant PRs, and weekly on `main`, skipping a commit a weekly run already passed. Blocking. Free (public repo); no binary cache needed.
+  - Requirement R-Q2; design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`; full history in `docs/task-queue-archive.md`.
+  - The mypy part of the item ("the ratchet") continues as before: `[tool.mypy] files` lists every clean `pre_nixos/` module, plus `scripts/` and `tests/vm/` whole (item 7).
 - 2026-12-02T13-46Z - **User's CM4 install with 0.34.0** (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`): the SD installer booted past Switch Root, so **#364 is confirmed fixed on hardware**. The auto-install completed (13:26:58Z) and the installed system booted from NVMe to a serial login with a LAN address.
   - User's question: the EEPROM's `order` field lists the modes not yet tried, so the effective `BOOT_ORDER` is `0xf2516` (NVMe first).
   - The 2026-10-24 acceptance report had misread it as `0xf251`; a dated correction is appended there. `pre_nixos/boot_order.py` reads the EEPROM configuration, not the log.
