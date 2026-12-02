@@ -198,6 +198,12 @@ _Last updated: 2026-11-24T01-42Z_
         - Remaining: the end-to-end install VM test (item 12), the hardware test on the user's old machines (U1 `pmbr_boot`), and syncing the other boot disks' ESPs (D3 (b)).
     - **2026-11-12, audit:** done apart from one point. The guard (0.23.1) and full BIOS support (0.24.0) are in; the end-to-end install is covered on x86 BIOS (item 12, `tests/vm/test_installed_system_vm.py`); the user's BIOS PC has been installed. **Remaining:** keep the other boot disks' ESPs in sync (plan D3 (b)), so the machine still boots if the first disk fails.
 
+59. **CM4: the SD installer fails at Switch Root, into an unusable emergency mode.** *(fault, 2026-12-02, user; trbarbour/NixOS-boot-image#364)*
+   - Serial log: `docs/test-reports/2026-12-02T022312Z-cm4-sd-installer-switch-root-failed-serial.txt`. Stage 1 mounts the SD root and finishes NixOS Activation, then `Failed to start Switch Root`; root is locked in the initrd, so the reason is not visible.
+   - Last AArch64 passes: VM 4/4 at 0.22.0 (2026-10-23), CM4 acceptance at 0.22.1 (2026-10-24). Everything since (nixpkgs 26.05.20261031, kernel 6.18.60; 0.23.0–0.33.1) was tested on x86 only.
+   - 2026-12-02T02:23Z: `tests/vm/test_aarch64_boot.py` started on main (71983ed) to reproduce.
+   - Asked the user: the image's version and how the card was written; whether the installer's initrd emergency shell should be reachable.
+
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
     - Evidence: the controller is present (`pci 0000:00:04.0: [1000:0054]`), and `modules.alias` maps `pci:v00001000d00000054` to `mptsas`. `modprobe -n -v mptsas` resolves, and `systemd-udev-trigger` ran, yet the driver is unbound and nothing is loaded.
     - On the user's PC (SAS1068E, 1000:0058, 0.27.0 image), stage 2 did load it.
