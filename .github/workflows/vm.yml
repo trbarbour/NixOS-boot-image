@@ -83,7 +83,7 @@ jobs:
       - name: Install QEMU and tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ${{ matrix.qemu }} qemu-utils zstd openssh-client e2fsprogs
+          sudo apt-get install -y --no-install-recommends ${{ matrix.qemu }} ipxe-qemu qemu-utils zstd openssh-client e2fsprogs
       - name: Let the runner use KVM (x86; ARM has none)
         run: |
           if [ -e /dev/kvm ]; then

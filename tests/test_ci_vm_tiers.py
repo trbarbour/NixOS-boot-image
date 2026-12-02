@@ -161,3 +161,13 @@ def test_every_vm_qemu_command_uses_the_common_arguments() -> None:
             if isinstance(node, ast.Constant) and node.value == "-no-reboot":
                 spelled.append(f"{path.name}:{node.lineno}")
     assert spelled == []
+
+
+def test_the_workflow_installs_the_qemu_rom_files() -> None:
+    """Tier 3's second CI run (2026-12-02): every VM stopped with 'failed to
+    find romfile "efi-virtio.rom"'.  Ubuntu ships the virtio NIC's ROM in
+    ipxe-qemu, which qemu-system-* only recommends, and the workflow installs
+    with --no-install-recommends (dpkg -S efi-virtio.rom: ipxe-qemu)."""
+
+    install = next(line for line in _workflow().splitlines() if "apt-get install" in line)
+    assert "--no-install-recommends" in install and "ipxe-qemu" in install.split(), install
