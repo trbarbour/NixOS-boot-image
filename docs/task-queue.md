@@ -45,6 +45,7 @@ _Last updated: 2026-12-02T04-35Z_
     - `cma: __cma_alloc: linux,cma: alloc failed, req-size: 256 pages` (also 512 pages), with 176 of 16384 pages free.
     - Hypothesis, unproven: the NVMe host memory buffer (64 MiB, `allocated 64 MiB host memory buffer`) fills the 64 MiB CMA pool.
     - To do: find who requests the failed allocations, and whether the installed system is affected. Candidate remedies: a larger `cma=`, or `nvme.max_host_mem_size_mb`.
+    - 2026-12-02 (0.34.0 install, user's CM4): **no** `cma: … alloc failed` from installer boot to installed login (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). Kernel 6.18.60 (was 6.18.x at item 10); same 64 MiB pool and 64 MiB NVMe host memory buffer. Not reproduced, so the hypothesis cannot be tested on this run.
 
 22. **The SD image took 29 minutes to build on the user's N355.** *(anomaly, 2026-10-22)*
     - Find which derivations are built locally rather than substituted (likely the NVMe U-Boot and the firmware). Consider publishing them to a binary cache (see item 18, tier 3).
@@ -138,6 +139,7 @@ _Last updated: 2026-12-02T04-35Z_
     - Plan:
       - Get the user's earlier `config.txt` and the `vcgencmd get_throttled` readings, then half-split the differences.
       - If a setting is needed, add it to the installer image and to the installed `/boot`. The image's config.txt is shared with the installed system via `nix/rpi4-nvme-firmware.nix`.
+    - 2026-12-02 (0.34.0 install, user's CM4): **0** `Undervoltage detected` over the whole installer run and the installed boot (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). Which board and power path is to be confirmed with the user.
 
 24. **The auto-install start time is logged from an unsynced clock.** *(anomaly, 2026-10-22, CM4 attempt 2)*
     - `Starting automatic NixOS installation at 2026-03-17 19:56:48Z`: the CM4 has no RTC, and timesyncd had not synced yet.
@@ -209,6 +211,9 @@ _Last updated: 2026-12-02T04-35Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
+- 2026-12-02T13-46Z - **User's CM4 install with 0.34.0** (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`): the SD installer booted past Switch Root, so **#364 is confirmed fixed on hardware**. The auto-install completed (13:26:58Z) and the installed system booted from NVMe to a serial login with a LAN address.
+  - User's question: the EEPROM's `order` field lists the modes not yet tried, so the effective `BOOT_ORDER` is `0xf2516` (NVMe first).
+  - The 2026-10-24 acceptance report had misread it as `0xf251`; a dated correction is appended there. `pre_nixos/boot_order.py` reads the EEPROM configuration, not the log.
 - 2026-12-02T04-35Z - Item 60 fixed (0.34.0), merged in trbarbour/NixOS-boot-image#366 (CI green, Codex clean): the installers' initrd emergency shell is reachable on the console without a password (R-A4; design §7.8.3, v0.45; user: no site override).
   - Found: the ISO already had it (nixpkgs' installation-CD profile, initrd `/etc/shadow` `root::`); the SD installer was locked (`root:*`), as on the CM4 (#364).
   - Fix: `boot.initrd.systemd.emergencyAccess = true` in the installer module.
