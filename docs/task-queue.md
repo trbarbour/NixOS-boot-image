@@ -179,7 +179,7 @@ _Last updated: 2026-12-02T14-15Z_
       - Open question: is the RTC backed by its own cell, or by the UPS's 18650 cells (B3 has none)?
       - User, B3: `who -b` shows 2026-03-17 (item 30's cause confirmed on B3); **no `/dev/rtc`; no `i2c-10`**. The RTC's bus is not enabled in the firmware's device tree.
       - Next, a manual and reversible step on B3: append `dtparam=i2c_vc=on` to `/boot/config.txt` (a base-DT parameter, no `overlays/` needed); reboot; `modprobe i2c-dev; ls /dev/i2c-*`; `i2cdetect -y 10` (and `-y 0`). If 0x51 answers, add the `i2c-rtc` overlay as the next experiment.
-      - **Result (user, B3, 2026-12-02), after `dtparam=i2c_vc=on` and a reboot:** `/dev/i2c-0`, `/dev/i2c-10`, `/dev/i2c-22` appear, and `i2cdetect -y 10` finds **0x51** (plus 0x0c, 0x2f, 0x43, not identified). **The PCF85063A at i2c-10/0x51 is verified on hardware** (`docs/test-reports/2026-12-02T150000Z-cm4-b3-rtc-i2cdetect.txt`).
+      - **Result (user, B3, 2026-12-02), after `dtparam=i2c_vc=on` and a reboot:** `/dev/i2c-0`, `/dev/i2c-10`, `/dev/i2c-22` appear, and `i2cdetect -y 10` finds **0x51** (plus 0x0c, 0x2f, 0x43, not identified). **The PCF85063A at i2c-10/0x51 is verified on hardware** (`docs/test-reports/2026-12-02T143937Z-cm4-b3-rtc-i2cdetect.txt`).
       - Next, with no overlay: `modprobe rtc-pcf85063`; `echo pcf85063 0x51 > /sys/bus/i2c/devices/i2c-10/new_device`; then `/dev/rtc0`, `hwclock -r`, `hwclock -w --utc` from an NTP-synced clock. Then power B3 off for a few minutes (it has no UPS cells) and read again: does the RTC keep time without the cells?
 
 32. **The installed system's generation limit does not follow its ESP size.** *(gap, 2026-10-30, found while doing R-B3)*
