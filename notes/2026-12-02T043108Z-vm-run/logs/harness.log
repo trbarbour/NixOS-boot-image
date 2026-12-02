@@ -1,0 +1,210 @@
+[2026-12-02T04:31:10.024483+00:00] Disk free at VM start: 37.6 GiB
+[2026-12-02T04:31:10.024761+00:00] Boot image artifact metadata
+[2026-12-02T04:31:10.024761+00:00]   ISO: /nix/store/4i7gr2lva4r2fjbdlc9ilpsvsfpr0qfh-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso/iso/pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso
+[2026-12-02T04:31:10.024761+00:00]   Store path: /nix/store/4i7gr2lva4r2fjbdlc9ilpsvsfpr0qfh-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso
+[2026-12-02T04:31:10.024761+00:00]   Deriver: /nix/store/qpcjx31i24jl4b7b4mj19616g59sckvs-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso.drv
+[2026-12-02T04:31:10.024761+00:00]   NAR hash: sha256-/hUZliJ2S5pI839zq/cf6UgdjLfkZi2br8AIC+gky/U=
+[2026-12-02T04:31:10.024761+00:00]   Embedded root key fingerprint: 256 SHA256:qu09I7tNvjHuiZdeAAjZf6o2D2f7YnuizUPO9BgRaZM boot-image-vm-test (ED25519)
+[2026-12-02T04:31:10.024761+00:00]   QEMU version: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+[2026-12-02T04:31:10.024761+00:00]   Disk image: /tmp/pytest-of-root/pytest-37/boot-image-disk-primary0/disk.img
+[2026-12-02T04:31:10.024761+00:00]   QEMU command: /usr/bin/qemu-system-x86_64 -m 2048 -smp 2 -display none -no-reboot -serial stdio -boot d -cdrom /nix/store/4i7gr2lva4r2fjbdlc9ilpsvsfpr0qfh-pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso/iso/pre-nixos-0.34.0-gbab7cd0-dirty-26.05.20261031.fa13731-x86_64-linux.iso -drive file=/tmp/pytest-of-root/pytest-37/boot-image-disk-primary0/disk.img,if=virtio,format=raw -qmp unix:/tmp/qmp-q6xyyrf7/qmp.sock,server=on,wait=off -device virtio-rng-pci -netdev user,id=net0,hostfwd=tcp:127.0.0.1:46999-:22 -device virtio-net-pci,netdev=net0
+[2026-12-02T04:31:10.024798+00:00] Harness metadata written to /home/user/NixOS-boot-image/notes/2026-12-02T043108Z-vm-run/logs/metadata.json
+[2026-12-02T04:31:10.024817+00:00] Starting login sequence
+[2026-12-02T04:31:10.025327+00:00] Awaiting patterns: login: , \[nixos@[^]]+\]\$ ?, root@.*# ?, (?:^|[\r\n])(?:sh-[0-9.]+)?# ? (timeout=300s)
+[2026-12-02T04:31:10.437823+00:00] Serial output: ISOLINUX 6.04   Copyright (C) 1994-2015 H. Peter Anvin et al
+[2026-12-02T04:31:10.437956+00:00] Serial output: e%@)0(B
+[2026-12-02T04:31:10.443957+00:00] Serial output: lqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqk
+[2026-12-02T04:31:10.444397+00:00] Serial output: x
+[2026-12-02T04:31:10.445366+00:00] Serial output: NixOS
+[2026-12-02T04:31:10.445430+00:00] Serial output: x
+[2026-12-02T04:31:10.448492+00:00] Serial output: tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu
+[2026-12-02T04:31:10.448541+00:00] Serial output: x
+[2026-12-02T04:31:10.451445+00:00] Serial output: NixOS 26.05.20261031.fa13731 Installer
+[2026-12-02T04:31:10.451663+00:00] Serial output: x
+[2026-12-02T04:31:10.451696+00:00] Serial output: x
+[2026-12-02T04:31:10.454400+00:00] Serial output: Options                                                                                      >
+[2026-12-02T04:31:10.454653+00:00] Serial output: x
+[2026-12-02T04:31:10.454682+00:00] Serial output: x
+[2026-12-02T04:31:10.457538+00:00] Serial output: Memtest86+
+[2026-12-02T04:31:10.457571+00:00] Serial output: x
+[2026-12-02T04:31:10.457615+00:00] Serial output: x
+[2026-12-02T04:31:10.459059+00:00] Serial output: x
+[2026-12-02T04:31:10.459106+00:00] Serial output: x
+[2026-12-02T04:31:10.460521+00:00] Serial output: x
+[2026-12-02T04:31:10.460566+00:00] Serial output: x
+[2026-12-02T04:31:10.461915+00:00] Serial output: x
+[2026-12-02T04:31:10.466528+00:00] Serial output: mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj
+[2026-12-02T04:31:10.466849+00:00] Serial output: Press [Tab] to edit options
+[2026-12-02T04:31:10.469938+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:10.469988+00:00] Serial output: 10
+[2026-12-02T04:31:11.511868+00:00] Serial output: seconds...
+[2026-12-02T04:31:11.512209+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:11.512243+00:00] Serial output: 9
+[2026-12-02T04:31:12.555306+00:00] Serial output: seconds...
+[2026-12-02T04:31:12.555450+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:12.555475+00:00] Serial output: 8
+[2026-12-02T04:31:13.598906+00:00] Serial output: seconds...
+[2026-12-02T04:31:13.599136+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:13.599194+00:00] Serial output: 7
+[2026-12-02T04:31:14.642251+00:00] Serial output: seconds...
+[2026-12-02T04:31:14.642370+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:14.642618+00:00] Serial output: 6
+[2026-12-02T04:31:15.685959+00:00] Serial output: seconds...
+[2026-12-02T04:31:15.686359+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:15.686421+00:00] Serial output: 5
+[2026-12-02T04:31:16.729497+00:00] Serial output: seconds...
+[2026-12-02T04:31:16.729842+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:16.729873+00:00] Serial output: 4
+[2026-12-02T04:31:17.773097+00:00] Serial output: seconds...
+[2026-12-02T04:31:17.773267+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:17.773300+00:00] Serial output: 3
+[2026-12-02T04:31:18.816706+00:00] Serial output: seconds...
+[2026-12-02T04:31:18.817082+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:18.817132+00:00] Serial output: 2
+[2026-12-02T04:31:19.860188+00:00] Serial output: seconds...
+[2026-12-02T04:31:19.860338+00:00] Serial output: Automatic boot in
+[2026-12-02T04:31:19.860368+00:00] Serial output: 1
+[2026-12-02T04:31:20.903655+00:00] Serial output: second...
+[2026-12-02T04:31:20.908198+00:00] Serial output: lqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqk
+[2026-12-02T04:31:20.908932+00:00] Serial output: x
+[2026-12-02T04:31:20.908971+00:00] Serial output: NixOS
+[2026-12-02T04:31:20.909194+00:00] Serial output: x
+[2026-12-02T04:31:20.913213+00:00] Serial output: tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu
+[2026-12-02T04:31:20.913263+00:00] Serial output: x
+[2026-12-02T04:31:20.916991+00:00] Serial output: NixOS 26.05.20261031.fa13731 Installer
+[2026-12-02T04:31:20.917214+00:00] Serial output: x
+[2026-12-02T04:31:20.917247+00:00] Serial output: x
+[2026-12-02T04:31:20.920674+00:00] Serial output: Options                                                                                      >
+[2026-12-02T04:31:20.920909+00:00] Serial output: x
+[2026-12-02T04:31:20.920937+00:00] Serial output: x
+[2026-12-02T04:31:20.924360+00:00] Serial output: Memtest86+
+[2026-12-02T04:31:20.924386+00:00] Serial output: x
+[2026-12-02T04:31:20.924583+00:00] Serial output: x
+[2026-12-02T04:31:20.926113+00:00] Serial output: x
+[2026-12-02T04:31:20.926147+00:00] Serial output: x
+[2026-12-02T04:31:20.927475+00:00] Serial output: x
+[2026-12-02T04:31:20.927504+00:00] Serial output: x
+[2026-12-02T04:31:20.928899+00:00] Serial output: x
+[2026-12-02T04:31:20.932619+00:00] Serial output: mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj
+[2026-12-02T04:31:20.932831+00:00] Serial output: Press [Tab] to edit options
+[2026-12-02T04:31:20.957456+00:00] Serial output: e%@)0(B
+[2026-12-02T04:32:32.082809+00:00] Serial output: Loading /boot//nix/store/jyb28mnqm5vaxfggp513xkivabwqvkpy-linux-6.18.60/bzImage... ok
+[2026-12-02T04:32:32.082932+00:00] Serial output: Loading /boot//nix/store/a1j103jp4waf1m7c47d90d9nvp8y6ign-initrd-linux-6.18.60/initrd...ok
+[2026-12-02T04:32:32.082947+00:00] Serial output: pre-nixos boot image version 0.34.0
+[2026-12-02T04:32:32.110444+00:00] Serial output: 7
+[2026-12-02T04:32:32.512318+00:00] Serial output: 8
+[2026-12-02T04:32:32.518158+00:00] Serial output: 7
+[2026-12-02T04:32:32.927093+00:00] Serial output: 8
+[2026-12-02T04:32:32.929387+00:00] Serial output: 3008;start=0a165319bfe144fa9682b0a491ca8d23;user=root;hostname=nixos;machineid=765bbbfa970045fd84426d5f3054e91d;bootid=76520c77921842dfbd13de53dcae5c1a;pid=676;pidfdid=677;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=470c74290f6246a4a380c743964889e2;type=service
+[2026-12-02T04:32:34.232058+00:00] Serial output: <<< Welcome to the pre-nixos auto-install boot image (26.05.20261031.fa13731, x86_64) - ttyS0 >>>
+[2026-12-02T04:32:34.232165+00:00] Serial output: Automatic installation is disabled; run pre-nixos to configure networking and start installation.
+[2026-12-02T04:32:34.232206+00:00] Serial output: (PRE_NIXOS_AUTO_INSTALL=)
+[2026-12-02T04:32:34.232218+00:00] Serial output: The "nixos" and "root" accounts have empty passwords for console logins.
+[2026-12-02T04:32:34.232228+00:00] Serial output: SSH access:
+[2026-12-02T04:32:34.232236+00:00] Serial output: - Use the matching private key for the embedded root SSH key to log in as root.
+[2026-12-02T04:32:34.232244+00:00] Serial output: - Add additional public keys to /root/.ssh/authorized_keys if needed.
+[2026-12-02T04:32:34.232252+00:00] Serial output: Networking starts automatically; verify connectivity with ip addr or networkctl.
+[2026-12-02T04:32:34.232259+00:00] Serial output: Run "nixos-help" for the NixOS manual.
+[2026-12-02T04:32:34.232267+00:00] Serial output: nixos
+[2026-12-02T04:32:34.232278+00:00] Matched pattern: 'login: '
+[2026-12-02T04:32:34.232393+00:00] Awaiting patterns: \(automatic login\) (timeout=1s)
+[2026-12-02T04:32:34.232641+00:00] Serial output: nixos
+[2026-12-02T04:32:34.232666+00:00] Matched pattern: '\\(automatic login\\)'
+[2026-12-02T04:32:34.232684+00:00] Automatic login banner observed
+[2026-12-02T04:32:34.283015+00:00] Awaiting patterns: __PROMPT_READY__1796185954232__ (timeout=120s)
+[2026-12-02T04:32:34.292570+00:00] Serial output: export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '
+[2026-12-02T04:32:34.292657+00:00] Matched pattern: '__PROMPT_READY__1796185954232__'
+[2026-12-02T04:32:34.292753+00:00] Awaiting patterns: PRE-NIXOS>  (timeout=120s)
+[2026-12-02T04:32:40.679321+00:00] Serial output: \n'
+[2026-12-02T04:32:40.679530+00:00] Serial output: pre-nixos: waiting for the disks to settle (quiet 15 s, at most 120 s)
+[2026-12-02T04:32:40.680103+00:00] Serial output: 3008;start=2daea839d9944a84848e7f4b39e0a62a;user=root;hostname=nixos;machineid=765bbbfa970045fd84426d5f3054e91d;bootid=76520c77921842dfbd13de53dcae5c1a;pid=676;pidfdid=677;comm=login;targetuser=nixos;sessionid=1;type=session
+[2026-12-02T04:32:41.424784+00:00] Serial output: pre-nixos boot image version 0.34.0
+[2026-12-02T04:32:41.427666+00:00] Serial output: [
+[2026-12-02T04:32:41.428471+00:00] Serial output: 0;nixos@nixos: ~nixos@nixos:~]$
+[2026-12-02T04:32:41.434121+00:00] Serial output: export PS1='
+[2026-12-02T04:32:41.434176+00:00] Matched pattern: 'PRE-NIXOS> '
+[2026-12-02T04:32:41.434191+00:00] Shell prompt configured for interaction
+[2026-12-02T04:32:41.434191+00:00]   context=initial login
+[2026-12-02T04:32:41.484690+00:00] Running command: printf '__UID_MARK__1796185961434__%s__UID_MARK__1796185961434__\n' "$(id -u)"
+[2026-12-02T04:32:41.535588+00:00] Failed to parse id -u output; resynchronising prompt before retry
+[2026-12-02T04:32:41.535588+00:00]   attempt=1, error=UID marker not found in output block: '', block=UID marker not found in output block: ''
+[2026-12-02T04:32:41.585967+00:00] Awaiting patterns: __PROMPT_READY__1796185961535__ (timeout=120s)
+[2026-12-02T04:32:41.586302+00:00] Serial output: printf '__UID_MARK__1796185961434__%s__UID_MARK__1796185961434__\n' "$(id -u)"
+[2026-12-02T04:32:41.589753+00:00] Serial output: export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '
+[2026-12-02T04:32:41.589783+00:00] Matched pattern: '__PROMPT_READY__1796185961535__'
+[2026-12-02T04:32:41.589808+00:00] Awaiting patterns: PRE-NIXOS>  (timeout=120s)
+[2026-12-02T04:32:41.657195+00:00] Serial output: \n'
+[2026-12-02T04:32:41.657273+00:00] Serial output: __UID_MARK__1796185961434__1000__UID_MARK__1796185961434__
+[2026-12-02T04:32:41.657495+00:00] Matched pattern: 'PRE-NIXOS> '
+[2026-12-02T04:32:41.657584+00:00] Shell prompt configured for interaction
+[2026-12-02T04:32:41.657584+00:00]   context=uid validation resync
+[2026-12-02T04:32:41.708047+00:00] Running command: printf '__UID_MARK__1796185961434__%s__UID_MARK__1796185961434__\n' "$(id -u)"
+[2026-12-02T04:32:41.758635+00:00] Recovered UID marker after parse failure
+[2026-12-02T04:32:41.758635+00:00]   attempt=2, source=serial log tail, uid=2004
+[2026-12-02T04:32:41.758696+00:00] Initial shell lacks root privileges
+[2026-12-02T04:32:41.758718+00:00] Attempting to escalate with sudo -i
+[2026-12-02T04:32:41.809033+00:00] Awaiting patterns: \[sudo\] password for nixos:, root@.*# ?, (?:^|[\r\n])(?:sh-[0-9.]+)?# ? (timeout=120s)
+[2026-12-02T04:32:41.809359+00:00] Serial output: PRE-NIXOS> printf '__UID_MARK__1796185961434__%s__UID_MARK__1796185961434__\n' "$(id -u)"
+[2026-12-02T04:32:41.838631+00:00] Serial output: sudo -i
+[2026-12-02T04:32:41.838700+00:00] Serial output: __UID_MARK__1796185961434__1000__UID_MARK__1796185961434__
+[2026-12-02T04:32:41.839643+00:00] Serial output: PRE-NIXOS> sudo -i
+[2026-12-02T04:32:42.635421+00:00] Serial output: pre-nixos boot image version 0.34.0
+[2026-12-02T04:32:42.638363+00:00] Serial output: [
+[2026-12-02T04:32:42.639200+00:00] Serial output: 0;
+[2026-12-02T04:32:42.639279+00:00] Matched pattern: 'root@.*# ?'
+[2026-12-02T04:32:42.689646+00:00] Awaiting patterns: __PROMPT_READY__1796185962639__ (timeout=120s)
+[2026-12-02T04:32:42.697406+00:00] Serial output: export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '
+[2026-12-02T04:32:42.697469+00:00] Matched pattern: '__PROMPT_READY__1796185962639__'
+[2026-12-02T04:32:42.697500+00:00] Awaiting patterns: PRE-NIXOS>  (timeout=120s)
+[2026-12-02T04:32:42.698390+00:00] Serial output: \n'
+[2026-12-02T04:32:42.702024+00:00] Serial output: __PROMPT_READY__1796185962639__
+[2026-12-02T04:32:42.703040+00:00] Matched pattern: 'PRE-NIXOS> '
+[2026-12-02T04:32:42.703089+00:00] Shell prompt configured for interaction
+[2026-12-02T04:32:42.703089+00:00]   context=sudo -i
+[2026-12-02T04:32:42.756302+00:00] Running command: printf '__UID_MARK__1796185962703__%s__UID_MARK__1796185962703__\n' "$(id -u)"
+[2026-12-02T04:32:42.870684+00:00] id -u after sudo -i returned: '0'
+[2026-12-02T04:32:42.870776+00:00] Successfully escalated privileges with sudo -i
+[2026-12-02T04:32:42.886485+00:00] Running command: :
+[2026-12-02T04:32:42.942681+00:00] Running command: command -v disko >/dev/null 2>&1 && echo OK || echo MISSING
+[2026-12-02T04:32:43.007657+00:00] Running command: command -v findmnt >/dev/null 2>&1 && echo OK || echo MISSING
+[2026-12-02T04:32:43.064391+00:00] Running command: command -v lsblk >/dev/null 2>&1 && echo OK || echo MISSING
+[2026-12-02T04:32:43.124588+00:00] Running command: command -v wipefs >/dev/null 2>&1 && echo OK || echo MISSING
+[2026-12-02T04:32:43.183539+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:32:48.325908+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:32:53.444017+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:32:58.582671+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:03.700029+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:08.860734+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:14.022911+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:19.148518+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:24.268907+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:29.437195+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:34.555238+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:39.675816+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:44.798573+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:50.005118+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:33:55.123552+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:34:00.266162+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:34:05.474881+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:34:10.616442+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T04:34:10.738497+00:00] Running command: :
+[2026-12-02T04:34:10.848413+00:00] Running command: printf '__UID_MARK__1796186050794__%s__UID_MARK__1796186050794__\n' "$(id -u)"
+[2026-12-02T04:34:11.018754+00:00] Running command: vgs --noheadings --separator '|' -o vg_name
+[2026-12-02T04:34:11.322634+00:00] Running command: printf '__UID_MARK__1796186051266__%s__UID_MARK__1796186051266__\n' "$(id -u)"
+[2026-12-02T04:34:11.461644+00:00] Running command: lvs --noheadings --separator '|' -o lv_name,vg_name
+[2026-12-02T04:34:11.691127+00:00] Running command: ip -o -4 addr show dev lan 2>/dev/null || true
+[2026-12-02T04:34:11.807138+00:00] Running command: :
+[2026-12-02T04:34:11.861280+00:00] Running command: :
+[2026-12-02T04:34:11.916061+00:00] Running command: systemctl is-active pre-nixos 2>/dev/null || true
+[2026-12-02T04:34:12.088354+00:00] pre-nixos reported inactive state
+[2026-12-02T04:34:12.088451+00:00] Running command: :
+[2026-12-02T04:34:12.143396+00:00] Executing SSH command
+[2026-12-02T04:34:12.143396+00:00]   User: root
+[2026-12-02T04:34:12.143396+00:00]   Host: 127.0.0.1
+[2026-12-02T04:34:12.143396+00:00]   Port: 46999
+[2026-12-02T04:34:12.143396+00:00]   Command: id -un
+[2026-12-02T04:34:17.097517+00:00] SSH command succeeded on attempt 1
+[2026-12-02T04:34:17.097517+00:00]   root
+[2026-12-02T04:34:17.099761+00:00] Running command: ip -o -4 addr show dev lan 2>/dev/null || true
+[2026-12-02T04:34:17.211085+00:00] Running command: :
+[2026-12-02T04:34:17.267327+00:00] Disk free at VM teardown: 37.5 GiB

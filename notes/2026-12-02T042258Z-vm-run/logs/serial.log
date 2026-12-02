@@ -1,0 +1,789 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    0.000000] Linux version 6.18.60 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1-NixOS SMP PREEMPT Fri Oct 30 12:06:41 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xbfa06500-0xbfa09c7f]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000bb800000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 76 pages/cpu s186968 r8192 d116136 u311296
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v3a
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/i6yd1zrxzs4fzcp6shbpacdb7vjjs51l-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000bb400000-0x00000000bb600000] (2MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] allocated 4194304 bytes of page_ext
+[    0.000000] ftrace: allocating 75000 entries in 294 pages
+[    0.000000] ftrace: allocated 294 pages with 4 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=384 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000073] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.006418] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.014460] Console: colour dummy device 80x25
+[    0.014970] printk: legacy console [tty0] enabled
+[    0.019765] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.020029] pid_max: default: 32768 minimum: 301
+[    0.022622] LSM: initializing lsm=capability,landlock,yama,bpf,ima
+[    0.024136] landlock: Up and running.
+[    0.024195] Yama: becoming mindful.
+[    0.028023] LSM support for eBPF active
+[    0.030615] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.030724] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.081738] rcu: Hierarchical SRCU implementation.
+[    0.081835] rcu: 	Max phase no-delay instances is 1000.
+[    0.084232] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.091714] EFI services will not be available.
+[    0.093565] smp: Bringing up secondary CPUs ...
+[    0.099448] Detected PIPT I-cache on CPU1
+[    0.100524] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[    0.105543] smp: Brought up 1 node, 2 CPUs
+[    0.105636] SMP: Total of 2 processors activated.
+[    0.105681] CPU: All CPU(s) started at EL1
+[    0.105992] CPU features: detected: 32-bit EL0 Support
+[    0.106027] CPU features: detected: 32-bit EL1 Support
+[    0.106107] CPU features: detected: CRC32 instructions
+[    0.106324] CPU features: detected: PMUv3
+[    0.117131] alternatives: applying system-wide alternatives
+[    0.152289] Memory: 1915112K/2097152K available (24384K kernel code, 7094K rwdata, 26608K rodata, 4736K init, 1103K bss, 138192K reserved, 32768K cma-reserved)
+[    0.185168] devtmpfs: initialized
+[    0.228006] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.228414] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.232772] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.232859] 0 pages in range for non-PLT usage
+[    0.232979] 508240 pages in range for PLT usage
+[    0.237485] pinctrl core: initialized pinctrl subsystem
+[    0.250233] DMI not present or invalid.
+[    0.274453] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.289505] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.291656] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.293824] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.294974] audit: initializing netlink subsys (disabled)
+[    0.299420] audit: type=2000 audit(0.272:1): state=initialized audit_enabled=0 res=1
+[    0.307051] thermal_sys: Registered thermal governor 'fair_share'
+[    0.307107] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.307151] thermal_sys: Registered thermal governor 'step_wise'
+[    0.307172] thermal_sys: Registered thermal governor 'user_space'
+[    0.307189] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.307868] cpuidle: using governor ladder
+[    0.308303] cpuidle: using governor menu
+[    0.310467] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.311421] ASID allocator initialised with 32768 entries
+[    0.318059] Serial: AMBA PL011 UART driver
+[    0.371153] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.373436] printk: console [ttyAMA0] enabled
+[    0.434114] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.434356] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.434396] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.434416] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.434435] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.434451] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.434468] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.434483] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.457274] fbcon: Taking over console
+[    0.458740] ACPI: Interpreter disabled.
+[    0.465703] iommu: Default domain type: Translated
+[    0.466240] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.471307] SCSI subsystem initialized
+[    0.477537] usbcore: registered new interface driver usbfs
+[    0.477937] usbcore: registered new interface driver hub
+[    0.478120] usbcore: registered new device driver usb
+[    0.482025] pps_core: LinuxPPS API ver. 1 registered
+[    0.482075] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.482160] PTP clock support registered
+[    0.484510] EDAC MC: Ver: 3.0.0
+[    0.491624] scmi_core: SCMI protocol bus registered
+[    0.496651] FPGA manager framework
+[    0.510147] vgaarb: loaded
+[    0.519597] clocksource: Switched to clocksource arch_sys_counter
+[    0.529029] VFS: Disk quotas dquot_6.6.0
+[    0.529321] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.533843] netfs: FS-Cache loaded
+[    0.535985] pnp: PnP ACPI: disabled
+[    0.577669] NET: Registered PF_INET protocol family
+[    0.579076] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.665445] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.665765] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.666013] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.666567] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.666841] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.669946] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    0.670384] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.670729] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.672918] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.673444] NET: Registered PF_XDP protocol family
+[    0.673656] PCI: CLS 0 bytes, default 64
+[    0.676285] kvm [1]: HYP mode not available
+[    0.686780] Trying to unpack rootfs image as initramfs...
+[    0.850489] Initialise system trusted keyrings
+[    0.856725] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[    0.864493] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.865111] 9p: Installing v9fs 9p2000 file system support
+[    0.909289] Key type asymmetric registered
+[    0.909439] Asymmetric key parser 'x509' registered
+[    0.909783] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.913673] io scheduler mq-deadline registered
+[    0.913772] io scheduler kyber registered
+[    0.973310] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    0.979884] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.985273] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.986005] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.986556] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.986649] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.987697] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.988500] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.990588] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.991101] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.991232] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.991481] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.991511] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.993642] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    1.001004] pci 0000:00:01.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+[    1.001310] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[    1.001388] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.001439] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.002066] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    1.002173] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+[    1.002216] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.002242] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.002285] pci 0000:00:02.0: ROM [mem 0x00000000-0x0007ffff pref]
+[    1.002746] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    1.002820] pci 0000:00:03.0: BAR 0 [io  0x0000-0x007f]
+[    1.002846] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.002871] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.003563] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    1.003652] pci 0000:00:04.0: BAR 0 [io  0x0000-0x007f]
+[    1.003680] pci 0000:00:04.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.003704] pci 0000:00:04.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.006363] pci 0000:00:02.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[    1.006652] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    1.006859] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    1.006974] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[    1.007023] pci 0000:00:04.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[    1.007071] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[    1.007103] pci 0000:00:02.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[    1.007127] pci 0000:00:03.0: BAR 1 [mem 0x10082000-0x10082fff]: assigned
+[    1.007149] pci 0000:00:04.0: BAR 1 [mem 0x10083000-0x10083fff]: assigned
+[    1.007179] pci 0000:00:03.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    1.007222] pci 0000:00:04.0: BAR 0 [io  0x1080-0x10ff]: assigned
+[    1.007245] pci 0000:00:01.0: BAR 0 [io  0x1100-0x111f]: assigned
+[    1.007419] pci 0000:00:02.0: BAR 0 [io  0x1120-0x113f]: assigned
+[    1.008146] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    1.008208] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    1.008380] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    1.090126] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    1.094426] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    1.096950] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[    1.098394] virtio-pci 0000:00:04.0: enabling device (0000 -> 0003)
+[    1.116237] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.129870] msm_serial: driver initialized
+[    1.131233] SuperH (H)SCI(F) driver initialized
+[    1.132448] STM32 USART driver initialized
+[    1.191765] loop: module loaded
+[    1.192946] virtio_blk virtio2: 2/0/0 default/read/poll queues
+[    1.199547] virtio_blk virtio2: [vda] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[    1.214044]  vda: vda1 vda2
+[    1.217255] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[    1.220281] virtio_blk virtio3: [vdb] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[    1.229161] megasas: 07.734.00.00-rc1
+[    1.237025] physmap-flash 0.flash: physmap platform flash device: [mem 0x00000000-0x03ffffff]
+[    1.239027] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[    1.241779] Intel/Sharp Extended Query Table at 0x0031
+[    1.242955] Using buffer write method
+[    1.244170] physmap-flash 0.flash: physmap platform flash device: [mem 0x04000000-0x07ffffff]
+[    1.244990] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[    1.245121] Intel/Sharp Extended Query Table at 0x0031
+[    1.245969] Using buffer write method
+[    1.246167] Concatenating MTD devices:
+[    1.246216] (0): "0.flash"
+[    1.246251] (1): "0.flash"
+[    1.246272] into device "0.flash"
+[    1.818133] Freeing initrd memory: 27888K
+[    2.001107] tun: Universal TUN/TAP device driver, 1.6
+[    2.016037] thunder_xcv, ver 1.0
+[    2.016230] thunder_bgx, ver 1.0
+[    2.016366] nicpf, ver 1.0
+[    2.020442] e1000: Intel(R) PRO/1000 Network Driver
+[    2.020590] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.020926] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.020955] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.021163] igb: Intel(R) Gigabit Ethernet Network Driver
+[    2.021275] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    2.021548] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    2.021584] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    2.023272] sky2: driver version 1.30
+[    2.032093] usbcore: registered new interface driver usb-storage
+[    2.032682] usbcore: registered new interface driver usbserial_generic
+[    2.032944] usbserial: USB Serial support registered for generic
+[    2.036346] hv_vmbus: registering driver hyperv_keyboard
+[    2.048622] rtc-pl031 9010000.pl031: registered as rtc0
+[    2.049355] rtc-pl031 9010000.pl031: setting system clock to 2026-12-02T04:23:02 UTC (1796185382)
+[    2.052633] i2c_dev: i2c /dev entries driver
+[    2.076702] sdhci: Secure Digital Host Controller Interface driver
+[    2.076778] sdhci: Copyright(c) Pierre Ossman
+[    2.079076] Synopsys Designware Multimedia Card Interface Driver
+[    2.082090] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.093643] hid: raw HID events driver (C) Jiri Kosina
+[    2.096073] usbcore: registered new interface driver usbhid
+[    2.096137] usbhid: USB HID core driver
+[    2.110702] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    2.124557] drop_monitor: Initializing network drop monitor service
+[    2.126380] NET: Registered PF_INET6 protocol family
+[    2.138727] Segment Routing with IPv6
+[    2.139181] In-situ OAM (IOAM) with IPv6
+[    2.140669] NET: Registered PF_PACKET protocol family
+[    2.142283] 9pnet: Installing 9P2000 support
+[    2.142887] Key type dns_resolver registered
+[    2.176730] registered taskstats version 1
+[    2.179448] Loading compiled-in X.509 certificates
+[    2.225497] Demotion targets for Node 0: null
+[    2.227511] Key type .fscrypt registered
+[    2.227571] Key type fscrypt-provisioning registered
+[    2.231086] ima: No TPM chip found, activating TPM-bypass!
+[    2.231204] ima: Allocated hash algorithm: sha1
+[    2.234001] ima: No architecture policies found
+[    2.244840] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    2.294026] clk: Disabling unused clocks
+[    2.294340] PM: genpd: Disabling unused power domains
+[    2.382229] Freeing unused kernel memory: 4736K
+[    2.384510] Run /init as init process
+[    2.678040] systemd[1]: Successfully made /usr/ read-only.
+[    3.038314] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[    3.038954] systemd[1]: Detected virtualization qemu.
+[    3.042457] systemd[1]: Detected architecture arm64.
+[    3.043955] systemd[1]: Running in initrd.
+[    3.072080] systemd[1]: Initializing machine ID from random generator.
+[    3.078449] systemd[1]: Hostname set to <nixos>.
+[    4.612733] systemd[1]: Queued start job for default target Initrd Default Target.
+[    4.713298] systemd[1]: Created slice Slice /system/modprobe.
+[    4.722172] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[    4.725098] systemd[1]: Expecting device /dev/disk/by-label/NIXOS_SD...
+[    4.726713] systemd[1]: Reached target Path Units.
+[    4.728716] systemd[1]: Reached target Slice Units.
+[    4.730543] systemd[1]: Reached target Swaps.
+[    4.732573] systemd[1]: Reached target Timer Units.
+[    4.739845] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[    4.744648] systemd[1]: Listening on Journal Socket (/dev/log).
+[    4.749339] systemd[1]: Listening on Journal Sockets.
+[    4.753461] systemd[1]: Listening on udev Control Socket.
+[    4.756734] systemd[1]: Listening on udev Kernel Socket.
+[    4.758031] systemd[1]: Reached target Socket Units.
+[    4.798385] systemd[1]: Starting Create List of Static Device Nodes...
+[    4.801033] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    4.829481] systemd[1]: Mounting Kernel Configuration File System...
+[    4.965575] systemd[1]: Starting Journal Service...
+[    5.022546] systemd[1]: Starting Load Kernel Modules...
+[    5.032549] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.085240] systemd[1]: Starting Coldplug All udev Devices...
+[    5.235830] systemd[1]: Finished Create List of Static Device Nodes.
+[    5.367798] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[    5.401939] systemd[1]: Mounted Kernel Configuration File System.
+[    5.924413] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[    5.989485] systemd[1]: Starting Create Static Device Nodes in /dev...
+[    6.041774] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    6.048643] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    6.110867] systemd-journald[78]: Collecting audit messages is disabled.
+[    6.113276] systemd[1]: Finished Load Kernel Modules.
+[    6.216048] systemd[1]: Starting Apply Kernel Variables...
+[    6.477699] systemd[1]: Finished Create Static Device Nodes in /dev.
+[    6.490420] systemd[1]: Reached target Preparation for Local File Systems.
+[    6.493204] systemd[1]: Reached target Local File Systems.
+[    6.539790] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[    6.940000] systemd[1]: Finished Apply Kernel Variables.
+[    7.286852] systemd[1]: Started Journal Service.
+[   28.537051] virtio_net virtio1 enp0s2: renamed from eth0
+[   32.487746] EXT4-fs (vda2): mounted filesystem 44444444-4444-4444-8888-888888888888 r/w with ordered data mode. Quota mode: none.
+[   47.625630] systemd-journald[78]: Received SIGTERM from PID 1 (systemd).
+[   49.260625] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[   49.261128] systemd[1]: Detected virtualization qemu.
+[   49.261673] systemd[1]: Detected architecture arm64.
+[   49.262797] systemd[1]: Detected first boot.
+[   49.288276] systemd[1]: Initializing machine ID from random generator.
+[   51.114990] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[   52.330397] NET: Registered PF_VSOCK protocol family
+[   52.363985] Guest personality initialized and is inactive
+[   52.365220] VMCI host device registered (name=vmci, major=10, minor=261)
+[   52.365297] Initialized host personality
+[   52.543722] systemd[1]: Applying preset policy.
+[   58.154357] systemd[1]: Populated /etc with preset unit settings.
+[   61.517652] systemd[1]: initrd-switch-root.service: Deactivated successfully.
+[   61.522660] systemd[1]: Stopped initrd-switch-root.service.
+[   61.556669] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[   61.589128] systemd[1]: Created slice Slice /system/getty.
+[   61.604161] systemd[1]: Created slice Slice /system/serial-getty.
+[   61.618444] systemd[1]: Created slice User and Session Slice.
+[   61.623894] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[   61.626863] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[   61.629975] systemd[1]: Expecting device /dev/ttyAMA0...
+[   61.632112] systemd[1]: Reached target Local Encrypted Volumes.
+[   61.634207] systemd[1]: Stopped target initrd-fs.target.
+[   61.636365] systemd[1]: Stopped target initrd-root-fs.target.
+[   61.638032] systemd[1]: Stopped target initrd-switch-root.target.
+[   61.640373] systemd[1]: Reached target Virtual Machines and Containers.
+[   61.641887] systemd[1]: Reached target Path Units.
+[   61.643562] systemd[1]: Reached target Remote File Systems.
+[   61.646429] systemd[1]: Reached target Slice Units.
+[   61.648609] systemd[1]: Reached target Swaps.
+[   61.650024] systemd[1]: Reached target ZFS pool import target.
+[   61.673920] systemd[1]: Listening on Process Core Dump Socket.
+[   61.689646] systemd[1]: Listening on Credential Encryption/Decryption.
+[   61.730178] systemd[1]: Starting Journal Log Access Socket...
+[   61.744207] systemd[1]: Listening on Journal Audit Socket.
+[   61.753220] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[   61.761293] systemd[1]: Listening on Network Management Netlink Socket.
+[   61.768192] systemd[1]: Listening on Userspace Out-Of-Memory (OOM) Killer Socket.
+[   61.770174] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   61.776986] systemd[1]: Listening on udev Control Socket.
+[   61.821850] systemd[1]: Mounting Huge Pages File System...
+[   61.853200] systemd[1]: Mounting POSIX Message Queue File System...
+[   61.917442] systemd[1]: Mounting Kernel Debug File System...
+[   61.997354] systemd[1]: Mounting Kernel Trace File System...
+[   62.113813] systemd[1]: Starting Create List of Static Device Nodes...
+[   62.125849] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[   62.232375] systemd[1]: Mounting Kernel Configuration File System...
+[   62.244504] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   62.245505] systemd[1]: Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[   62.304391] systemd[1]: Starting Load Kernel Module fuse...
+[   62.309089] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   62.505486] systemd[1]: Starting Journal Service...
+[   62.730137] systemd[1]: Starting Load Kernel Modules...
+[   62.856481] systemd[1]: Starting Userspace Out-Of-Memory (OOM) Killer...
+[   62.967719] systemd[1]: Starting Remount Root and Kernel File Systems...
+[   62.969763] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   63.076328] systemd[1]: Starting Coldplug All udev Devices...
+[   63.386424] fuse: init (API version 7.45)
+[   63.443798] systemd[1]: Listening on Journal Log Access Socket.
+[   63.472532] systemd[1]: Mounted Huge Pages File System.
+[   63.501699] systemd[1]: Mounted POSIX Message Queue File System.
+[   63.531213] systemd[1]: Mounted Kernel Debug File System.
+[   63.575204] systemd[1]: Mounted Kernel Trace File System.
+[   63.669289] systemd[1]: Finished Create List of Static Device Nodes.
+[   63.764181] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   63.825379] systemd[1]: Finished Load Kernel Module fuse.
+[   64.006264] systemd[1]: Mounted Kernel Configuration File System.
+[   64.157389] systemd[1]: Mounting FUSE Control File System...
+[   64.313506] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[   64.484065] EXT4-fs (vda2): re-mounted 44444444-4444-4444-8888-888888888888.
+[   64.649066] systemd-journald[298]: Collecting audit messages is enabled.
+[   64.704995] systemd[1]: Started Userspace Out-Of-Memory (OOM) Killer.
+[   64.725671] spl: loading out-of-tree module taints kernel.
+[   64.798752] systemd[1]: Finished Remount Root and Kernel File Systems.
+[   64.913938] systemd[1]: Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   65.065425] systemd[1]: Starting Load/Save OS Random Seed...
+[   65.353481] systemd[1]: Starting Network Time Synchronization...
+[   65.368063] systemd[1]: TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   65.506860] systemd[1]: Started Journal Service.
+[   66.510398] zfs: module license 'CDDL' taints kernel.
+[   66.510576] Disabling lock debugging due to kernel taint
+[   66.510743] zfs: module license taints kernel.
+[   68.134389] ZFS: Loaded module v2.4.4-1, ZFS pool version 5000, ZFS filesystem version 5
+[   68.489294] systemd-journald[298]: Received client request to flush runtime journal.
+[   79.087796] EXT4-fs (vda2): resizing filesystem from 1093998 to 2087424 blocks
+[   79.681875] EXT4-fs (vda2): resized filesystem to 2087424
+[   94.742829] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   95.216559] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   95.217531] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+pre-nixos boot image version 0.34.0
+pre-nixos: waiting for the disks to settle (quiet 15 s, at most 120 s)
+[  145.575664] virtio_net virtio1 lan: renamed from enp0s2
+LAN IPv4 address: 10.0.2.15
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=99e6a1a6c4504491af44a854aa1b4d4c;user=root;hostname=nixos;machineid=88fecd8c0e644d3fb99099b95977b09c;bootid=753facb38b5f4868b5051d2162c15b80;pid=1008;pidfdid=1009;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=78b0124d352c4d399fde61dac535a039;type=service\P+q6E616D65\
+<<< Welcome to the pre-nixos auto-install boot image (sd-card-26.05.20261031.fa13731, aarch64) - ttyAMA0 >>>
+Automatic installation is disabled; run pre-nixos to configure networking and start installation.
+(PRE_NIXOS_AUTO_INSTALL=)
+The "nixos" and "root" accounts have empty passwords for console logins.
+
+SSH access:
+  - Use the matching private key for the embedded root SSH key to log in as root.
+  - Add additional public keys to /root/.ssh/authorized_keys if needed.
+
+
+Networking starts automatically; verify connectivity with ip addr or networkctl.
+
+Run "nixos-help" for the NixOS manual.
+nixos login: nixos (automatic login)
+export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185541064__\n'
+
+export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185541064__\n'
+]3008;start=c4f84feb478f467180caa56dea2c7404;user=root;hostname=nixos;machineid=88fecd8c0e644d3fb99099b95977b09c;bootid=753facb38b5f4868b5051d2162c15b80;pid=1008;pidfdid=1009;comm=login;targetuser=nixos;sessionid=3;type=session\pre-nixos boot image version 0.34.0
+LAN IPv4 address: 10.0.2.15
+[?2004h
+[1;32m[]0;nixos@nixos: ~nixos@nixos:~]$[0m export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=c
+at PAGER=cat; printf '__PROMPT_READY__1796185541064__\n'
+[?2004l__PROMPT_READY__1796185541064__
+[?2004hPRE-NIXOS> printf '__UID_MARK__1796185543627__%s__UID_MARK__1796185543627__\n' "$(id -u)"
+
+[?2004l[?2004hPRE-NIXOS> export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185543729__\n'
+printf '__UID_MARK__1796185543627__%s__UID_MARK__1796185543627__\n' "$(id -u)"
+[?2004lexport PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185543729__\n'
+__UID_MARK__1796185543627__1000__UID_MARK__1796185543627__
+[?2004hPRE-NIXOS> 
+export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185543729__\n'
+[?2004l__PROMPT_READY__1796185543729__
+[?2004hPRE-NIXOS> printf '__UID_MARK__1796185543627__%s__UID_MARK__1796185543627__\n' "$(id -u)"
+sudo -i
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185543627__%s__UID_MARK__1796185543627__\n' "$(id -u)"
+[?2004lsudo -i
+__UID_MARK__1796185543627__1000__UID_MARK__1796185543627__
+[?2004hPRE-NIXOS> sudo -i
+[?2004lpre-nixos boot image version 0.34.0
+LAN IPv4 address: 10.0.2.15
+[?2004h
+[1;31m[]0;root@nixos: ~root@nixos:~]#[0m export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185546271__\n'
+export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '__PROMPT_READY__1796185546271__\n'
+[?2004l__PROMPT_READY__1796185546271__
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185546357__%s__UID_MARK__1796185546357__\n' "$(id -u)"
+printf '__UID_MARK__1796185546357__%s__UID_MARK__1796185546357__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185546357__0__UID_MARK__1796185546357__
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185546595__%s__UID_MARK__1796185546595__\n' "$(id -u)"
+printf '__UID_MARK__1796185546595__%s__UID_MARK__1796185546595__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185546595__0__UID_MARK__1796185546595__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; uname -m; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; uname -m; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+aarch64
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185546968__%s__UID_MARK__1796185546968__\n' "$(id -u)"
+printf '__UID_MARK__1796185546968__%s__UID_MARK__1796185546968__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185546968__0__UID_MARK__1796185546968__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; cat /proc/cmdline; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; cat /proc/cmdline; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/i6yd1zrxzs4fzcp6shbpacdb7vjjs51l-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900
+
+__EXIT__=0
+[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+[  246.428527]  vdb:
+[  247.651825]  vdb: vdb1
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+[  254.582417]  vdb: vdb1 vdb2
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004l[?2004hPRE-NIXOS> cat /run/pre-nixos/storage-status 2>/dev/null || true
+[  268.555010] EXT4-fs (dm-0): mounted filesystem f477409f-b9db-4c3a-b169-f70f66b4e75d r/w with ordered data mode. Quota mode: none.
+cat /run/pre-nixos/storage-status 2>/dev/null || true
+[?2004lSTATE=applied
+DETAIL=auto-applied
+AUTO_INSTALL=skipped
+AUTO_INSTALL_REASON=disabled
+[?2004hPRE-NIXOS> :
+:
+[?2004l[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185651443__%s__UID_MARK__1796185651443__\n' "$(id -u)"
+printf '__UID_MARK__1796185651443__%s__UID_MARK__1796185651443__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185651443__0__UID_MARK__1796185651443__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; lsblk -nrpo NAME /dev/vda; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; lsblk -nrpo NAME /dev/vda; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+/dev/vda
+/dev/vda1
+/dev/vda2
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185651847__%s__UID_MARK__1796185651847__\n' "$(id -u)"
+printf '__UID_MARK__1796185651847__%s__UID_MARK__1796185651847__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185651847__0__UID_MARK__1796185651847__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; findmnt -n -o SOURCE /; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; findmnt -n -o SOURCE /; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+/dev/vda2
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185652283__%s__UID_MARK__1796185652283__\n' "$(id -u)"
+printf '__UID_MARK__1796185652283__%s__UID_MARK__1796185652283__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185652283__0__UID_MARK__1796185652283__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; pvs --noheadings -o pv_name,vg_name; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; pvs --noheadings -o pv_name,vg_name; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+LAN IPv4 address: 10.0.2.15
+  /dev/vdb2  main
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185652898__%s__UID_MARK__1796185652898__\n' "$(id -u)"
+printf '__UID_MARK__1796185652898__%s__UID_MARK__1796185652898__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185652898__0__UID_MARK__1796185652898__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; lvs --noheadings -o lv_name,vg_name; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; lvs --noheadings -o lv_name,vg_name; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+  slash main
+
+__EXIT__=0
+[?2004hPRE-NIXOS> :
+:
+[?2004l[?2004hPRE-NIXOS> systemctl is-active pre-nixos 2>/dev/null || true
+systemctl is-active pre-nixos 2>/dev/null || true
+[?2004linactive
+[?2004hPRE-NIXOS> :
+:
+[?2004l[?2004hPRE-NIXOS> ip -o -4 addr show dev lan 2>/dev/null || true
+ip -o -4 addr show dev lan 2>/dev/null || true
+[?2004l2: lan    inet [1;35m10.0.2.15[0m/24 metric 1024 brd [1;35m10.0.2.255 [0mscope global dynamic lan\       valid_lft 86275sec preferred_lft 86275sec
+[?2004hPRE-NIXOS> :
+:
+[?2004l[?2004hPRE-NIXOS> :
+:
+[?2004l[?2004hPRE-NIXOS> systemctl is-active pre-nixos 2>/dev/null || true
+systemctl is-active pre-nixos 2>/dev/null || true
+[?2004linactive
+[?2004hPRE-NIXOS> :
+:
+[?2004l[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185662160__%s__UID_MARK__1796185662160__\n' "$(id -u)"
+printf '__UID_MARK__1796185662160__%s__UID_MARK__1796185662160__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185662160__0__UID_MARK__1796185662160__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; systemctl show -p Environment pre-nixos; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; systemctl show -p Environment pre-nixos; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+Environment=LOCALE_ARCHIVE=/nix/store/n44109jljfjd3hqpwa99zp3h5rz17wpv-glibc-locales-2.42-103/lib/locale/locale-archive NIX_PATH=nixpkgs=/nix/store/9hvmp6aj4yi9d99fpks1msa8w2g95y0b-07n9a4m7mp105215ms5x0ybli2kc3da4-source PATH=/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/bin:/nix/store/l1f461pgl1d58b1kmms235lwk4cqwdfr-disko/bin:/nix/store/jf2mqfiyfinlzm4jlj7jg2ls0gbha72h-dosfstools-4.2/bin:/nix/store/b3ik1yjva4f6lx5f0mxsnf9xjmb7am9j-e2fsprogs-1.47.4-bin/bin:/nix/store/2j66pq3y91qxmbfw2gsp4l8cd95hdrmd-ethtool-7.0/bin:/nix/store/hy7q2gvh68iln5jj2v4nimvjv31y590i-gptfdisk-1.0.10/bin:/nix/store/dxk57wwjcgi4l3zdq35fdn7mj1rva25g-iproute2-7.0.0/bin:/nix/store/rw6smlw4sz7r6z8djqpp7knxmywd0lr3-lvm2-2.03.39-bin/bin:/nix/store/i15fyklf568diggfknmyzw9i4ic3hfai-mdadm-4.4/bin:/nix/store/wb9xlgy33zfy8050bmpm2d9i6kmyf4d8-nix-2.34.9/bin:/nix/store/f1b1vgyf8r7kclc5n3glh29a6j59zs3g-nixos-install-tools-26.05pre-git/bin:/nix/store/51zpjc9idad6zi6i7sc2f25qqs2lnrx8-parted-3.7/bin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/bin:/nix/store/7f5jf09sfyd7489wd5vrjnsrbyhafkja-util-linux-2.42.4-bin/bin:/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/bin:/nix/store/h5i2wis3pa9ywi7y91xkvshcf7wgqf60-findutils-4.10.0/bin:/nix/store/5sshm9d83mk531md2cl4979d7x208fbn-gnugrep-3.12/bin:/nix/store/27pzci10xzdiibqpyr9fwnsf9hxgm03a-gnused-4.10/bin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/bin:/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/sbin:/nix/store/l1f461pgl1d58b1kmms235lwk4cqwdfr-disko/sbin:/nix/store/jf2mqfiyfinlzm4jlj7jg2ls0gbha72h-dosfstools-4.2/sbin:/nix/store/b3ik1yjva4f6lx5f0mxsnf9xjmb7am9j-e2fsprogs-1.47.4-bin/sbin:/nix/store/2j66pq3y91qxmbfw2gsp4l8cd95hdrmd-ethtool-7.0/sbin:/nix/store/hy7q2gvh68iln5jj2v4nimvjv31y590i-gptfdisk-1.0.10/sbin:/nix/store/dxk57wwjcgi4l3zdq35fdn7mj1rva25g-iproute2-7.0.0/sbin:/nix/store/rw6smlw4sz7r6z8djqpp7knxmywd0lr3-lvm2-2.03.39-bin/sbin:/nix/store/i15fyklf568diggfknmyzw9i4ic3hfai-mdadm-4.4/sbin:/nix/store/wb9xlgy33zfy8050bmpm2d9i6kmyf4d8-nix-2.34.9/sbin:/nix/store/f1b1vgyf8r7kclc5n3glh29a6j59zs3g-nixos-install-tools-26.05pre-git/sbin:/nix/store/51zpjc9idad6zi6i7sc2f25qqs2lnrx8-parted-3.7/sbin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/sbin:/nix/store/7f5jf09sfyd7489wd5vrjnsrbyhafkja-util-linux-2.42.4-bin/sbin:/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/sbin:/nix/store/h5i2wis3pa9ywi7y91xkvshcf7wgqf60-findutils-4.10.0/sbin:/nix/store/5sshm9d83mk531md2cl4979d7x208fbn-gnugrep-3.12/sbin:/nix/store/27pzci10xzdiibqpyr9fwnsf9hxgm03a-gnused-4.10/sbin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/sbin PRE_NIXOS_EXEC=1 PRE_NIXOS_INSTALLED_BOOT=rpi4-uboot-extlinux PRE_NIXOS_NIXPKGS=/nix/store/9hvmp6aj4yi9d99fpks1msa8w2g95y0b-07n9a4m7mp105215ms5x0ybli2kc3da4-source PRE_NIXOS_RPI_FIRMWARE=/nix/store/2b2hyxxi9mi7rks5q4kbilnxm3madb0y-rpi4-nvme-firmware PRE_NIXOS_STATE_DIR=/run/pre-nixos PRE_NIXOS_VERSION=0.34.0 PYTHONUNBUFFERED=1 TZDIR=/nix/store/y6gs5vg5fj795hhh1yxliwlnwdf0z8vs-tzdata-2026e/share/zoneinfo
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185662813__%s__UID_MARK__1796185662813__\n' "$(id -u)"
+printf '__UID_MARK__1796185662813__%s__UID_MARK__1796185662813__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185662813__0__UID_MARK__1796185662813__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; findmnt -n -o FSTYPE /mnt/boot; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; findmnt -n -o FSTYPE /mnt/boot; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+vfat
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185663210__%s__UID_MARK__1796185663210__\n' "$(id -u)"
+printf '__UID_MARK__1796185663210__%s__UID_MARK__1796185663210__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185663210__0__UID_MARK__1796185663210__
+[?2004hPRE-NIXOS> pre-nixos-install-boot-files --root /mnt; echo EXIT=$?
+pre-nixos-install-boot-files --root /mnt; echo EXIT=$?
+[?2004lRefusing to install: vdb: only NVMe install targets are supported on the Raspberry Pi.
+EXIT=2
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185665692__%s__UID_MARK__1796185665692__\n' "$(id -u)"
+printf '__UID_MARK__1796185665692__%s__UID_MARK__1796185665692__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185665692__0__UID_MARK__1796185665692__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; test ! -e /mnt/boot/u-boot-rpi4.bin; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; test ! -e /mnt/boot/u-boot-rpi4.bin; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185665991__%s__UID_MARK__1796185665991__\n' "$(id -u)"
+printf '__UID_MARK__1796185665991__%s__UID_MARK__1796185665991__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185665991__0__UID_MARK__1796185665991__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; pre-nixos-install-boot-files --root /mnt --ignore-boot-order; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; pre-nixos-install-boot-files --root /mnt --ignore-boot-order; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+rpi4-uboot-extlinux: copied 31 files to /mnt/boot
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185668885__%s__UID_MARK__1796185668885__\n' "$(id -u)"
+printf '__UID_MARK__1796185668885__%s__UID_MARK__1796185668885__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185668885__0__UID_MARK__1796185668885__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; cmp "$PRE_NIXOS_RPI_FIRMWARE/u-boot-rpi4.bin" /mnt/boot/u-boot-rpi4.bin; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; cmp "$PRE_NIXOS_RPI_FIRMWARE/u-boot-rpi4.bin" /mnt/boot/u-boot-rpi4.bin; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185669261__%s__UID_MARK__1796185669261__\n' "$(id -u)"
+printf '__UID_MARK__1796185669261__%s__UID_MARK__1796185669261__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185669261__0__UID_MARK__1796185669261__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; grep -qx kernel=u-boot-rpi4.bin /mnt/boot/config.txt; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; grep -qx kernel=u-boot-rpi4.bin /mnt/boot/config.txt; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+
+__EXIT__=0
+[?2004hPRE-NIXOS> 
+
+[?2004l[?2004hPRE-NIXOS> printf '__UID_MARK__1796185669655__%s__UID_MARK__1796185669655__\n' "$(id -u)"
+printf '__UID_MARK__1796185669655__%s__UID_MARK__1796185669655__\n' "$(id -u)"
+[?2004l__UID_MARK__1796185669655__0__UID_MARK__1796185669655__
+[?2004hPRE-NIXOS> { printf '\n__BEGIN__\n'; test -f /mnt/boot/start4.elf; printf '\n__EXIT__=%s\n' $?; }
+{ printf '\n__BEGIN__\n'; test -f /mnt/boot/start4.elf; printf '\n__EXIT__=%s\n' $?; }
+[?2004l
+__BEGIN__
+
+__EXIT__=0
+[?2004hPRE-NIXOS> poweroff
+poweroff
+[?2004l[?2004hPRE-NIXOS> [!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=99e6a1a6c4504491af44a854aa1b4d4c\[  297.114598] EXT4-fs (dm-0): unmounting filesystem f477409f-b9db-4c3a-b169-f70f66b4e75d.
+[  297.668199] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  297.719029] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  297.841646] systemd-journald[298]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  298.019287] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  298.095692] systemd-shutdown[1]: Unmounting file systems.
+[  298.128248] (sd-umount)[1765]: Unmounting '/run/credentials/systemd-journald.service'.
+[  298.141072] (sd-remount)[1766]: Remounting '/nix/store' read-only with options ''.
+[  298.201172] EXT4-fs (vda2): re-mounted 44444444-4444-4444-8888-888888888888 ro.
+[  298.277997] (sd-remount)[1767]: Remounting '/' read-only with options ''.
+[  298.287650] EXT4-fs (vda2): re-mounted 44444444-4444-4444-8888-888888888888.
+[  298.293399] systemd-shutdown[1]: All filesystems unmounted.
+[  298.293597] systemd-shutdown[1]: Deactivating swaps.
+[  298.294560] systemd-shutdown[1]: All swaps deactivated.
+[  298.294730] systemd-shutdown[1]: Detaching loop devices.
+[  298.402483] systemd-shutdown[1]: All loop devices detached.
+[  298.402698] systemd-shutdown[1]: Stopping MD devices.
+[  298.406300] systemd-shutdown[1]: All MD devices stopped.
+[  298.406503] systemd-shutdown[1]: Detaching DM devices.
+[  298.419537] systemd-shutdown[1]: Detaching DM /dev/dm-0 (253:0).
+[  298.424762] systemd-shutdown[1]: Syncing /dev/dm-0.
+[  298.517664] systemd-shutdown[1]: All DM devices detached.
+[  298.517902] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  299.070239] systemd-shutdown[1]: Successfully changed into root pivot.
+[  299.070484] systemd-shutdown[1]: Entering exitrd...
+[  299.182897] shutdown[1]: Syncing filesystems and block devices.
+[  299.198261] shutdown[1]: Sending SIGTERM to remaining processes...
+[  299.268558] shutdown[1]: Sending SIGKILL to remaining processes...
+[  299.334630] shutdown[1]: Unmounting file systems.
+[  299.375275] (sd-umoun[1773]: Unmounting '/run/credentials'.
+[  299.393327] (sd-umoun[1774]: Unmounting '/oldroot/sys/fs/fuse/connections'.
+[  299.404239] (sd-umoun[1775]: Unmounting '/oldroot/sys/kernel/config'.
+[  299.414731] (sd-umoun[1776]: Unmounting '/oldroot/sys/kernel/tracing'.
+[  299.424921] (sd-umoun[1777]: Unmounting '/oldroot/sys/kernel/debug'.
+[  299.434839] (sd-umoun[1778]: Unmounting '/oldroot/dev/hugepages'.
+[  299.445472] (sd-umoun[1779]: Unmounting '/oldroot/dev/mqueue'.
+[  299.455898] (sd-umoun[1780]: Unmounting '/oldroot/sys/fs/bpf'.
+[  299.466458] (sd-umoun[1781]: Unmounting '/oldroot/sys/fs/pstore'.
+[  299.476650] (sd-umoun[1782]: Unmounting '/oldroot/sys/fs/cgroup'.
+[  299.486296] (sd-umoun[1783]: Unmounting '/oldroot/sys/kernel/security'.
+[  299.496468] (sd-umoun[1784]: Unmounting '/oldroot/nix/store'.
+[  299.506673] (sd-umoun[1785]: Unmounting '/oldroot/sys'.
+[  299.516821] (sd-umoun[1786]: Unmounting '/oldroot/proc'.
+[  299.526606] (sd-umoun[1787]: Unmounting '/oldroot/dev/shm'.
+[  299.538723] (sd-umoun[1788]: Unmounting '/oldroot/dev/pts'.
+[  299.549003] (sd-umoun[1789]: Unmounting '/oldroot/dev'.
+[  299.558714] (sd-umoun[1790]: Unmounting '/oldroot/run'.
+[  299.569077] (sd-umoun[1791]: Unmounting '/oldroot'.
+[  299.988731] EXT4-fs (vda2): unmounting filesystem 44444444-4444-4444-8888-888888888888.
+[  300.003012] shutdown[1]: All filesystems unmounted.
+[  300.003250] shutdown[1]: Deactivating swaps.
+[  300.005102] shutdown[1]: All swaps deactivated.
+[  300.005293] shutdown[1]: Detaching loop devices.
+[  300.079015] shutdown[1]: All loop devices detached.
+[  300.079228] shutdown[1]: Stopping MD devices.
+[  300.082601] shutdown[1]: All MD devices stopped.
+[  300.082786] shutdown[1]: Detaching DM devices.
+[  300.086604] shutdown[1]: All DM devices detached.
+[  300.086799] shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  300.349428] shutdown[1]: Syncing filesystems and block devices.
+[  300.357653] shutdown[1]: Powering off.
+[  300.361898] Flash device refused suspend due to active operation (state 20)
+[  300.362092] Flash device refused suspend due to active operation (state 20)
+[  300.365291] reboot: Power down

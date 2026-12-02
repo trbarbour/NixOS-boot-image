@@ -1,6 +1,6 @@
 # Task Queue
 
-_Last updated: 2026-12-02T03-30Z_
+_Last updated: 2026-12-02T04-35Z_
 
 ## Rules
 - **CI minutes (user decision, 2026-11-11):** record-keeping commits (notes, the task queue, VM run logs) go out with the next code push. When one must come after the last code push of a PR, its commit message carries `[skip ci]`. Not before the PR is opened: CI runs only for pull requests (and pushes to `main`), so the PR's first run would land on a `[skip ci]` head and be skipped (2026-11-11, item 52). Never write the skip marker in any other commit message, not even to describe this rule: GitHub matches it anywhere in the head commit's message. Commit d5e1bb0's subject quoted it and suppressed all of PR #353's CI, even after a close and reopen (2026-11-12). Most of #352's CI runs came from record-keeping pushes, and the account's free Actions minutes ran out.
@@ -198,17 +198,22 @@ _Last updated: 2026-12-02T03-30Z_
         - Remaining: the end-to-end install VM test (item 12), the hardware test on the user's old machines (U1 `pmbr_boot`), and syncing the other boot disks' ESPs (D3 (b)).
     - **2026-11-12, audit:** done apart from one point. The guard (0.23.1) and full BIOS support (0.24.0) are in; the end-to-end install is covered on x86 BIOS (item 12, `tests/vm/test_installed_system_vm.py`); the user's BIOS PC has been installed. **Remaining:** keep the other boot disks' ESPs in sync (plan D3 (b)), so the machine still boots if the first disk fails.
 
-60. **Make the installers' initrd emergency shell reachable.** *(user decision, 2026-12-02, during item 59 / #364)*
-   - On the CM4 the stage-1 failure ended in "Cannot open access to console, the root account is locked", so its cause could not be read on the board.
-   - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). **User, 2026-12-02: "OK, no override; go ahead with item 60 after the merge."**
-   - Plan, test first: `boot.initrd.systemd.emergencyAccess = true` in the installer module (ISO and SD); a requirement in reqs §2.7; a flake check on both configurations; an AArch64 VM test booting with `rd.systemd.unit=emergency.target` that expects a root shell on serial.
-
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
     - Evidence: the controller is present (`pci 0000:00:04.0: [1000:0054]`), and `modules.alias` maps `pci:v00001000d00000054` to `mptsas`. `modprobe -n -v mptsas` resolves, and `systemd-udev-trigger` ran, yet the driver is unbound and nothing is loaded.
     - On the user's PC (SAS1068E, 1000:0058, 0.27.0 image), stage 2 did load it.
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
+- 2026-12-02T04-35Z - Item 60 fixed (0.34.0): the installers' initrd emergency shell is reachable on the console without a password (R-A4; design §7.8.3, v0.45; user: no site override).
+  - Found: the ISO already had it (nixpkgs' installation-CD profile, initrd `/etc/shadow` `root::`); the SD installer was locked (`root:*`), as on the CM4 (#364).
+  - Fix: `boot.initrd.systemd.emergencyAccess = true` in the installer module.
+  - Tests first:
+    - flake check `installer-initrd-emergency-access` (failed on the SD installer);
+    - VM `tests/vm/test_aarch64_initrd_emergency.py` boots the SD image's system with `rd.systemd.unit=emergency.target` and runs a command in the shell. It failed with the CM4's exact "Cannot open access to console, the root account is locked."
+  - The first run of that test timed out: sulogin talks to `/dev/console`, the image's last `console=` (`ttyS0`, the Pi's mini UART), which QEMU `virt` lacks. A test-only `console=ttyAMA0` (justified in the test) fixed the test; the image is unchanged.
+  - VM on 0.34.0 (bab7cd0):
+    - AArch64 emergency + boot: **5 passed** (`notes/2026-12-02T042258Z-vm-run`, 04:15–04:28Z);
+    - x86 `test_pre_nixos_vm.py`: **3 passed** (`notes/2026-12-02T043108Z-vm-run`, 04:28–04:34Z).
 - 2026-12-02T03-30Z - Item 59 fixed (0.33.2), merged in trbarbour/NixOS-boot-image#365 (CI green, Codex clean after re-review), closing #364: the SD installer failed at Switch Root on the CM4 (trbarbour/NixOS-boot-image#364). Requirement R-P3; design §7.8.2 (v0.44).
   - Reproduced: `tests/vm/test_aarch64_boot.py` on main (71983ed) failed (`notes/2026-12-02T024226Z-vm-run`): `Cannot create '/etc/machine-id': No space left on device`, then `Unit default.target not found` and `Freezing execution`.
   - Root cause, measured on the built image: its root filesystem had **49 free inodes of 258048** (76 MiB of blocks free).
