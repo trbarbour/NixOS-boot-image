@@ -1,6 +1,6 @@
 # Task Queue
 
-_Last updated: 2026-11-24T01-42Z_
+_Last updated: 2026-12-02T03-30Z_
 
 ## Rules
 - **CI minutes (user decision, 2026-11-11):** record-keeping commits (notes, the task queue, VM run logs) go out with the next code push. When one must come after the last code push of a PR, its commit message carries `[skip ci]`. Not before the PR is opened: CI runs only for pull requests (and pushes to `main`), so the PR's first run would land on a `[skip ci]` head and be skipped (2026-11-11, item 52). Never write the skip marker in any other commit message, not even to describe this rule: GitHub matches it anywhere in the head commit's message. Commit d5e1bb0's subject quoted it and suppressed all of PR #353's CI, even after a close and reopen (2026-11-12). Most of #352's CI runs came from record-keeping pushes, and the account's free Actions minutes ran out.
@@ -198,11 +198,10 @@ _Last updated: 2026-11-24T01-42Z_
         - Remaining: the end-to-end install VM test (item 12), the hardware test on the user's old machines (U1 `pmbr_boot`), and syncing the other boot disks' ESPs (D3 (b)).
     - **2026-11-12, audit:** done apart from one point. The guard (0.23.1) and full BIOS support (0.24.0) are in; the end-to-end install is covered on x86 BIOS (item 12, `tests/vm/test_installed_system_vm.py`); the user's BIOS PC has been installed. **Remaining:** keep the other boot disks' ESPs in sync (plan D3 (b)), so the machine still boots if the first disk fails.
 
-59. **CM4: the SD installer fails at Switch Root, into an unusable emergency mode.** *(fault, 2026-12-02, user; trbarbour/NixOS-boot-image#364)*
-   - Serial log: `docs/test-reports/2026-12-02T022312Z-cm4-sd-installer-switch-root-failed-serial.txt`. Stage 1 mounts the SD root and finishes NixOS Activation, then `Failed to start Switch Root`; root is locked in the initrd, so the reason is not visible.
-   - Last AArch64 passes: VM 4/4 at 0.22.0 (2026-10-23), CM4 acceptance at 0.22.1 (2026-10-24). Everything since (nixpkgs 26.05.20261031, kernel 6.18.60; 0.23.0–0.33.1) was tested on x86 only.
-   - 2026-12-02T02:23Z: `tests/vm/test_aarch64_boot.py` started on main (71983ed) to reproduce.
-   - Asked the user: the image's version and how the card was written; whether the installer's initrd emergency shell should be reachable.
+60. **Make the installers' initrd emergency shell reachable.** *(user decision, 2026-12-02, during item 59 / #364)*
+   - On the CM4 the stage-1 failure ended in "Cannot open access to console, the root account is locked", so its cause could not be read on the board.
+   - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). Awaiting the user's final word; default plan is no override.
+   - Plan, test first: `boot.initrd.systemd.emergencyAccess = true` in the installer module (ISO and SD); a requirement in reqs §2.7; a flake check on both configurations; an AArch64 VM test booting with `rd.systemd.unit=emergency.target` that expects a root shell on serial.
 
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
     - Evidence: the controller is present (`pci 0000:00:04.0: [1000:0054]`), and `modules.alias` maps `pci:v00001000d00000054` to `mptsas`. `modprobe -n -v mptsas` resolves, and `systemd-udev-trigger` ran, yet the driver is unbound and nothing is loaded.
@@ -210,6 +209,17 @@ _Last updated: 2026-11-24T01-42Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
+- 2026-12-02T03-30Z - Item 59 fixed (0.33.2): the SD installer failed at Switch Root on the CM4 (trbarbour/NixOS-boot-image#364). Requirement R-P3; design §7.8.2 (v0.44).
+  - Reproduced: `tests/vm/test_aarch64_boot.py` on main (71983ed) failed (`notes/2026-12-02T024226Z-vm-run`): `Cannot create '/etc/machine-id': No space left on device`, then `Unit default.target not found` and `Freezing execution`.
+  - Root cause, measured on the built image: its root filesystem had **49 free inodes of 258048** (76 MiB of blocks free).
+    - nixpkgs' `make-ext4-fs.nix` shrinks the filesystem with `resize2fs -M`, dropping whole block groups with their inodes, so free inodes are a lottery on each build.
+    - The stock `expand-root-partition` service grows it only in stage 2, after stage-1 activation and Switch Root have written to it.
+    - 0.22.1 drew enough; 0.33.1 did not. That is why changes that never touched ARM broke it.
+  - Fix: `nix/sd-root-headroom.sh` as `sdImage.preBuildCommands` grows the root filesystem image by 256 MiB, and fails the build unless 8192 inodes and 128 MiB are free. 0.33.2's build reported 16177 free inodes and 328 MiB.
+  - Tests first: `tests/test_sd_root_headroom.py` on a scaled ext4 model of make-ext4-fs's geometry (1 free inode after the shrink); flake check `sd-root-headroom`.
+  - The first 0.33.2 VM run failed in the image build: the decompressed `./root-fs.img` is 0444 and the script copied it onto itself. Test first, then fixed: a file the builder owns is grown in place.
+  - VM `tests/vm/test_aarch64_boot.py` on 0.33.2 (1a4199d; `notes/2026-12-02T031850Z-vm-run`): **4 passed**.
+  - Last AArch64 runs before this: VM at 0.22.0 (2026-10-23), CM4 at 0.22.1 (2026-10-24). CI only evaluates the SD image (item 18, tier 3), so this went unseen through 0.23.0–0.33.1.
 - 2026-11-24T01-42Z - Item 58 fixed (0.33.1), merged in trbarbour/NixOS-boot-image#363 (CI green, incl. the new step: "26 checks evaluated" under a site override; Codex clean). Record: `notes/2026-11-24T013105Z-item58-flake-check-no-build.md`.
   - **"path … is not valid" under `nix flake check --no-build`** is Nix's behaviour, not the flake's.
     - Toy flakes showed it: `--no-build` evaluates against a read-only store, so a path that evaluation adds to the store and reads back fails (`builtins.path`/`toFile`, then `readFile`/`import`). Plain `nix eval` of the same is fine.

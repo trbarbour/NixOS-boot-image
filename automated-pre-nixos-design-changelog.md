@@ -182,3 +182,6 @@
 
 ### v0.43 — 2026-11-23
 - §7.8.1: the site is the only source of build-time settings; the legacy `PRE_NIXOS_ROOT_KEY` / `PRE_NIXOS_AUTO_INSTALL` fallback (design D2c) is removed, and its variables, if set under `--impure`, are an evaluation error (R-A3, task queue item 57).
+
+### v0.44 — 2026-12-02
+- §7.8.2 (new): the SD image's root filesystem is grown by 256 MiB at build time, and the build fails without 8192 free inodes and 128 MiB; nixpkgs' shrink-to-minimum had left 49 free inodes and the first boot failed at Switch Root (R-P3, #364, task queue item 59).
