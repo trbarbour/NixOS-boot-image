@@ -145,6 +145,10 @@ _Last updated: 2026-12-02T04-35Z_
       - The user (2026-12-02): **B1 and B2 each run from their own 12 V wall-wart, into the barrel jack** (as recorded 2026-10-24). **B3 runs from PoE**, from the GS308EPP.
         - The warnings follow the input path: both barrel-jack boards warn; the PoE board does not. The barrel input goes through the carrier's 7–36 V DC regulator, and PoE through its PoE converter. So the suspects are the DC-input regulator path (or the wall-warts), not the CM4 modules or the software.
         - Next split, one change: run **B2 from PoE** (or B3 from a wall-wart), and count warnings over the same idle period (`journalctl -k -b | grep -c 'Undervoltage detected'`). Warnings that move with the supply implicate the DC path; warnings that stay with the board implicate the board.
+      - The user (2026-12-02): B1 and B2 also have the onboard UPS batteries; B3 has none. B2's cells were fitted **after October**, so the 2026-10-24 note ("no 18650 cells fitted") was right for B2 then.
+        - B2 warned in October **without** cells, so the battery is not needed for the warnings. The battery-path test (B2 without cells) is answered by that data.
+        - What still lines up is the input: wall-wart/barrel jack (B1, B2) warn; PoE (B3) does not.
+        - **Deciding test: B2 on PoE** (cells may stay in), same idle period, counting warnings.
 
 24. **The auto-install start time is logged from an unsynced clock.** *(anomaly, 2026-10-22, CM4 attempt 2)*
     - `Starting automatic NixOS installation at 2026-03-17 19:56:48Z`: the CM4 has no RTC, and timesyncd had not synced yet.
