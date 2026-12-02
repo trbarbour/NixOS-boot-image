@@ -132,6 +132,35 @@ def test_a_read_only_image_is_copied_not_modified() -> None:
         shutil.rmtree(base)
 
 
+def test_a_read_only_decompressed_image_of_our_own_is_grown_in_place() -> None:
+    """The real build (0.33.2's first VM run): sd-image.nix decompresses the
+    root filesystem to ./root-fs.img, and zstd gives it the store file's mode,
+    0444.  The script copied it onto itself ("cp: './root-fs.img' and
+    './root-fs.img' are the same file").  A file the builder owns is made
+    writable and grown in place: no 4 GiB copy."""
+
+    base = Path(tempfile.mkdtemp(prefix="sd-root-headroom-"))
+    try:
+        base.chmod(0o755)
+        work = base / "work"
+        work.mkdir()
+        image = _make_ext4_fs_image(base)
+        target = work / "root-fs.img"
+        image.rename(target)
+        if os.geteuid() == 0:
+            for path in (work, target):
+                os.chown(path, 65534, 65534)  # owned by the unprivileged builder
+        target.chmod(0o444)
+        result = _run(Path("./root-fs.img"), work, unprivileged=True, SD_ROOT_HEADROOM_MIB="64",
+                      SD_ROOT_MIN_FREE_INODES="1024", SD_ROOT_MIN_FREE_MIB="32")
+        assert result.returncode == 0, result.stderr
+        assert (work / result.stdout.strip()).resolve() == target.resolve()
+        assert sorted(p.name for p in work.iterdir()) == ["root-fs.img"]  # no copy
+        assert _header(target)["Free inodes"] >= 1024
+    finally:
+        shutil.rmtree(base)
+
+
 def test_too_little_headroom_fails_the_build(tmp_path: Path) -> None:
     image = _make_ext4_fs_image(tmp_path)
     result = _run(image, tmp_path, SD_ROOT_HEADROOM_MIB="0", SD_ROOT_MIN_FREE_INODES="1000000", SD_ROOT_MIN_FREE_MIB="1")

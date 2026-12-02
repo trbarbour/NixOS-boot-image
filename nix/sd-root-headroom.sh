@@ -12,8 +12,9 @@
 # with its inodes; the postcondition then fails the build, not the boot.
 #
 # Usage: sd-root-headroom.sh ROOT_FS_IMAGE
-# Prints the path of the grown image: a copy in the current directory when
-# ROOT_FS_IMAGE is not writable (a store path).  Needs e2fsprogs on PATH.
+# Prints the path of the grown image: ROOT_FS_IMAGE itself when it is
+# writable or ours, otherwise a copy in the current directory (a store
+# path).  Needs e2fsprogs on PATH.
 # Tunable for tests: SD_ROOT_HEADROOM_MIB (default 256),
 # SD_ROOT_MIN_FREE_INODES (default 8192), SD_ROOT_MIN_FREE_MIB (default 128).
 set -euo pipefail
@@ -28,8 +29,15 @@ field() { # field NAME IMAGE: one numeric field of the superblock
 }
 
 if [ ! -w "$root_fs" ]; then
-  cp --no-preserve=mode "$root_fs" ./root-fs.img
-  root_fs=$PWD/root-fs.img
+  if [ -O "$root_fs" ]; then
+    # Ours but read-only: sd-image.nix's decompressed ./root-fs.img, which
+    # zstd gives the store file's mode (0444).  Grow it in place.
+    chmod u+w "$root_fs"
+  else
+    # Not ours: a store path (sdImage.compressImage off).  Grow a copy.
+    cp --no-preserve=mode "$root_fs" ./root-fs-headroom.img
+    root_fs=$PWD/root-fs-headroom.img
+  fi
 fi
 
 block_size=$(field "Block size" "$root_fs")
