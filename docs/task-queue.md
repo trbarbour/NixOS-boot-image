@@ -142,7 +142,9 @@ _Last updated: 2026-12-02T04-35Z_
     - 2026-12-02 (0.34.0 install, user's CM4): **0** `Undervoltage detected` over the whole installer run and the installed boot (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). The user (2026-12-02): this was CM4 **B3**. The CM4 of items 10 and 23, with the warnings, is **B2**. **B1** also shows undervoltage warnings but has served for years with no trouble noticed.
       - So far the warnings follow the board: B1 and B2 yes, B3 no, on the same software (B2 and B3 both with pre-nixos images). That points away from the image and towards each board's power path (unit variation in the 5 V regulator, the carrier, or the contacts), consistent with the earlier measurements (5.09–5.13 V at the header, no warnings under steady load).
       - B1's years of service suggest the episodes may be benign transients.
-      - Next split, if wanted: are B1, B2 and B3 on the same carrier model and supply? Swap B2's CM4 module onto B3's carrier (or the reverse), to tell module from carrier.
+      - The user (2026-12-02): **B1 and B2 each run from their own 12 V wall-wart, into the barrel jack** (as recorded 2026-10-24). **B3 runs from PoE**, from the GS308EPP.
+        - The warnings follow the input path: both barrel-jack boards warn; the PoE board does not. The barrel input goes through the carrier's 7–36 V DC regulator, and PoE through its PoE converter. So the suspects are the DC-input regulator path (or the wall-warts), not the CM4 modules or the software.
+        - Next split, one change: run **B2 from PoE** (or B3 from a wall-wart), and count warnings over the same idle period (`journalctl -k -b | grep -c 'Undervoltage detected'`). Warnings that move with the supply implicate the DC path; warnings that stay with the board implicate the board.
 
 24. **The auto-install start time is logged from an unsynced clock.** *(anomaly, 2026-10-22, CM4 attempt 2)*
     - `Starting automatic NixOS installation at 2026-03-17 19:56:48Z`: the CM4 has no RTC, and timesyncd had not synced yet.
