@@ -34,8 +34,11 @@ MIB = 1024 * 1024
 def _tool(name: str) -> str:
     for directory in (*os.environ.get("PATH", "").split(os.pathsep), "/sbin", "/usr/sbin"):
         candidate = Path(directory) / name
-        if candidate.is_file() and os.access(candidate, os.X_OK):
-            return str(candidate)
+        try:
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+        except OSError:  # a PATH entry this user may not read
+            continue
     raise AssertionError(f"{name} (e2fsprogs) is required for this test")
 
 
@@ -108,28 +111,20 @@ def test_the_headroom_is_added_and_checked(tmp_path: Path) -> None:
     subprocess.run([_tool("e2fsck"), "-n", "-f", str(out)], check=True, capture_output=True)
 
 
-def test_a_read_only_image_is_copied_not_modified() -> None:
-    """As sdImage.preBuildCommands documents: root_fs may be a store path.
+def test_an_image_that_is_not_ours_is_refused(tmp_path: Path) -> None:
+    """The hook expects sd-image.nix's own decompressed ./root-fs.img
+    (sdImage.compressImage, which the flake check sd-root-headroom keeps on).
+    A read-only file of someone else's, such as the store path an uncompressed
+    build would pass, is refused before it is read; nothing is copied.
 
-    Under a fresh directory in /tmp: pytest's own temporary root is private
-    to its user, and the unprivileged run must be able to read the image."""
+    /etc/passwd stands in: owned by root and not writable by the unprivileged
+    run, as user or as root (CI's 0.33.2 run showed that a file the test
+    creates is the test user's own, so it cannot stand in)."""
 
-    base = Path(tempfile.mkdtemp(prefix="sd-root-headroom-"))
-    try:
-        base.chmod(0o755)
-        image = _make_ext4_fs_image(base)
-        original = image.read_bytes()
-        image.chmod(0o444)
-        work = base / "work"
-        work.mkdir()
-        work.chmod(0o777)  # the unprivileged run writes its copy here
-        result = _run(image, work, unprivileged=True, SD_ROOT_HEADROOM_MIB="64",
-                      SD_ROOT_MIN_FREE_INODES="1024", SD_ROOT_MIN_FREE_MIB="32")
-        assert result.returncode == 0, result.stderr
-        assert Path(result.stdout.strip()).resolve().parent == work.resolve()
-        assert image.read_bytes() == original
-    finally:
-        shutil.rmtree(base)
+    result = _run(Path("/etc/passwd"), tmp_path, unprivileged=True)
+    assert result.returncode != 0
+    assert "not writable and not ours" in result.stderr, result.stderr
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_a_read_only_decompressed_image_of_our_own_is_grown_in_place() -> None:

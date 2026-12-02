@@ -1014,6 +1014,10 @@
             let commands = aarch64Config.config.sdImage.preBuildCommands; in
             assert pkgs.lib.assertMsg (pkgs.lib.hasInfix "sd-root-headroom.sh" commands)
               "the SD image does not run nix/sd-root-headroom.sh: ${commands}";
+            # The script grows sd-image.nix's decompressed root-fs.img in place
+            # and refuses a store path, which an uncompressed build would pass.
+            assert pkgs.lib.assertMsg aarch64Config.config.sdImage.compressImage
+              "nix/sd-root-headroom.sh needs sdImage.compressImage";
             pkgs.runCommand "sd-root-headroom" {} ''
               touch $out
             '';

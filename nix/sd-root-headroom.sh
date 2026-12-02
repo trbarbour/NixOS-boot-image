@@ -12,9 +12,9 @@
 # with its inodes; the postcondition then fails the build, not the boot.
 #
 # Usage: sd-root-headroom.sh ROOT_FS_IMAGE
-# Prints the path of the grown image: ROOT_FS_IMAGE itself when it is
-# writable or ours, otherwise a copy in the current directory (a store
-# path).  Needs e2fsprogs on PATH.
+# Grows ROOT_FS_IMAGE in place (making it writable if it is ours) and prints
+# its path; refuses a read-only file that is not ours (a store path).
+# Needs e2fsprogs on PATH.
 # Tunable for tests: SD_ROOT_HEADROOM_MIB (default 256),
 # SD_ROOT_MIN_FREE_INODES (default 8192), SD_ROOT_MIN_FREE_MIB (default 128).
 set -euo pipefail
@@ -34,9 +34,11 @@ if [ ! -w "$root_fs" ]; then
     # zstd gives the store file's mode (0444).  Grow it in place.
     chmod u+w "$root_fs"
   else
-    # Not ours: a store path (sdImage.compressImage off).  Grow a copy.
-    cp --no-preserve=mode "$root_fs" ./root-fs-headroom.img
-    root_fs=$PWD/root-fs-headroom.img
+    # Not ours: a store path, as an uncompressed build (sdImage.compressImage
+    # off) would pass.  The flake keeps compression on (flake check
+    # sd-root-headroom), so refuse rather than keep an untested copy branch.
+    echo "sd-root-headroom: $root_fs is not writable and not ours; expected sd-image.nix's decompressed root-fs.img (sdImage.compressImage)" >&2
+    exit 1
   fi
 fi
 
