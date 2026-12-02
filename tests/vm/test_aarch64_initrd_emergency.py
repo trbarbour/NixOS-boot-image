@@ -6,6 +6,14 @@ On the CM4 (trbarbour/NixOS-boot-image#364) a stage-1 failure ended in
 could not be read on the board.  This boots the SD image's own system closure
 (as ``test_aarch64_boot.py`` does) straight into the initrd's emergency target
 and requires a working root shell on the serial console, without a password.
+
+Test-only kernel parameters, after the image's own (R-P2 keeps those intact):
+- ``console=ttyAMA0,115200n8``: sulogin talks to ``/dev/console``, the last
+  ``console=``.  The image's is ``ttyS0``, the Pi's mini UART (R-C2); QEMU
+  ``virt`` has only the PL011, ``ttyAMA0``.  Without this the emergency shell
+  started (4.6 s) but its prompt went to no serial port the test reads
+  (2026-12-02 run).  On the CM4, ``ttyS0`` is the serial line itself.
+- ``rd.systemd.unit=emergency.target``: boot straight to the emergency shell.
 """
 
 from __future__ import annotations
@@ -39,7 +47,7 @@ def test_the_initrd_emergency_shell_is_reachable(
         _require_executable("qemu-system-aarch64"),
         aarch64_boot_image_build.system,
         aarch64_sd_card,
-        extra_kernel_params=("rd.systemd.unit=emergency.target",),
+        extra_kernel_params=("console=ttyAMA0,115200n8", "rd.systemd.unit=emergency.target"),
     )
     log_path = tmp_path / "serial.log"
     command = qemu_base_command(machine)
