@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "deriver": "/nix/store/byg97ms6cr9r8s69bn06xk3286gfdd9a-pre-nixos-0.34.1-20261202123513-s25303c6a-26.05.20261031.fa13731-x86_64-linux.iso.drv",
+    "iso_path": "/nix/store/hwqafsl7rqjwldnzdlzczn8nw702z8py-pre-nixos-0.34.1-20261202123513-s25303c6a-26.05.20261031.fa13731-x86_64-linux.iso/iso/pre-nixos-0.34.1-20261202123513-s25303c6a-26.05.20261031.fa13731-x86_64-linux.iso",
+    "nar_hash": "sha256-vZ5uXXX9ZhLy4gXXtPzX5TXdiFRPMsGczEIoHe2uq6g=",
+    "root_key_fingerprint": "256 SHA256:qTAEZW5te31jYxSKi7090Sk5pJfkKogJ6qHuaEtoadI boot-image-vm-test (ED25519)",
+    "store_path": "/nix/store/hwqafsl7rqjwldnzdlzczn8nw702z8py-pre-nixos-0.34.1-20261202123513-s25303c6a-26.05.20261031.fa13731-x86_64-linux.iso"
+  },
+  "diagnostics": {
+    "artifacts": [],
+    "directory": "/home/user/NixOS-boot-image/notes/2026-12-02T124016Z-vm-run/logs/diagnostics"
+  },
+  "generated_at": "2026-12-02T12:40:16.203099+00:00",
+  "logs": {
+    "harness": "/home/user/NixOS-boot-image/notes/2026-12-02T124016Z-vm-run/logs/harness.log",
+    "serial": "/home/user/NixOS-boot-image/notes/2026-12-02T124016Z-vm-run/logs/serial.log"
+  },
+  "qemu": {
+    "command": [
+      "/usr/bin/qemu-system-x86_64",
+      "-accel",
+      "kvm",
+      "-accel",
+      "tcg",
+      "-m",
+      "2048",
+      "-smp",
+      "2",
+      "-display",
+      "none",
+      "-no-reboot",
+      "-serial",
+      "stdio",
+      "-boot",
+      "d",
+      "-cdrom",
+      "/nix/store/hwqafsl7rqjwldnzdlzczn8nw702z8py-pre-nixos-0.34.1-20261202123513-s25303c6a-26.05.20261031.fa13731-x86_64-linux.iso/iso/pre-nixos-0.34.1-20261202123513-s25303c6a-26.05.20261031.fa13731-x86_64-linux.iso",
+      "-drive",
+      "file=/tmp/pytest-of-root/pytest-45/boot-image-disk-primary0/disk.img,if=virtio,format=raw",
+      "-qmp",
+      "unix:/tmp/qmp-i6urlj2x/qmp.sock,server=on,wait=off",
+      "-device",
+      "virtio-rng-pci",
+      "-netdev",
+      "user,id=net0,hostfwd=tcp:127.0.0.1:40269-:22",
+      "-device",
+      "virtio-net-pci,netdev=net0"
+    ],
+    "disk_image": "/tmp/pytest-of-root/pytest-45/boot-image-disk-primary0/disk.img",
+    "version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  },
+  "ssh": {
+    "executable": "/usr/bin/ssh",
+    "host": "127.0.0.1",
+    "port": 40269
+  },
+  "timings": {
+    "boot_to_login_seconds": 118.461,
+    "boot_to_ssh_seconds": 234.006,
+    "build_seconds": 294.931,
+    "end": "2026-12-02T12:44:17.563887+00:00",
+    "start": "2026-12-02T12:40:16.184181+00:00",
+    "total_seconds": 241.352
+  }
+}

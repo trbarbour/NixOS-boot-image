@@ -39,6 +39,7 @@ _Last updated: 2026-12-02T04-35Z_
       - Probe run 46880929833: `ubuntu-24.04` has usable KVM; `ubuntu-24.04-arm` is native AArch64 without KVM; free for this public repo (billable 0 ms). So no binary cache is needed: tier 3 builds natively.
       - User: run on image-relevant PRs and weekly, the weekly run skipping a commit a weekly run already passed; blocking.
       - Built test first: `.github/workflows/vm.yml`, `scripts/vm_tier_gate.py`, the `aarch64` marker, `-accel kvm -accel tcg` in one `qemu_common_args` (also used by `test_installed_system_vm.py`); `tests/test_ci_vm_tiers.py`. R-Q2. 0.34.1.
+      - Local x86 VM `test_pre_nixos_vm.py` through the new harness (no KVM here, so TCG by fallback): **3 passed** (`notes/2026-12-02T124016Z-vm-run`, 12:35–12:44Z).
 
 20. **CMA pool exhausted on the CM4 during provisioning.** *(anomaly, 2026-10-22, item 10 attempt 1)*
     - `cma: __cma_alloc: linux,cma: alloc failed, req-size: 256 pages` (also 512 pages), with 176 of 16384 pages free.
