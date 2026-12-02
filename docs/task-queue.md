@@ -209,7 +209,7 @@ _Last updated: 2026-12-02T03-30Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
-- 2026-12-02T03-30Z - Item 59 fixed (0.33.2): the SD installer failed at Switch Root on the CM4 (trbarbour/NixOS-boot-image#364). Requirement R-P3; design §7.8.2 (v0.44).
+- 2026-12-02T03-30Z - Item 59 fixed (0.33.2), merged in trbarbour/NixOS-boot-image#365 (CI green, Codex clean after re-review), closing #364: the SD installer failed at Switch Root on the CM4 (trbarbour/NixOS-boot-image#364). Requirement R-P3; design §7.8.2 (v0.44).
   - Reproduced: `tests/vm/test_aarch64_boot.py` on main (71983ed) failed (`notes/2026-12-02T024226Z-vm-run`): `Cannot create '/etc/machine-id': No space left on device`, then `Unit default.target not found` and `Freezing execution`.
   - Root cause, measured on the built image: its root filesystem had **49 free inodes of 258048** (76 MiB of blocks free).
     - nixpkgs' `make-ext4-fs.nix` shrinks the filesystem with `resize2fs -M`, dropping whole block groups with their inodes, so free inodes are a lottery on each build.
