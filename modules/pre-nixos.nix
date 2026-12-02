@@ -196,6 +196,17 @@ in {
     boot.initrd.systemd.units."mdadm-last-resort@.timer".enable = false;
     boot.initrd.systemd.units."mdadm-last-resort@.service".enable = false;
 
+    # Item 60 (reqs R-A4): the initrd's emergency shell is reachable on the
+    # console, without a password, as the installer's stage-2 console login
+    # is.  On the CM4 a stage-1 failure ended in "Cannot open access to
+    # console, the root account is locked" (#364), with its cause unreadable.
+    # The ISO already had it from nixpkgs' installation-CD profile; the SD
+    # installer did not.  If an installer ever gets a console password, this
+    # should take the same hash (emergencyAccess accepts one).  Guarded by the
+    # flake check installer-initrd-emergency-access and
+    # tests/vm/test_aarch64_initrd_emergency.py.
+    boot.initrd.systemd.emergencyAccess = true;
+
     services.openssh.enable = true;
     systemd.services.sshd.wantedBy = lib.mkForce [ ];
     systemd.services.sshd.serviceConfig.ExecStart =

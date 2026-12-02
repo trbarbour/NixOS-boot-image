@@ -147,6 +147,7 @@ The system must automate the hardware setup process on new servers prior to NixO
 - A site may give a hashed root password for the installed system. Root can then log in with it on the console; SSH stays key-only. Without one, nothing changes. [R-A1]
 - That setting must be a crypt hash NixOS accepts. A plain password, or a value that would lock root out, is an error when the image is built. [R-A2]
 - The image's build-time settings (root key, auto-install, primary console, hashed root password) come from a site alone. Setting them through the former `PRE_NIXOS_ROOT_KEY` / `PRE_NIXOS_AUTO_INSTALL` build variables is an error when the image is built, naming the site setting to use instead; it is never silently ignored. [R-A3]
+- On every installer image, a stage-1 (initrd) failure drops to a root shell on the console without a password, as the installer's console login has none; the failure can then be diagnosed on the machine. [R-A4]
 - A default public key is embedded into `/root/.ssh/authorized_keys`.
 - Builders must replace the embedded key with their own before creating an image.
 - The `sshd` service must remain **disabled** during boot and is only enabled
