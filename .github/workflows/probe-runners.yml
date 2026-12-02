@@ -1,0 +1,28 @@
+# Temporary experiment for task queue item 18 (2026-12-02): what the hosted
+# runners provide (KVM, CPUs, RAM, disk).  Runs only on pushes to this branch;
+# removed again before any PR.
+name: Probe runners
+on:
+  push:
+    branches: [claude/gallant-dijkstra-n9lqn1]
+    paths: [.github/workflows/probe-runners.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Report
+        run: |
+          set -x
+          uname -m; nproc; free -g; df -h / /mnt 2>/dev/null || df -h /
+          ls -l /dev/kvm || echo "NO /dev/kvm"
+          id; grep -c -E 'vmx|svm' /proc/cpuinfo || true
+          grep -m1 -i -E 'model name|CPU part' /proc/cpuinfo || true
+          [ -e /dev/kvm ] && sudo chmod 666 /dev/kvm && test -r /dev/kvm -a -w /dev/kvm && echo "KVM usable" || echo "KVM not usable"
+          python3 -c "import os,fcntl;fd=os.open('/dev/kvm',os.O_RDWR);print('KVM_GET_API_VERSION', fcntl.ioctl(fd,0xAE00))" || echo "KVM ioctl failed"
