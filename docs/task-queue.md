@@ -45,7 +45,7 @@ _Last updated: 2026-12-02T04-35Z_
     - `cma: __cma_alloc: linux,cma: alloc failed, req-size: 256 pages` (also 512 pages), with 176 of 16384 pages free.
     - Hypothesis, unproven: the NVMe host memory buffer (64 MiB, `allocated 64 MiB host memory buffer`) fills the 64 MiB CMA pool.
     - To do: find who requests the failed allocations, and whether the installed system is affected. Candidate remedies: a larger `cma=`, or `nvme.max_host_mem_size_mb`.
-    - 2026-12-02 (0.34.0 install, user's CM4): **no** `cma: … alloc failed` from installer boot to installed login (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). Kernel 6.18.60 (was 6.18.x at item 10); same 64 MiB pool and 64 MiB NVMe host memory buffer. Not reproduced, so the hypothesis cannot be tested on this run.
+    - 2026-12-02 (0.34.0 install, user's CM4): **no** `cma: … alloc failed` from installer boot to installed login (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). Kernel 6.18.60 (was 6.18.x at item 10); same 64 MiB pool and 64 MiB NVMe host memory buffer. Not reproduced, so the hypothesis cannot be tested on this run. The user (2026-12-02): this was CM4 **B3**; the failures of item 10 were on **B2** (the undervoltage board, item 23). So this may be board-specific too.
 
 22. **The SD image took 29 minutes to build on the user's N355.** *(anomaly, 2026-10-22)*
     - Find which derivations are built locally rather than substituted (likely the NVMe U-Boot and the firmware). Consider publishing them to a binary cache (see item 18, tier 3).
@@ -139,7 +139,10 @@ _Last updated: 2026-12-02T04-35Z_
     - Plan:
       - Get the user's earlier `config.txt` and the `vcgencmd get_throttled` readings, then half-split the differences.
       - If a setting is needed, add it to the installer image and to the installed `/boot`. The image's config.txt is shared with the installed system via `nix/rpi4-nvme-firmware.nix`.
-    - 2026-12-02 (0.34.0 install, user's CM4): **0** `Undervoltage detected` over the whole installer run and the installed boot (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). Which board and power path is to be confirmed with the user.
+    - 2026-12-02 (0.34.0 install, user's CM4): **0** `Undervoltage detected` over the whole installer run and the installed boot (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). The user (2026-12-02): this was CM4 **B3**. The CM4 of items 10 and 23, with the warnings, is **B2**. **B1** also shows undervoltage warnings but has served for years with no trouble noticed.
+      - So far the warnings follow the board: B1 and B2 yes, B3 no, on the same software (B2 and B3 both with pre-nixos images). That points away from the image and towards each board's power path (unit variation in the 5 V regulator, the carrier, or the contacts), consistent with the earlier measurements (5.09–5.13 V at the header, no warnings under steady load).
+      - B1's years of service suggest the episodes may be benign transients.
+      - Next split, if wanted: are B1, B2 and B3 on the same carrier model and supply? Swap B2's CM4 module onto B3's carrier (or the reverse), to tell module from carrier.
 
 24. **The auto-install start time is logged from an unsynced clock.** *(anomaly, 2026-10-22, CM4 attempt 2)*
     - `Starting automatic NixOS installation at 2026-03-17 19:56:48Z`: the CM4 has no RTC, and timesyncd had not synced yet.
