@@ -200,7 +200,7 @@ _Last updated: 2026-12-02T03-30Z_
 
 60. **Make the installers' initrd emergency shell reachable.** *(user decision, 2026-12-02, during item 59 / #364)*
    - On the CM4 the stage-1 failure ended in "Cannot open access to console, the root account is locked", so its cause could not be read on the board.
-   - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). Awaiting the user's final word; default plan is no override.
+   - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). **User, 2026-12-02: "OK, no override; go ahead with item 60 after the merge."**
    - Plan, test first: `boot.initrd.systemd.emergencyAccess = true` in the installer module (ISO and SD); a requirement in reqs §2.7; a flake check on both configurations; an AArch64 VM test booting with `rd.systemd.unit=emergency.target` that expects a root shell on serial.
 
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
@@ -219,6 +219,11 @@ _Last updated: 2026-12-02T03-30Z_
   - Tests first: `tests/test_sd_root_headroom.py` on a scaled ext4 model of make-ext4-fs's geometry (1 free inode after the shrink); flake check `sd-root-headroom`.
   - The first 0.33.2 VM run failed in the image build: the decompressed `./root-fs.img` is 0444 and the script copied it onto itself. Test first, then fixed: a file the builder owns is grown in place.
   - VM `tests/vm/test_aarch64_boot.py` on 0.33.2 (1a4199d; `notes/2026-12-02T031850Z-vm-run`): **4 passed**.
+  - CI on the PR (#365) then failed `test_a_read_only_image_is_copied_not_modified`: as a normal user the test owns its image, so the "not ours" case could not occur (Codex found the same).
+    - The test was technically infeasible (`tests/AGENTS.md`; reported to the user).
+    - The copy branch it covered served only uncompressed images, which the flake never builds. The script now refuses such a file, and flake check `sd-root-headroom` asserts `compressImage`.
+    - Test first: `test_an_image_that_is_not_ours_is_refused`, passing as root and as UID 65534.
+  - VM `tests/vm/test_aarch64_boot.py` on c01e961 (`notes/2026-12-02T033529Z-vm-run`, 03:28–03:40Z): **4 passed**; 16177 free inodes, 328 MiB.
   - Last AArch64 runs before this: VM at 0.22.0 (2026-10-23), CM4 at 0.22.1 (2026-10-24). CI only evaluates the SD image (item 18, tier 3), so this went unseen through 0.23.0–0.33.1.
 - 2026-11-24T01-42Z - Item 58 fixed (0.33.1), merged in trbarbour/NixOS-boot-image#363 (CI green, incl. the new step: "26 checks evaluated" under a site override; Codex clean). Record: `notes/2026-11-24T013105Z-item58-flake-check-no-build.md`.
   - **"path … is not valid" under `nix flake check --no-build`** is Nix's behaviour, not the flake's.
