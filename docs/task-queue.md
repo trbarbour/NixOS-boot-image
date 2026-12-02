@@ -35,11 +35,23 @@ _Last updated: 2026-12-02T04-35Z_
     - 2026-10-21: #318 merged; `pre_nixos/boot_order.py` added to `[tool.mypy] files` on #317's branch.
     - Tier 2: x86 VM tests (about 1 h), nightly or on a label.
     - Tier 3: AArch64 image and VM tests under emulation; needs a binary cache (e.g. Cachix) to fit a 6-hour job.
+    - 2026-12-02 (after #364, which this would have caught): design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`.
+      - Probe run 46880929833: `ubuntu-24.04` has usable KVM; `ubuntu-24.04-arm` is native AArch64 without KVM; free for this public repo (billable 0 ms). So no binary cache is needed: tier 3 builds natively.
+      - User: run on image-relevant PRs and weekly, the weekly run skipping a commit a weekly run already passed; blocking.
+      - Built test first: `.github/workflows/vm.yml`, `scripts/vm_tier_gate.py`, the `aarch64` marker, `-accel kvm -accel tcg` in one `qemu_common_args` (also used by `test_installed_system_vm.py`); `tests/test_ci_vm_tiers.py`. R-Q2. 0.34.1.
+      - Local x86 VM `test_pre_nixos_vm.py` through the new harness (no KVM here, so TCG by fallback): **3 passed** (`notes/2026-12-02T124016Z-vm-run`, 12:35–12:44Z).
+      - First CI runs of the tiers (PR #367), each failure fixed test first:
+        - SD card read-only for the runner user (`zstd -d` keeps the store mode);
+        - `efi-virtio.rom` missing (`ipxe-qemu` is only recommended);
+        - Codex: the AArch64 machine's named CPU model cannot run under KVM, so TCG only;
+        - the HBA test stalled under KVM after the initrd loaded. H2 (a regression) was refuted locally under TCG (passes, 13:35–13:43Z); H1 (mptsas1068 + KVM) was confirmed by CI with that VM on TCG.
+      - Green on 7945d46 (run 13:44–14:10Z): **tier 2: 16 passed, 25 min 13 s; tier 3: 5 passed, 12 min 43 s**; tier 1 about 3 min.
 
 20. **CMA pool exhausted on the CM4 during provisioning.** *(anomaly, 2026-10-22, item 10 attempt 1)*
     - `cma: __cma_alloc: linux,cma: alloc failed, req-size: 256 pages` (also 512 pages), with 176 of 16384 pages free.
     - Hypothesis, unproven: the NVMe host memory buffer (64 MiB, `allocated 64 MiB host memory buffer`) fills the 64 MiB CMA pool.
     - To do: find who requests the failed allocations, and whether the installed system is affected. Candidate remedies: a larger `cma=`, or `nvme.max_host_mem_size_mb`.
+    - 2026-12-02 (0.34.0 install, user's CM4): **no** `cma: … alloc failed` from installer boot to installed login (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). Kernel 6.18.60 (was 6.18.x at item 10); same 64 MiB pool and 64 MiB NVMe host memory buffer. Not reproduced, so the hypothesis cannot be tested on this run. The user (2026-12-02): this was CM4 **B3**; the failures of item 10 were on **B2** (the undervoltage board, item 23). So this may be board-specific too.
 
 22. **The SD image took 29 minutes to build on the user's N355.** *(anomaly, 2026-10-22)*
     - Find which derivations are built locally rather than substituted (likely the NVMe U-Boot and the firmware). Consider publishing them to a binary cache (see item 18, tier 3).
@@ -133,6 +145,16 @@ _Last updated: 2026-12-02T04-35Z_
     - Plan:
       - Get the user's earlier `config.txt` and the `vcgencmd get_throttled` readings, then half-split the differences.
       - If a setting is needed, add it to the installer image and to the installed `/boot`. The image's config.txt is shared with the installed system via `nix/rpi4-nvme-firmware.nix`.
+    - 2026-12-02 (0.34.0 install, user's CM4): **0** `Undervoltage detected` over the whole installer run and the installed boot (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`). The user (2026-12-02): this was CM4 **B3**. The CM4 of items 10 and 23, with the warnings, is **B2**. **B1** also shows undervoltage warnings but has served for years with no trouble noticed.
+      - So far the warnings follow the board: B1 and B2 yes, B3 no, on the same software (B2 and B3 both with pre-nixos images). That points away from the image and towards each board's power path (unit variation in the 5 V regulator, the carrier, or the contacts), consistent with the earlier measurements (5.09–5.13 V at the header, no warnings under steady load).
+      - B1's years of service suggest the episodes may be benign transients.
+      - The user (2026-12-02): **B1 and B2 each run from their own 12 V wall-wart, into the barrel jack** (as recorded 2026-10-24). **B3 runs from PoE**, from the GS308EPP.
+        - The warnings follow the input path: both barrel-jack boards warn; the PoE board does not. The barrel input goes through the carrier's 7–36 V DC regulator, and PoE through its PoE converter. So the suspects are the DC-input regulator path (or the wall-warts), not the CM4 modules or the software.
+        - Next split, one change: run **B2 from PoE** (or B3 from a wall-wart), and count warnings over the same idle period (`journalctl -k -b | grep -c 'Undervoltage detected'`). Warnings that move with the supply implicate the DC path; warnings that stay with the board implicate the board.
+      - The user (2026-12-02): B1 and B2 also have the onboard UPS batteries; B3 has none. B2's cells were fitted **after October**, so the 2026-10-24 note ("no 18650 cells fitted") was right for B2 then.
+        - B2 warned in October **without** cells, so the battery is not needed for the warnings. The battery-path test (B2 without cells) is answered by that data.
+        - What still lines up is the input: wall-wart/barrel jack (B1, B2) warn; PoE (B3) does not.
+        - **Deciding test: B2 on PoE** (cells may stay in), same idle period, counting warnings.
 
 24. **The auto-install start time is logged from an unsynced clock.** *(anomaly, 2026-10-22, CM4 attempt 2)*
     - `Starting automatic NixOS installation at 2026-03-17 19:56:48Z`: the CM4 has no RTC, and timesyncd had not synced yet.
@@ -168,6 +190,11 @@ _Last updated: 2026-12-02T04-35Z_
       1. A manual experiment on the installed CM4: copy `i2c-rtc.dtbo` into `/boot/overlays/`, add the lines, reboot, check `/dev/rtc0`, set the RTC, reboot, and check that `who -b` is right.
       2. Then a design debate: ship `overlays/` in the firmware set, and how a site adds `config.txt` lines (a new site setting?), traced to this request.
     - **2026-11-12, audit:** item 30 (`uptime` wrong on a first boot) is folded in here; this item fixes it at the source.
+    - 2026-12-02 (user): on **B3**, the first boot of a fresh 0.34.0 install, `uptime` shows "up 259 days", the epoch error of item 30 (2026-03-17 to now). The user will check whether the device tree supports the onboard RTC.
+      - Suggested checks: `ls /dev/rtc*`; `dmesg | grep -i rtc`; `modprobe i2c-dev; ls /dev/i2c-*` (bus 10 needs `i2c_vc`); `i2cdetect -y 10` (PCF85063A at 0x51?).
+      - Open question: is the RTC backed by its own cell, or by the UPS's 18650 cells (B3 has none)?
+      - User, B3: `who -b` shows 2026-03-17 (item 30's cause confirmed on B3); **no `/dev/rtc`; no `i2c-10`**. The RTC's bus is not enabled in the firmware's device tree.
+      - Next, a manual and reversible step on B3: append `dtparam=i2c_vc=on` to `/boot/config.txt` (a base-DT parameter, no `overlays/` needed); reboot; `modprobe i2c-dev; ls /dev/i2c-*`; `i2cdetect -y 10` (and `-y 0`). If 0x51 answers, add the `i2c-rtc` overlay as the next experiment.
 
 32. **The installed system's generation limit does not follow its ESP size.** *(gap, 2026-10-30, found while doing R-B3)*
     - The ESP is now 1 to 4 GiB (R-B3), at about 200 MB per generation. extlinux keeps 20 generations by default, which overflows a 1 GiB ESP; systemd-boot (x86) has no default limit at all. A full `/boot` makes `nixos-rebuild switch` fail.
@@ -204,7 +231,10 @@ _Last updated: 2026-12-02T04-35Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
-- 2026-12-02T04-35Z - Item 60 fixed (0.34.0): the installers' initrd emergency shell is reachable on the console without a password (R-A4; design §7.8.3, v0.45; user: no site override).
+- 2026-12-02T13-46Z - **User's CM4 install with 0.34.0** (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`): the SD installer booted past Switch Root, so **#364 is confirmed fixed on hardware**. The auto-install completed (13:26:58Z) and the installed system booted from NVMe to a serial login with a LAN address.
+  - User's question: the EEPROM's `order` field lists the modes not yet tried, so the effective `BOOT_ORDER` is `0xf2516` (NVMe first).
+  - The 2026-10-24 acceptance report had misread it as `0xf251`; a dated correction is appended there. `pre_nixos/boot_order.py` reads the EEPROM configuration, not the log.
+- 2026-12-02T04-35Z - Item 60 fixed (0.34.0), merged in trbarbour/NixOS-boot-image#366 (CI green, Codex clean): the installers' initrd emergency shell is reachable on the console without a password (R-A4; design §7.8.3, v0.45; user: no site override).
   - Found: the ISO already had it (nixpkgs' installation-CD profile, initrd `/etc/shadow` `root::`); the SD installer was locked (`root:*`), as on the CM4 (#364).
   - Fix: `boot.initrd.systemd.emergencyAccess = true` in the installer module.
   - Tests first:

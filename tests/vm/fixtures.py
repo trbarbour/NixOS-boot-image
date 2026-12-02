@@ -6,6 +6,7 @@ helpers, SSH key generation, and storage for common constants.
 """
 
 from __future__ import annotations
+import dataclasses
 import datetime
 import importlib.util
 import json
@@ -25,9 +26,9 @@ from scripts.nix_git_inputs import nix_command
 from tests.vm import disk_space, site_build
 from tests.root_password_data import TEST_ROOT_PASSWORD_HASH
 from tests.vm.boot_medium import UsbStick, make_usb_stick
-from tests.vm.machines import Machine, x86_machine
+from tests.vm.machines import KVM_THEN_TCG, Machine, x86_machine
 from tests.vm.qmp import allocate_qmp_socket_path
-from tests.vm.scsi_disks import Bus, ScsiDisk, scsi_disk_args
+from tests.vm.scsi_disks import Bus, ScsiDisk, accelerators_for, scsi_disk_args
 from tests.vm.metadata import (
     append_run_ledger_entry,
     record_run_timings,
@@ -508,11 +509,19 @@ def _low_space_handler(vm: Any, child: Any, log: Callable[[str], None]) -> Calla
     return on_low
 
 
-def qemu_base_command(machine: Machine) -> List[str]:
-    """QEMU with the machine, 2 GiB, 2 CPUs, no display, serial on stdio."""
+def qemu_common_args(accelerators: Sequence[str] = KVM_THEN_TCG) -> List[str]:
+    """Every VM's QEMU arguments: accelerators, 2 GiB, 2 CPUs, no display,
+    no reboot.
+
+    One ``-accel`` per accelerator: QEMU takes the first that works, so
+    ``kvm, tcg`` gives KVM where the host has it (CI's x86 runners) and TCG
+    elsewhere (verified 2026-12-02: without /dev/kvm both emulators start,
+    "kvm support: disabled" / "not compiled"; task queue item 18, design
+    D3).  A machine with a named ARM CPU model asks for TCG only
+    (``tests.vm.machines.TCG_ONLY``)."""
 
     return [
-        machine.executable,
+        *(arg for accelerator in accelerators for arg in ("-accel", accelerator)),
         "-m",
         "2048",
         "-smp",
@@ -520,10 +529,13 @@ def qemu_base_command(machine: Machine) -> List[str]:
         "-display",
         "none",
         "-no-reboot",
-        "-serial",
-        "stdio",
-        *machine.platform_args,
     ]
+
+
+def qemu_base_command(machine: Machine) -> List[str]:
+    """QEMU with the machine and the common arguments, serial on stdio."""
+
+    return [machine.executable, *qemu_common_args(machine.accelerators), "-serial", "stdio", *machine.platform_args]
 
 
 def _launch_boot_image_vm(
@@ -562,6 +574,9 @@ def _launch_boot_image_vm(
         started_at=datetime.datetime.now(datetime.timezone.utc),
     )
 
+    machine = dataclasses.replace(
+        machine, accelerators=accelerators_for(scsi_disks, machine.accelerators)
+    )
     cmd = qemu_base_command(machine)
     if vm_disk_image is not None:
         cmd.extend(["-drive", f"file={vm_disk_image},if=virtio,format=raw"])
@@ -1047,6 +1062,7 @@ __all__ = [
     "_launch_boot_image_vm",
     "allocate_ssh_forward_port",
     "qemu_base_command",
+    "qemu_common_args",
     "boot_image_build",
     "boot_image_iso",
     "boot_ssh_key_pair",

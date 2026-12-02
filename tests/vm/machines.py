@@ -22,14 +22,24 @@ AARCH64_TEST_KERNEL_PARAMS = ("systemd.default_device_timeout_sec=900",)
 AARCH64_LOGIN_TIMEOUT = 900
 
 
+# QEMU's accelerators, in order of preference (task queue item 18, D3): KVM
+# where the host has it, TCG otherwise.
+KVM_THEN_TCG = ("kvm", "tcg")
+# A named guest CPU model (-cpu cortex-a72) does not run under KVM on ARM,
+# and a failed vCPU initialisation does not fall back (Codex on #367).
+TCG_ONLY = ("tcg",)
+
+
 @dataclass(frozen=True)
 class Machine:
     executable: str
     platform_args: Tuple[str, ...]
     login_timeout: int
+    accelerators: Tuple[str, ...] = KVM_THEN_TCG
 
     def __post_init__(self) -> None:
         assert self.login_timeout > 0, self.login_timeout
+        assert self.accelerators and set(self.accelerators) <= {"kvm", "tcg"}, self.accelerators
 
 
 @dataclass(frozen=True)
@@ -81,10 +91,13 @@ def aarch64_machine(
             "-drive", f"file={sd_card},if=virtio,format=raw",
         ),
         login_timeout=AARCH64_LOGIN_TIMEOUT,
+        accelerators=TCG_ONLY,
     )
 
 
 __all__ = [
+    "KVM_THEN_TCG",
+    "TCG_ONLY",
     "AARCH64_LOGIN_TIMEOUT",
     "AARCH64_TEST_KERNEL_PARAMS",
     "Aarch64System",

@@ -7,6 +7,8 @@ with the test root key, and boots the system closure inside it on
 
 from __future__ import annotations
 
+import os
+import stat
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -91,20 +93,33 @@ def aarch64_boot_image_build(
     )
 
 
+def make_sd_card(image: Path, card: Path, *, size: int) -> Path:
+    """Decompress the SD image (``.img.zst``) to ``card`` and grow it to
+    ``size`` bytes, as a card of that size.
+
+    ``zstd -d`` gives the card the image's mode, read-only in the Nix store,
+    so it is made writable first: as root that did not matter, but CI's
+    runner user could not grow it (tier 3, 2026-12-02)."""
+
+    card.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([_require_executable("zstd"), "-d", "-q", "-o", str(card), str(image)], check=True)
+    card.chmod(card.stat().st_mode | stat.S_IWUSR)
+    assert card.stat().st_size < size, "image no longer fits the virtual card"
+    os.truncate(card, size)
+    return card
+
+
 @pytest.fixture(scope="module")
 def aarch64_sd_card(
     aarch64_boot_image_build: Aarch64Build, tmp_path_factory: pytest.TempPathFactory
 ) -> Iterator[Path]:
     """A writable, card-sized copy of the SD image."""
 
-    card = tmp_path_factory.mktemp("aarch64-sd-card") / "sd.img"
-    subprocess.run(
-        [_require_executable("zstd"), "-d", "-q", "-o", str(card),
-         str(aarch64_boot_image_build.image.iso_path)],
-        check=True,
+    card = make_sd_card(
+        aarch64_boot_image_build.image.iso_path,
+        tmp_path_factory.mktemp("aarch64-sd-card") / "sd.img",
+        size=SD_CARD_BYTES,
     )
-    assert card.stat().st_size < SD_CARD_BYTES, "image no longer fits the virtual card"
-    subprocess.run(["truncate", "-s", str(SD_CARD_BYTES), str(card)], check=True)
     try:
         yield card
     finally:

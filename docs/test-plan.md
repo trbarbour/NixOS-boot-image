@@ -106,8 +106,18 @@ Tests run in three tiers, by cost:
 | Tier | What | Where | Cost |
 |---|---|---|---|
 | 1 | Unit tests (`pytest -m "not vm"`) on Python 3.10 (the declared minimum) and 3.13 (the image's); strict `mypy` over the modules listed in `pyproject.toml`, targeting 3.10; `nix flake check` (evaluates the x86 ISO and both configurations, builds the cheap checks); the checks evaluated again under a site override (`scripts/eval_checks.py`); and evaluation of the AArch64 SD image | `.github/workflows/ci.yml`, on every push to `main` and every pull request | minutes |
-| 2 | x86 VM tests (`pytest -m vm` without the AArch64 module) | not automated yet | about 1 hour |
-| 3 | AArch64 SD image build and VM tests under emulation | not automated yet; needs a binary cache to fit a 6-hour job | hours |
+| 2 | x86 VM tests (`pytest -m "vm and not aarch64"`), under KVM | `.github/workflows/vm.yml` on `ubuntu-24.04` | 25 min (2026-12-02, ISO build included; 16 tests) |
+| 3 | AArch64 SD image, built natively, and its VM tests (`pytest -m "vm and aarch64"`), under TCG (the ARM runners have no KVM) | `.github/workflows/vm.yml` on `ubuntu-24.04-arm` | 13 min (2026-12-02, native SD build included; 5 tests) |
+
+Tiers 2 and 3 (task queue item 18; design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`; R-Q2):
+- **When:** on pull requests that touch what goes into an image or its tests (the workflow's `paths`), and weekly on `main`. The weekly run skips a commit a weekly run already passed (`scripts/vm_tier_gate.py`): every input is pinned in git, so an unchanged commit is an unchanged configuration (user, 2026-12-02).
+- **Blocking:** a red VM tier blocks merging, as tier 1 does (user, 2026-12-02).
+- **Markers:** the AArch64 modules carry the `aarch64` marker; `tests/test_ci_vm_tiers.py` checks that every VM test is in exactly one tier.
+- **Logs:** on failure, the workflow uploads `notes/*-vm-run` as an artifact.
+- **KVM:** QEMU gets `-accel kvm -accel tcg` (`tests/vm/fixtures.py`, `qemu_common_args`): KVM where available, TCG elsewhere. Two exceptions run on TCG only:
+  - the AArch64 machine, whose named CPU model (`cortex-a72`) KVM on ARM rejects;
+  - any VM with a disk behind the emulated LSI HBA (`mptsas1068`). Under KVM its boot stalled after the initrd loaded; under TCG it passes, on the same runner (2026-12-02).
+- **Runners** (probe, 2026-12-02): 4 CPUs, 15 GiB RAM, 85–106 GB free disk. Free for this public repository.
 
 Run the tier-1 checks locally before pushing. `mypy` comes from `requirements-dev.txt`, which `scripts/codex-setup.sh` installs into `.venv`; the Nix dev shells do not provide it, because nixpkgs' mypy is a different version.
 

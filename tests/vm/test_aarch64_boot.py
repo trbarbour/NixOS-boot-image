@@ -17,7 +17,7 @@ from tests.vm.aarch64_fixtures import Aarch64Build
 from tests.vm.controller import BootImageVM
 from tests.vm.fixtures import SSHKeyPair
 
-pytestmark = [pytest.mark.vm, pytest.mark.slow]
+pytestmark = [pytest.mark.vm, pytest.mark.slow, pytest.mark.aarch64]
 
 # E5 run7: pre-nixos finished about 647 s after QEMU started (login at 234 s).
 PRE_NIXOS_TIMEOUT = 1800

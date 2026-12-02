@@ -27,7 +27,7 @@ from tests.vm.aarch64_fixtures import Aarch64Build
 from tests.vm.fixtures import _require_executable, qemu_base_command
 from tests.vm.machines import AARCH64_LOGIN_TIMEOUT, aarch64_machine
 
-pytestmark = [pytest.mark.vm, pytest.mark.slow]
+pytestmark = [pytest.mark.vm, pytest.mark.slow, pytest.mark.aarch64]
 
 LOCKED = "root account is locked"
 # util-linux sulogin, run by systemd's emergency.service.

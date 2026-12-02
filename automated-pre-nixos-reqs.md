@@ -211,6 +211,7 @@ The system must automate the hardware setup process on new servers prior to NixO
 - Setup must proceed from **bootable removable media** (e.g., USB stick) with **serial console output**. This includes providing serial access to the **bootloader** and a login prompt on the serial console. The system must still work if a serial console is absent or disconnected. The installed system keeps every serial console the boot image was booted with (`ttyS*`, `ttyAMA*`, …) and the same primary console. [R-C1]
 - Each boot image's **primary console** (serial or display) is a build-time choice: most headless machines have only a serial console, and some mini-PCs have none. Defaults: **serial on AArch64**, **display on x86_64**. The installed system keeps the image's primary console (R-C1). [R-C2]
 - Setup must be **repeatable**, **deterministic**, and suitable for a **team-managed fleet**, though all installations will be performed by a single operator.
+- Before a change that affects an image reaches `main`, both images are booted and tested in VMs (x86 and AArch64), automatically; a failure blocks the merge. [R-Q2]
 
 ---
 
