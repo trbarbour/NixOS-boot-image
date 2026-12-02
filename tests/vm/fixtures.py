@@ -25,7 +25,7 @@ from scripts.nix_git_inputs import nix_command
 from tests.vm import disk_space, site_build
 from tests.root_password_data import TEST_ROOT_PASSWORD_HASH
 from tests.vm.boot_medium import UsbStick, make_usb_stick
-from tests.vm.machines import Machine, x86_machine
+from tests.vm.machines import KVM_THEN_TCG, Machine, x86_machine
 from tests.vm.qmp import allocate_qmp_socket_path
 from tests.vm.scsi_disks import Bus, ScsiDisk, scsi_disk_args
 from tests.vm.metadata import (
@@ -508,19 +508,19 @@ def _low_space_handler(vm: Any, child: Any, log: Callable[[str], None]) -> Calla
     return on_low
 
 
-def qemu_common_args() -> List[str]:
-    """Every VM's QEMU arguments: 2 GiB, 2 CPUs, no display, no reboot.
+def qemu_common_args(accelerators: Sequence[str] = KVM_THEN_TCG) -> List[str]:
+    """Every VM's QEMU arguments: accelerators, 2 GiB, 2 CPUs, no display,
+    no reboot.
 
-    ``-accel kvm -accel tcg``: QEMU takes the first that works, so KVM where
-    the host has it (CI's x86 runners) and TCG elsewhere (verified
-    2026-12-02: without /dev/kvm both emulators start, "kvm support:
-    disabled" / "not compiled"; task queue item 18, design D3)."""
+    One ``-accel`` per accelerator: QEMU takes the first that works, so
+    ``kvm, tcg`` gives KVM where the host has it (CI's x86 runners) and TCG
+    elsewhere (verified 2026-12-02: without /dev/kvm both emulators start,
+    "kvm support: disabled" / "not compiled"; task queue item 18, design
+    D3).  A machine with a named ARM CPU model asks for TCG only
+    (``tests.vm.machines.TCG_ONLY``)."""
 
     return [
-        "-accel",
-        "kvm",
-        "-accel",
-        "tcg",
+        *(arg for accelerator in accelerators for arg in ("-accel", accelerator)),
         "-m",
         "2048",
         "-smp",
@@ -534,7 +534,7 @@ def qemu_common_args() -> List[str]:
 def qemu_base_command(machine: Machine) -> List[str]:
     """QEMU with the machine and the common arguments, serial on stdio."""
 
-    return [machine.executable, *qemu_common_args(), "-serial", "stdio", *machine.platform_args]
+    return [machine.executable, *qemu_common_args(machine.accelerators), "-serial", "stdio", *machine.platform_args]
 
 
 def _launch_boot_image_vm(

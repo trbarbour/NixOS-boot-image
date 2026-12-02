@@ -21,7 +21,7 @@ import pytest
 
 from scripts import vm_tier_gate
 from tests.vm.fixtures import qemu_base_command
-from tests.vm.machines import Machine
+from tests.vm.machines import Aarch64System, aarch64_machine, x86_machine
 
 REPO = Path(__file__).resolve().parents[1]
 WORKFLOW = REPO / ".github" / "workflows" / "vm.yml"
@@ -52,13 +52,29 @@ def test_every_vm_test_is_in_exactly_one_tier() -> None:
     assert {node.split("::")[0] for node in arm} == aarch64_modules
 
 
-def test_qemu_asks_for_kvm_then_tcg() -> None:
+def _accelerators(cmd: List[str]) -> List[str]:
+    return [cmd[i + 1] for i, arg in enumerate(cmd) if arg == "-accel"]
+
+
+def test_x86_asks_for_kvm_then_tcg(tmp_path: Path) -> None:
     """D3: KVM where the host has it (CI x86), TCG elsewhere, from one
     command line (verified: QEMU falls back without KVM)."""
 
-    cmd = qemu_base_command(Machine(executable="qemu-system-x86_64", platform_args=(), login_timeout=1))
-    i = cmd.index("-accel")
-    assert cmd[i : i + 4] == ["-accel", "kvm", "-accel", "tcg"], cmd
+    machine = x86_machine("qemu-system-x86_64", tmp_path / "image.iso", None, 300)
+    assert _accelerators(qemu_base_command(machine)) == ["kvm", "tcg"]
+
+
+def test_aarch64_stays_on_tcg(tmp_path: Path) -> None:
+    """Codex on #367: the AArch64 machine pins -cpu cortex-a72, a named model
+    QEMU rejects under KVM on ARM, and a failed vCPU initialisation does not
+    fall back to TCG.  So that machine asks for TCG only."""
+
+    top = tmp_path / "system"
+    top.mkdir()
+    (top / "kernel-params").write_text("console=ttyAMA0\n")
+    machine = aarch64_machine("qemu-system-aarch64", Aarch64System(top), tmp_path / "sd.img")
+    assert "cortex-a72" in machine.platform_args
+    assert _accelerators(qemu_base_command(machine)) == ["tcg"]
 
 
 def _workflow() -> str:
