@@ -233,3 +233,11 @@ Closed task-queue items, kept verbatim with their full history when they leave `
    - It stops with `error: path '…-pre-nixos-root-key.pub' is not valid` on `main` (0ab999d), and with `…-pre-nixos-boot.nix` on item 57's branch. Evaluating the image reads store paths that `--no-build` will not realise.
    - CI runs the full `nix flake check`, so CI is unaffected; evaluating each check's `drvPath` works (26/26).
    - To do: find the reads (likely `system.extraDependencies` or the embedded key), and decide whether a cheap evaluation-only check is worth having.
+
+## Closed 2026-12-02: item 59 (fixed in 0.33.2, #364)
+
+59. **CM4: the SD installer fails at Switch Root, into an unusable emergency mode.** *(fault, 2026-12-02, user; trbarbour/NixOS-boot-image#364)*
+   - Serial log: `docs/test-reports/2026-12-02T022312Z-cm4-sd-installer-switch-root-failed-serial.txt`. Stage 1 mounts the SD root and finishes NixOS Activation, then `Failed to start Switch Root`; root is locked in the initrd, so the reason is not visible.
+   - Last AArch64 passes: VM 4/4 at 0.22.0 (2026-10-23), CM4 acceptance at 0.22.1 (2026-10-24). Everything since (nixpkgs 26.05.20261031, kernel 6.18.60; 0.23.0–0.33.1) was tested on x86 only.
+   - 2026-12-02T02:23Z: `tests/vm/test_aarch64_boot.py` started on main (71983ed) to reproduce.
+   - Asked the user: the image's version and how the card was written; whether the installer's initrd emergency shell should be reachable.

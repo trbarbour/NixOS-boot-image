@@ -1,0 +1,615 @@
+[2026-12-02T03:35:30.213334+00:00] Disk free at VM start: 37.8 GiB
+[2026-12-02T03:35:30.213977+00:00] Boot image artifact metadata
+[2026-12-02T03:35:30.213977+00:00]   ISO: /nix/store/il22s4fbfpb8nhynz70y5a1hbjz93xsw-pre-nixos-0.33.2-20261202032840-s323be1ed-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst/sd-image/pre-nixos-0.33.2-20261202032840-s323be1ed-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst
+[2026-12-02T03:35:30.213977+00:00]   Store path: /nix/store/il22s4fbfpb8nhynz70y5a1hbjz93xsw-pre-nixos-0.33.2-20261202032840-s323be1ed-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst
+[2026-12-02T03:35:30.213977+00:00]   Deriver: /nix/store/nhdi7nddi18mz4zql5p5vr4nwhbqjpz7-pre-nixos-0.33.2-20261202032840-s323be1ed-sd-card-26.05.20261031.fa13731-aarch64-linux.img.zst.drv
+[2026-12-02T03:35:30.213977+00:00]   NAR hash: sha256-7hKVjusg/iaIrQ287MZ1T0HFm3RaTa7nQT34TgOugbA=
+[2026-12-02T03:35:30.213977+00:00]   Embedded root key fingerprint: 256 SHA256:Deyb8CY2KZAe24WTR+uJ2I/xAZgJagiDEQnBe2gtv7E boot-image-vm-test (ED25519)
+[2026-12-02T03:35:30.213977+00:00]   QEMU version: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+[2026-12-02T03:35:30.213977+00:00]   Disk image: /tmp/pytest-of-root/pytest-30/boot-image-disk-aarch64-target0/disk.img
+[2026-12-02T03:35:30.213977+00:00]   QEMU command: /usr/bin/qemu-system-aarch64 -m 2048 -smp 2 -display none -no-reboot -serial stdio -M virt -cpu cortex-a72 -kernel /nix/store/hpbx5sv65m25w9cn2wsvl7z2wlmd84lv-nixos-system-nixos-sd-card-26.05.20261031.fa13731/kernel -initrd /nix/store/hpbx5sv65m25w9cn2wsvl7z2wlmd84lv-nixos-system-nixos-sd-card-26.05.20261031.fa13731/initrd -append 'console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/hpbx5sv65m25w9cn2wsvl7z2wlmd84lv-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900' -drive file=/tmp/pytest-of-root/pytest-30/aarch64-sd-card0/sd.img,if=virtio,format=raw -drive file=/tmp/pytest-of-root/pytest-30/boot-image-disk-aarch64-target0/disk.img,if=virtio,format=raw -qmp unix:/tmp/qmp-hbh68dt4/qmp.sock,server=on,wait=off -device virtio-rng-pci -netdev user,id=net0,hostfwd=tcp:127.0.0.1:46765-:22 -device virtio-net-pci,netdev=net0
+[2026-12-02T03:35:30.214029+00:00] Harness metadata written to /home/user/NixOS-boot-image/notes/2026-12-02T033529Z-vm-run/logs/metadata.json
+[2026-12-02T03:35:30.214049+00:00] Starting login sequence
+[2026-12-02T03:35:30.214410+00:00] Awaiting patterns: login: , \[nixos@[^]]+\]\$ ?, root@.*# ?, (?:^|[\r\n])(?:sh-[0-9.]+)?# ? (timeout=900s)
+[2026-12-02T03:37:56.012355+00:00] Serial output: [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[2026-12-02T03:37:56.012460+00:00] Serial output: [    0.000000] Linux version 6.18.60 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1-NixOS SMP PREEMPT Fri Oct 30 12:06:41 UTC 2026
+[2026-12-02T03:37:56.012475+00:00] Serial output: [    0.000000] KASLR enabled
+[2026-12-02T03:37:56.012486+00:00] Serial output: [    0.000000] random: crng init done
+[2026-12-02T03:37:56.012494+00:00] Serial output: [    0.000000] Machine model: linux,dummy-virt
+[2026-12-02T03:37:56.012509+00:00] Serial output: [    0.000000] efi: UEFI not found.
+[2026-12-02T03:37:56.012519+00:00] Serial output: [    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[2026-12-02T03:37:56.012528+00:00] Serial output: [    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T03:37:56.012536+00:00] Serial output: [    0.000000] NODE_DATA(0) allocated [mem 0xbfa06500-0xbfa09c7f]
+[2026-12-02T03:37:56.012545+00:00] Serial output: [    0.000000] Zone ranges:
+[2026-12-02T03:37:56.012552+00:00] Serial output: [    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T03:37:56.012561+00:00] Serial output: [    0.000000]   DMA32    empty
+[2026-12-02T03:37:56.012569+00:00] Serial output: [    0.000000]   Normal   empty
+[2026-12-02T03:37:56.012577+00:00] Serial output: [    0.000000]   Device   empty
+[2026-12-02T03:37:56.012598+00:00] Serial output: [    0.000000] Movable zone start for each node
+[2026-12-02T03:37:56.012606+00:00] Serial output: [    0.000000] Early memory node ranges
+[2026-12-02T03:37:56.012617+00:00] Serial output: [    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T03:37:56.012629+00:00] Serial output: [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[2026-12-02T03:37:56.012639+00:00] Serial output: [    0.000000] cma: Reserved 32 MiB at 0x00000000bb800000
+[2026-12-02T03:37:56.012646+00:00] Serial output: [    0.000000] psci: probing for conduit method from DT.
+[2026-12-02T03:37:56.012654+00:00] Serial output: [    0.000000] psci: PSCIv1.1 detected in firmware.
+[2026-12-02T03:37:56.012663+00:00] Serial output: [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[2026-12-02T03:37:56.012671+00:00] Serial output: [    0.000000] psci: Trusted OS migration not required
+[2026-12-02T03:37:56.012678+00:00] Serial output: [    0.000000] psci: SMC Calling Convention v1.0
+[2026-12-02T03:37:56.012686+00:00] Serial output: [    0.000000] percpu: Embedded 76 pages/cpu s186968 r8192 d116136 u311296
+[2026-12-02T03:37:56.012694+00:00] Serial output: [    0.000000] Detected PIPT I-cache on CPU0
+[2026-12-02T03:37:56.012702+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v2
+[2026-12-02T03:37:56.012709+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v3a
+[2026-12-02T03:37:56.012716+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-v4
+[2026-12-02T03:37:56.012724+00:00] Serial output: [    0.000000] CPU features: detected: Spectre-BHB
+[2026-12-02T03:37:56.012731+00:00] Serial output: [    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[2026-12-02T03:37:56.012739+00:00] Serial output: [    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[2026-12-02T03:37:56.012746+00:00] Serial output: [    0.000000] CPU features: detected: ARM erratum 1742098
+[2026-12-02T03:37:56.012754+00:00] Serial output: [    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[2026-12-02T03:37:56.012761+00:00] Serial output: [    0.000000] alternatives: applying boot alternatives
+[2026-12-02T03:37:56.012769+00:00] Serial output: [    0.000000] Kernel command line: console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/hpbx5sv65m25w9cn2wsvl7z2wlmd84lv-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900
+[2026-12-02T03:37:56.012779+00:00] Serial output: [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[2026-12-02T03:37:56.012787+00:00] Serial output: [    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[2026-12-02T03:37:56.012795+00:00] Serial output: [    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[2026-12-02T03:37:56.012803+00:00] Serial output: [    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[2026-12-02T03:37:56.012811+00:00] Serial output: [    0.000000] software IO TLB: area num 2.
+[2026-12-02T03:37:56.012818+00:00] Serial output: [    0.000000] software IO TLB: mapped [mem 0x00000000bb400000-0x00000000bb600000] (2MB)
+[2026-12-02T03:37:56.012827+00:00] Serial output: [    0.000000] Fallback order for Node 0: 0
+[2026-12-02T03:37:56.012834+00:00] Serial output: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[2026-12-02T03:37:56.012842+00:00] Serial output: [    0.000000] Policy zone: DMA
+[2026-12-02T03:37:56.012850+00:00] Serial output: [    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[2026-12-02T03:37:56.012857+00:00] Serial output: [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[2026-12-02T03:37:56.012865+00:00] Serial output: [    0.000000] allocated 4194304 bytes of page_ext
+[2026-12-02T03:37:56.012875+00:00] Serial output: [    0.000000] ftrace: allocating 75000 entries in 294 pages
+[2026-12-02T03:37:56.012883+00:00] Serial output: [    0.000000] ftrace: allocated 294 pages with 4 groups
+[2026-12-02T03:37:56.012891+00:00] Serial output: [    0.000000] rcu: Hierarchical RCU implementation.
+[2026-12-02T03:37:56.012898+00:00] Serial output: [    0.000000] rcu: 	RCU event tracing is enabled.
+[2026-12-02T03:37:56.012908+00:00] Serial output: [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=384 to nr_cpu_ids=2.
+[2026-12-02T03:37:56.012915+00:00] Serial output: [    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[2026-12-02T03:37:56.012924+00:00] Serial output: [    0.000000] 	Rude variant of Tasks RCU enabled.
+[2026-12-02T03:37:56.012931+00:00] Serial output: [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[2026-12-02T03:37:56.012938+00:00] Serial output: [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[2026-12-02T03:37:56.012945+00:00] Serial output: [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[2026-12-02T03:37:56.012954+00:00] Serial output: [    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T03:37:56.012962+00:00] Serial output: [    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T03:37:56.012969+00:00] Serial output: [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-02T03:37:56.012977+00:00] Serial output: [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[2026-12-02T03:37:56.012987+00:00] Serial output: [    0.000000] Root IRQ handler: gic_handle_irq
+[2026-12-02T03:37:56.012996+00:00] Serial output: [    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[2026-12-02T03:37:56.013004+00:00] Serial output: [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[2026-12-02T03:37:56.013012+00:00] Serial output: [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[2026-12-02T03:37:56.013020+00:00] Serial output: [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[2026-12-02T03:37:56.013027+00:00] Serial output: [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[2026-12-02T03:37:56.013035+00:00] Serial output: [    0.000077] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[2026-12-02T03:37:56.013043+00:00] Serial output: [    0.006974] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[2026-12-02T03:37:56.013050+00:00] Serial output: [    0.015130] Console: colour dummy device 80x25
+[2026-12-02T03:37:56.013058+00:00] Serial output: [    0.015628] printk: legacy console [tty0] enabled
+[2026-12-02T03:37:56.013066+00:00] Serial output: [    0.020809] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[2026-12-02T03:37:56.013075+00:00] Serial output: [    0.021060] pid_max: default: 32768 minimum: 301
+[2026-12-02T03:37:56.013083+00:00] Serial output: [    0.023343] LSM: initializing lsm=capability,landlock,yama,bpf,ima
+[2026-12-02T03:37:56.013090+00:00] Serial output: [    0.024688] landlock: Up and running.
+[2026-12-02T03:37:56.013098+00:00] Serial output: [    0.024966] Yama: becoming mindful.
+[2026-12-02T03:37:56.013106+00:00] Serial output: [    0.028572] LSM support for eBPF active
+[2026-12-02T03:37:56.013114+00:00] Serial output: [    0.031010] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-02T03:37:56.013121+00:00] Serial output: [    0.031112] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-02T03:37:56.013136+00:00] Serial output: [    0.080003] rcu: Hierarchical SRCU implementation.
+[2026-12-02T03:37:56.013144+00:00] Serial output: [    0.080090] rcu: 	Max phase no-delay instances is 1000.
+[2026-12-02T03:37:56.013154+00:00] Serial output: [    0.082550] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[2026-12-02T03:37:56.013161+00:00] Serial output: [    0.090082] EFI services will not be available.
+[2026-12-02T03:37:56.013169+00:00] Serial output: [    0.091597] smp: Bringing up secondary CPUs ...
+[2026-12-02T03:37:56.013177+00:00] Serial output: [    0.096694] Detected PIPT I-cache on CPU1
+[2026-12-02T03:37:56.013184+00:00] Serial output: [    0.097550] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[2026-12-02T03:37:56.013192+00:00] Serial output: [    0.103366] smp: Brought up 1 node, 2 CPUs
+[2026-12-02T03:37:56.013200+00:00] Serial output: [    0.103452] SMP: Total of 2 processors activated.
+[2026-12-02T03:37:56.013208+00:00] Serial output: [    0.103496] CPU: All CPU(s) started at EL1
+[2026-12-02T03:37:56.013240+00:00] Serial output: [    0.103753] CPU features: detected: 32-bit EL0 Support
+[2026-12-02T03:37:56.013252+00:00] Serial output: [    0.103784] CPU features: detected: 32-bit EL1 Support
+[2026-12-02T03:37:56.013263+00:00] Serial output: [    0.103866] CPU features: detected: CRC32 instructions
+[2026-12-02T03:37:56.013273+00:00] Serial output: [    0.104099] CPU features: detected: PMUv3
+[2026-12-02T03:37:56.013281+00:00] Serial output: [    0.113927] alternatives: applying system-wide alternatives
+[2026-12-02T03:37:56.013290+00:00] Serial output: [    0.147537] Memory: 1915092K/2097152K available (24384K kernel code, 7094K rwdata, 26608K rodata, 4736K init, 1103K bss, 138192K reserved, 32768K cma-reserved)
+[2026-12-02T03:37:56.013298+00:00] Serial output: [    0.179273] devtmpfs: initialized
+[2026-12-02T03:37:56.013305+00:00] Serial output: [    0.212076] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-02T03:37:56.013311+00:00] Serial output: [    0.212503] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[2026-12-02T03:37:56.013318+00:00] Serial output: [    0.216559] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[2026-12-02T03:37:56.013325+00:00] Serial output: [    0.216644] 0 pages in range for non-PLT usage
+[2026-12-02T03:37:56.013332+00:00] Serial output: [    0.216712] 508240 pages in range for PLT usage
+[2026-12-02T03:37:56.013339+00:00] Serial output: [    0.221224] pinctrl core: initialized pinctrl subsystem
+[2026-12-02T03:37:56.013345+00:00] Serial output: [    0.234515] DMI not present or invalid.
+[2026-12-02T03:37:56.013352+00:00] Serial output: [    0.257494] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[2026-12-02T03:37:56.013359+00:00] Serial output: [    0.272249] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[2026-12-02T03:37:56.013365+00:00] Serial output: [    0.274159] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[2026-12-02T03:37:56.013372+00:00] Serial output: [    0.276258] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[2026-12-02T03:37:56.013378+00:00] Serial output: [    0.277298] audit: initializing netlink subsys (disabled)
+[2026-12-02T03:37:56.013384+00:00] Serial output: [    0.281565] audit: type=2000 audit(0.252:1): state=initialized audit_enabled=0 res=1
+[2026-12-02T03:37:56.013390+00:00] Serial output: [    0.289691] thermal_sys: Registered thermal governor 'fair_share'
+[2026-12-02T03:37:56.013397+00:00] Serial output: [    0.289747] thermal_sys: Registered thermal governor 'bang_bang'
+[2026-12-02T03:37:56.013403+00:00] Serial output: [    0.289792] thermal_sys: Registered thermal governor 'step_wise'
+[2026-12-02T03:37:56.013410+00:00] Serial output: [    0.289813] thermal_sys: Registered thermal governor 'user_space'
+[2026-12-02T03:37:56.013418+00:00] Serial output: [    0.289831] thermal_sys: Registered thermal governor 'power_allocator'
+[2026-12-02T03:37:56.013425+00:00] Serial output: [    0.290555] cpuidle: using governor ladder
+[2026-12-02T03:37:56.013431+00:00] Serial output: [    0.290858] cpuidle: using governor menu
+[2026-12-02T03:37:56.013444+00:00] Serial output: [    0.292748] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[2026-12-02T03:37:56.013450+00:00] Serial output: [    0.293373] ASID allocator initialised with 32768 entries
+[2026-12-02T03:37:56.013458+00:00] Serial output: [    0.298432] Serial: AMBA PL011 UART driver
+[2026-12-02T03:37:56.013465+00:00] Serial output: [    0.350653] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[2026-12-02T03:37:56.013471+00:00] Serial output: [    0.352560] printk: console [ttyAMA0] enabled
+[2026-12-02T03:37:56.013479+00:00] Serial output: [    0.473306] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[2026-12-02T03:37:56.013486+00:00] Serial output: [    0.473663] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[2026-12-02T03:37:56.013493+00:00] Serial output: [    0.473727] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[2026-12-02T03:37:56.013500+00:00] Serial output: [    0.473758] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[2026-12-02T03:37:56.013506+00:00] Serial output: [    0.473793] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[2026-12-02T03:37:56.013513+00:00] Serial output: [    0.473823] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[2026-12-02T03:37:56.013519+00:00] Serial output: [    0.473853] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[2026-12-02T03:37:56.013526+00:00] Serial output: [    0.473892] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[2026-12-02T03:37:56.013534+00:00] Serial output: [    0.501441] fbcon: Taking over console
+[2026-12-02T03:37:56.013541+00:00] Serial output: [    0.501927] ACPI: Interpreter disabled.
+[2026-12-02T03:37:56.013549+00:00] Serial output: [    0.519164] iommu: Default domain type: Translated
+[2026-12-02T03:37:56.013556+00:00] Serial output: [    0.519270] iommu: DMA domain TLB invalidation policy: strict mode
+[2026-12-02T03:37:56.013563+00:00] Serial output: [    0.524535] SCSI subsystem initialized
+[2026-12-02T03:37:56.013571+00:00] Serial output: [    0.529228] usbcore: registered new interface driver usbfs
+[2026-12-02T03:37:56.013578+00:00] Serial output: [    0.529709] usbcore: registered new interface driver hub
+[2026-12-02T03:37:56.013585+00:00] Serial output: [    0.530002] usbcore: registered new device driver usb
+[2026-12-02T03:37:56.013593+00:00] Serial output: [    0.535464] pps_core: LinuxPPS API ver. 1 registered
+[2026-12-02T03:37:56.013600+00:00] Serial output: [    0.535533] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[2026-12-02T03:37:56.013607+00:00] Serial output: [    0.535665] PTP clock support registered
+[2026-12-02T03:37:56.013615+00:00] Serial output: [    0.536308] EDAC MC: Ver: 3.0.0
+[2026-12-02T03:37:56.013623+00:00] Serial output: [    0.538643] scmi_core: SCMI protocol bus registered
+[2026-12-02T03:37:56.013631+00:00] Serial output: [    0.549557] FPGA manager framework
+[2026-12-02T03:37:56.013639+00:00] Serial output: [    0.568011] vgaarb: loaded
+[2026-12-02T03:37:56.013646+00:00] Serial output: [    0.572749] clocksource: Switched to clocksource arch_sys_counter
+[2026-12-02T03:37:56.013653+00:00] Serial output: [    0.577273] VFS: Disk quotas dquot_6.6.0
+[2026-12-02T03:37:56.013660+00:00] Serial output: [    0.577446] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[2026-12-02T03:37:56.013668+00:00] Serial output: [    0.584733] netfs: FS-Cache loaded
+[2026-12-02T03:37:56.013675+00:00] Serial output: [    0.586224] pnp: PnP ACPI: disabled
+[2026-12-02T03:37:56.013683+00:00] Serial output: [    0.621421] NET: Registered PF_INET protocol family
+[2026-12-02T03:37:56.013690+00:00] Serial output: [    0.622910] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[2026-12-02T03:37:56.013697+00:00] Serial output: [    0.707315] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-02T03:37:56.013705+00:00] Serial output: [    0.707603] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[2026-12-02T03:37:56.013716+00:00] Serial output: [    0.707775] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[2026-12-02T03:37:56.013724+00:00] Serial output: [    0.708726] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[2026-12-02T03:37:56.013731+00:00] Serial output: [    0.709058] TCP: Hash tables configured (established 16384 bind 16384)
+[2026-12-02T03:37:56.013738+00:00] Serial output: [    0.711793] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[2026-12-02T03:37:56.013746+00:00] Serial output: [    0.714017] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[2026-12-02T03:37:56.013753+00:00] Serial output: [    0.714533] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[2026-12-02T03:37:56.013761+00:00] Serial output: [    0.717489] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[2026-12-02T03:37:56.013769+00:00] Serial output: [    0.718217] NET: Registered PF_XDP protocol family
+[2026-12-02T03:37:56.013776+00:00] Serial output: [    0.718574] PCI: CLS 0 bytes, default 64
+[2026-12-02T03:37:56.013784+00:00] Serial output: [    0.724453] kvm [1]: HYP mode not available
+[2026-12-02T03:37:56.013792+00:00] Serial output: [    0.729043] Trying to unpack rootfs image as initramfs...
+[2026-12-02T03:37:56.013799+00:00] Serial output: [    0.868024] Initialise system trusted keyrings
+[2026-12-02T03:37:56.013809+00:00] Serial output: [    0.870650] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[2026-12-02T03:37:56.013817+00:00] Serial output: [    0.880731] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[2026-12-02T03:37:56.013825+00:00] Serial output: [    0.883097] 9p: Installing v9fs 9p2000 file system support
+[2026-12-02T03:37:56.013833+00:00] Serial output: [    0.926237] Key type asymmetric registered
+[2026-12-02T03:37:56.013840+00:00] Serial output: [    0.926366] Asymmetric key parser 'x509' registered
+[2026-12-02T03:37:56.013848+00:00] Serial output: [    0.926694] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[2026-12-02T03:37:56.013855+00:00] Serial output: [    0.927688] io scheduler mq-deadline registered
+[2026-12-02T03:37:56.013863+00:00] Serial output: [    0.927788] io scheduler kyber registered
+[2026-12-02T03:37:56.013870+00:00] Serial output: [    0.956504] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[2026-12-02T03:37:56.013877+00:00] Serial output: [    0.960429] ledtrig-cpu: registered to indicate activity on CPUs
+[2026-12-02T03:37:56.013885+00:00] Serial output: [    0.965819] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[2026-12-02T03:37:56.013892+00:00] Serial output: [    0.966565] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[2026-12-02T03:37:56.013900+00:00] Serial output: [    0.967201] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[2026-12-02T03:37:56.013910+00:00] Serial output: [    0.967305] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[2026-12-02T03:37:56.013917+00:00] Serial output: [    0.968001] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[2026-12-02T03:37:56.013928+00:00] Serial output: [    0.971690] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[2026-12-02T03:37:56.013936+00:00] Serial output: [    0.974196] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[2026-12-02T03:37:56.013944+00:00] Serial output: [    0.974636] pci_bus 0000:00: root bus resource [bus 00-ff]
+[2026-12-02T03:37:56.013951+00:00] Serial output: [    0.974754] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[2026-12-02T03:37:56.013958+00:00] Serial output: [    0.974817] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[2026-12-02T03:37:56.013966+00:00] Serial output: [    0.974844] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[2026-12-02T03:37:56.013975+00:00] Serial output: [    0.978729] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[2026-12-02T03:37:56.013982+00:00] Serial output: [    0.984535] pci 0000:00:01.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+[2026-12-02T03:37:56.013990+00:00] Serial output: [    0.984841] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[2026-12-02T03:37:56.013997+00:00] Serial output: [    0.984923] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T03:37:56.014004+00:00] Serial output: [    0.985016] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T03:37:56.014012+00:00] Serial output: [    0.985633] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[2026-12-02T03:37:56.014019+00:00] Serial output: [    0.985716] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+[2026-12-02T03:37:56.014027+00:00] Serial output: [    0.985745] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T03:37:56.014036+00:00] Serial output: [    0.985769] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T03:37:56.014043+00:00] Serial output: [    0.985804] pci 0000:00:02.0: ROM [mem 0x00000000-0x0007ffff pref]
+[2026-12-02T03:37:56.014050+00:00] Serial output: [    0.986229] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[2026-12-02T03:37:56.014058+00:00] Serial output: [    0.986302] pci 0000:00:03.0: BAR 0 [io  0x0000-0x007f]
+[2026-12-02T03:37:56.014073+00:00] Serial output: [    0.986335] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T03:37:56.014082+00:00] Serial output: [    0.986366] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T03:37:56.014090+00:00] Serial output: [    0.986737] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[2026-12-02T03:37:56.014097+00:00] Serial output: [    0.986802] pci 0000:00:04.0: BAR 0 [io  0x0000-0x007f]
+[2026-12-02T03:37:56.014105+00:00] Serial output: [    0.986828] pci 0000:00:04.0: BAR 1 [mem 0x00000000-0x00000fff]
+[2026-12-02T03:37:56.014113+00:00] Serial output: [    0.986852] pci 0000:00:04.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[2026-12-02T03:37:56.014121+00:00] Serial output: [    0.997621] pci 0000:00:02.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[2026-12-02T03:37:56.014134+00:00] Serial output: [    0.997895] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[2026-12-02T03:37:56.014143+00:00] Serial output: [    0.998548] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[2026-12-02T03:37:56.014151+00:00] Serial output: [    0.998653] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[2026-12-02T03:37:56.014158+00:00] Serial output: [    0.998693] pci 0000:00:04.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[2026-12-02T03:37:56.014165+00:00] Serial output: [    0.998739] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[2026-12-02T03:37:56.014172+00:00] Serial output: [    0.998770] pci 0000:00:02.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[2026-12-02T03:37:56.014180+00:00] Serial output: [    0.998793] pci 0000:00:03.0: BAR 1 [mem 0x10082000-0x10082fff]: assigned
+[2026-12-02T03:37:56.014187+00:00] Serial output: [    0.998814] pci 0000:00:04.0: BAR 1 [mem 0x10083000-0x10083fff]: assigned
+[2026-12-02T03:37:56.014195+00:00] Serial output: [    0.998843] pci 0000:00:03.0: BAR 0 [io  0x1000-0x107f]: assigned
+[2026-12-02T03:37:56.014202+00:00] Serial output: [    0.998896] pci 0000:00:04.0: BAR 0 [io  0x1080-0x10ff]: assigned
+[2026-12-02T03:37:56.014226+00:00] Serial output: [    0.998920] pci 0000:00:01.0: BAR 0 [io  0x1100-0x111f]: assigned
+[2026-12-02T03:37:56.014240+00:00] Serial output: [    0.998972] pci 0000:00:02.0: BAR 0 [io  0x1120-0x113f]: assigned
+[2026-12-02T03:37:56.014248+00:00] Serial output: [    0.999310] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[2026-12-02T03:37:56.014257+00:00] Serial output: [    0.999367] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[2026-12-02T03:37:56.014266+00:00] Serial output: [    0.999395] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[2026-12-02T03:37:56.014274+00:00] Serial output: [    1.069722] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[2026-12-02T03:37:56.014281+00:00] Serial output: [    1.074359] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[2026-12-02T03:37:56.014289+00:00] Serial output: [    1.075912] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[2026-12-02T03:37:56.014296+00:00] Serial output: [    1.079491] virtio-pci 0000:00:04.0: enabling device (0000 -> 0003)
+[2026-12-02T03:37:56.014304+00:00] Serial output: [    1.096461] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[2026-12-02T03:37:56.014312+00:00] Serial output: [    1.105524] msm_serial: driver initialized
+[2026-12-02T03:37:56.014319+00:00] Serial output: [    1.106161] SuperH (H)SCI(F) driver initialized
+[2026-12-02T03:37:56.014326+00:00] Serial output: [    1.106456] STM32 USART driver initialized
+[2026-12-02T03:37:56.014334+00:00] Serial output: [    1.149276] loop: module loaded
+[2026-12-02T03:37:56.014342+00:00] Serial output: [    1.150143] virtio_blk virtio2: 2/0/0 default/read/poll queues
+[2026-12-02T03:37:56.014349+00:00] Serial output: [    1.155510] virtio_blk virtio2: [vda] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[2026-12-02T03:37:56.014357+00:00] Serial output: [    1.167227]  vda: vda1 vda2
+[2026-12-02T03:37:56.014365+00:00] Serial output: [    1.169780] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[2026-12-02T03:37:56.014372+00:00] Serial output: [    1.171701] virtio_blk virtio3: [vdb] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[2026-12-02T03:37:56.014379+00:00] Serial output: [    1.177835] megasas: 07.734.00.00-rc1
+[2026-12-02T03:37:56.014386+00:00] Serial output: [    1.183702] physmap-flash 0.flash: physmap platform flash device: [mem 0x00000000-0x03ffffff]
+[2026-12-02T03:37:56.014394+00:00] Serial output: [    1.186330] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[2026-12-02T03:37:56.014402+00:00] Serial output: [    1.186927] Intel/Sharp Extended Query Table at 0x0031
+[2026-12-02T03:37:56.014409+00:00] Serial output: [    1.187998] Using buffer write method
+[2026-12-02T03:37:56.014418+00:00] Serial output: [    1.190296] physmap-flash 0.flash: physmap platform flash device: [mem 0x04000000-0x07ffffff]
+[2026-12-02T03:37:56.014425+00:00] Serial output: [    1.191080] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[2026-12-02T03:37:56.014433+00:00] Serial output: [    1.191178] Intel/Sharp Extended Query Table at 0x0031
+[2026-12-02T03:37:56.014440+00:00] Serial output: [    1.191876] Using buffer write method
+[2026-12-02T03:37:56.014448+00:00] Serial output: [    1.192027] Concatenating MTD devices:
+[2026-12-02T03:37:56.014455+00:00] Serial output: [    1.192065] (0): "0.flash"
+[2026-12-02T03:37:56.014462+00:00] Serial output: [    1.192087] (1): "0.flash"
+[2026-12-02T03:37:56.014470+00:00] Serial output: [    1.194364] into device "0.flash"
+[2026-12-02T03:37:56.014477+00:00] Serial output: [    1.845996] Freeing initrd memory: 27888K
+[2026-12-02T03:37:56.014485+00:00] Serial output: [    2.036925] tun: Universal TUN/TAP device driver, 1.6
+[2026-12-02T03:37:56.014492+00:00] Serial output: [    2.051929] thunder_xcv, ver 1.0
+[2026-12-02T03:37:56.014500+00:00] Serial output: [    2.052399] thunder_bgx, ver 1.0
+[2026-12-02T03:37:56.014507+00:00] Serial output: [    2.052871] nicpf, ver 1.0
+[2026-12-02T03:37:56.014515+00:00] Serial output: [    2.055969] e1000: Intel(R) PRO/1000 Network Driver
+[2026-12-02T03:37:56.014522+00:00] Serial output: [    2.056018] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[2026-12-02T03:37:56.014529+00:00] Serial output: [    2.057131] e1000e: Intel(R) PRO/1000 Network Driver
+[2026-12-02T03:37:56.014537+00:00] Serial output: [    2.057346] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[2026-12-02T03:37:56.014546+00:00] Serial output: [    2.057632] igb: Intel(R) Gigabit Ethernet Network Driver
+[2026-12-02T03:37:56.014553+00:00] Serial output: [    2.058236] igb: Copyright (c) 2007-2014 Intel Corporation.
+[2026-12-02T03:37:56.014560+00:00] Serial output: [    2.058562] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[2026-12-02T03:37:56.014568+00:00] Serial output: [    2.058604] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[2026-12-02T03:37:56.014576+00:00] Serial output: [    2.060851] sky2: driver version 1.30
+[2026-12-02T03:37:56.014583+00:00] Serial output: [    2.068884] usbcore: registered new interface driver usb-storage
+[2026-12-02T03:37:56.014590+00:00] Serial output: [    2.069981] usbcore: registered new interface driver usbserial_generic
+[2026-12-02T03:37:56.014598+00:00] Serial output: [    2.070209] usbserial: USB Serial support registered for generic
+[2026-12-02T03:37:56.014605+00:00] Serial output: [    2.073353] hv_vmbus: registering driver hyperv_keyboard
+[2026-12-02T03:37:56.014613+00:00] Serial output: [    2.080730] rtc-pl031 9010000.pl031: registered as rtc0
+[2026-12-02T03:37:56.014620+00:00] Serial output: [    2.081439] rtc-pl031 9010000.pl031: setting system clock to 2026-12-02T03:35:34 UTC (1796182534)
+[2026-12-02T03:37:56.014629+00:00] Serial output: [    2.083074] i2c_dev: i2c /dev entries driver
+[2026-12-02T03:37:56.014636+00:00] Serial output: [    2.097190] sdhci: Secure Digital Host Controller Interface driver
+[2026-12-02T03:37:56.014644+00:00] Serial output: [    2.097237] sdhci: Copyright(c) Pierre Ossman
+[2026-12-02T03:37:56.014651+00:00] Serial output: [    2.098433] Synopsys Designware Multimedia Card Interface Driver
+[2026-12-02T03:37:56.014659+00:00] Serial output: [    2.100903] sdhci-pltfm: SDHCI platform and OF driver helper
+[2026-12-02T03:37:56.014666+00:00] Serial output: [    2.109785] hid: raw HID events driver (C) Jiri Kosina
+[2026-12-02T03:37:56.014674+00:00] Serial output: [    2.111386] usbcore: registered new interface driver usbhid
+[2026-12-02T03:37:56.014681+00:00] Serial output: [    2.111435] usbhid: USB HID core driver
+[2026-12-02T03:37:56.014689+00:00] Serial output: [    2.120860] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[2026-12-02T03:37:56.014697+00:00] Serial output: [    2.128813] drop_monitor: Initializing network drop monitor service
+[2026-12-02T03:37:56.014704+00:00] Serial output: [    2.130118] NET: Registered PF_INET6 protocol family
+[2026-12-02T03:37:56.014711+00:00] Serial output: [    2.141799] Segment Routing with IPv6
+[2026-12-02T03:37:56.014718+00:00] Serial output: [    2.142125] In-situ OAM (IOAM) with IPv6
+[2026-12-02T03:37:56.014726+00:00] Serial output: [    2.142912] NET: Registered PF_PACKET protocol family
+[2026-12-02T03:37:56.014733+00:00] Serial output: [    2.144447] 9pnet: Installing 9P2000 support
+[2026-12-02T03:37:56.014740+00:00] Serial output: [    2.145650] Key type dns_resolver registered
+[2026-12-02T03:37:56.014748+00:00] Serial output: [    2.174672] registered taskstats version 1
+[2026-12-02T03:37:56.014755+00:00] Serial output: [    2.177829] Loading compiled-in X.509 certificates
+[2026-12-02T03:37:56.014762+00:00] Serial output: [    2.225591] Demotion targets for Node 0: null
+[2026-12-02T03:37:56.014770+00:00] Serial output: [    2.226722] Key type .fscrypt registered
+[2026-12-02T03:37:56.014777+00:00] Serial output: [    2.226773] Key type fscrypt-provisioning registered
+[2026-12-02T03:37:56.014784+00:00] Serial output: [    2.230064] ima: No TPM chip found, activating TPM-bypass!
+[2026-12-02T03:37:56.014791+00:00] Serial output: [    2.230181] ima: Allocated hash algorithm: sha1
+[2026-12-02T03:37:56.014798+00:00] Serial output: [    2.233773] ima: No architecture policies found
+[2026-12-02T03:37:56.014806+00:00] Serial output: [    2.243639] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[2026-12-02T03:37:56.014813+00:00] Serial output: [    2.290339] clk: Disabling unused clocks
+[2026-12-02T03:37:56.014822+00:00] Serial output: [    2.290552] PM: genpd: Disabling unused power domains
+[2026-12-02T03:37:56.014829+00:00] Serial output: [    2.368277] Freeing unused kernel memory: 4736K
+[2026-12-02T03:37:56.014836+00:00] Serial output: [    2.369339] Run /init as init process
+[2026-12-02T03:37:56.014843+00:00] Serial output: [    2.658604] systemd[1]: Successfully made /usr/ read-only.
+[2026-12-02T03:37:56.014851+00:00] Serial output: [    3.016592] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[2026-12-02T03:37:56.014860+00:00] Serial output: [    3.016984] systemd[1]: Detected virtualization qemu.
+[2026-12-02T03:37:56.014869+00:00] Serial output: [    3.017573] systemd[1]: Detected architecture arm64.
+[2026-12-02T03:37:56.014876+00:00] Serial output: [    3.017724] systemd[1]: Running in initrd.
+[2026-12-02T03:37:56.014884+00:00] Serial output: [    3.039980] systemd[1]: Initializing machine ID from random generator.
+[2026-12-02T03:37:56.014891+00:00] Serial output: [    3.045535] systemd[1]: Hostname set to <nixos>.
+[2026-12-02T03:37:56.014898+00:00] Serial output: [    4.324393] systemd[1]: Queued start job for default target Initrd Default Target.
+[2026-12-02T03:37:56.014906+00:00] Serial output: [    4.412560] systemd[1]: Created slice Slice /system/modprobe.
+[2026-12-02T03:37:56.014914+00:00] Serial output: [    4.421032] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[2026-12-02T03:37:56.014921+00:00] Serial output: [    4.423499] systemd[1]: Expecting device /dev/disk/by-label/NIXOS_SD...
+[2026-12-02T03:37:56.014928+00:00] Serial output: [    4.426046] systemd[1]: Reached target Path Units.
+[2026-12-02T03:37:56.014935+00:00] Serial output: [    4.427858] systemd[1]: Reached target Slice Units.
+[2026-12-02T03:37:56.014943+00:00] Serial output: [    4.429647] systemd[1]: Reached target Swaps.
+[2026-12-02T03:37:56.014950+00:00] Serial output: [    4.430886] systemd[1]: Reached target Timer Units.
+[2026-12-02T03:37:56.014957+00:00] Serial output: [    4.437106] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[2026-12-02T03:37:56.014965+00:00] Serial output: [    4.442052] systemd[1]: Listening on Journal Socket (/dev/log).
+[2026-12-02T03:37:56.014972+00:00] Serial output: [    4.446878] systemd[1]: Listening on Journal Sockets.
+[2026-12-02T03:37:56.014979+00:00] Serial output: [    4.451012] systemd[1]: Listening on udev Control Socket.
+[2026-12-02T03:37:56.014987+00:00] Serial output: [    4.459095] systemd[1]: Listening on udev Kernel Socket.
+[2026-12-02T03:37:56.014994+00:00] Serial output: [    4.461624] systemd[1]: Reached target Socket Units.
+[2026-12-02T03:37:56.015001+00:00] Serial output: [    4.522073] systemd[1]: Starting Create List of Static Device Nodes...
+[2026-12-02T03:37:56.015008+00:00] Serial output: [    4.526208] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[2026-12-02T03:37:56.015016+00:00] Serial output: [    4.565146] systemd[1]: Mounting Kernel Configuration File System...
+[2026-12-02T03:37:56.015023+00:00] Serial output: [    4.712426] systemd[1]: Starting Journal Service...
+[2026-12-02T03:37:56.015031+00:00] Serial output: [    4.823585] systemd[1]: Starting Load Kernel Modules...
+[2026-12-02T03:37:56.015038+00:00] Serial output: [    4.830831] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-02T03:37:56.015046+00:00] Serial output: [    4.883988] systemd[1]: Starting Coldplug All udev Devices...
+[2026-12-02T03:37:56.015053+00:00] Serial output: [    5.025534] systemd[1]: Finished Create List of Static Device Nodes.
+[2026-12-02T03:37:56.015060+00:00] Serial output: [    5.075273] systemd[1]: Mounted Kernel Configuration File System.
+[2026-12-02T03:37:56.015070+00:00] Serial output: [    5.147908] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[2026-12-02T03:37:56.015078+00:00] Serial output: [    5.710337] systemd-journald[78]: Collecting audit messages is disabled.
+[2026-12-02T03:37:56.015086+00:00] Serial output: [    5.789743] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[2026-12-02T03:37:56.015093+00:00] Serial output: [    5.797209] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[2026-12-02T03:37:56.015100+00:00] Serial output: [    5.823723] systemd[1]: Finished Load Kernel Modules.
+[2026-12-02T03:37:56.015108+00:00] Serial output: [    5.847851] systemd[1]: Starting Apply Kernel Variables...
+[2026-12-02T03:37:56.015115+00:00] Serial output: [    5.874807] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[2026-12-02T03:37:56.015127+00:00] Serial output: [    5.954038] systemd[1]: Starting Create Static Device Nodes in /dev...
+[2026-12-02T03:37:56.015137+00:00] Serial output: [    6.407871] systemd[1]: Finished Apply Kernel Variables.
+[2026-12-02T03:37:56.015144+00:00] Serial output: [    6.511471] systemd[1]: Finished Create Static Device Nodes in /dev.
+[2026-12-02T03:37:56.015152+00:00] Serial output: [    6.518779] systemd[1]: Reached target Preparation for Local File Systems.
+[2026-12-02T03:37:56.015159+00:00] Serial output: [    6.521721] systemd[1]: Reached target Local File Systems.
+[2026-12-02T03:37:56.015168+00:00] Serial output: [    6.550193] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[2026-12-02T03:37:56.015176+00:00] Serial output: [    6.979275] systemd[1]: Started Journal Service.
+[2026-12-02T03:37:56.015183+00:00] Serial output: [   27.736768] virtio_net virtio1 enp0s2: renamed from eth0
+[2026-12-02T03:37:56.015190+00:00] Serial output: [   32.071474] EXT4-fs (vda2): mounted filesystem 44444444-4444-4444-8888-888888888888 r/w with ordered data mode. Quota mode: none.
+[2026-12-02T03:37:56.015198+00:00] Serial output: [   47.225271] systemd-journald[78]: Received SIGTERM from PID 1 (systemd).
+[2026-12-02T03:37:56.015205+00:00] Serial output: [   48.758812] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[2026-12-02T03:37:56.015230+00:00] Serial output: [   48.759654] systemd[1]: Detected virtualization qemu.
+[2026-12-02T03:37:56.015242+00:00] Serial output: [   48.761676] systemd[1]: Detected architecture arm64.
+[2026-12-02T03:37:56.015252+00:00] Serial output: [   48.764923] systemd[1]: Detected first boot.
+[2026-12-02T03:37:56.015263+00:00] Serial output: [   48.801839] systemd[1]: Initializing machine ID from random generator.
+[2026-12-02T03:37:56.015274+00:00] Serial output: [   49.950831] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[2026-12-02T03:37:56.015284+00:00] Serial output: [   51.115067] NET: Registered PF_VSOCK protocol family
+[2026-12-02T03:37:56.015294+00:00] Serial output: [   51.145174] Guest personality initialized and is inactive
+[2026-12-02T03:37:56.015304+00:00] Serial output: [   51.146314] VMCI host device registered (name=vmci, major=10, minor=261)
+[2026-12-02T03:37:56.015314+00:00] Serial output: [   51.146390] Initialized host personality
+[2026-12-02T03:37:56.015324+00:00] Serial output: [   51.308900] systemd[1]: Applying preset policy.
+[2026-12-02T03:37:56.015334+00:00] Serial output: [   56.357090] systemd[1]: Populated /etc with preset unit settings.
+[2026-12-02T03:37:56.015344+00:00] Serial output: [   59.779763] systemd[1]: initrd-switch-root.service: Deactivated successfully.
+[2026-12-02T03:37:56.015355+00:00] Serial output: [   59.785272] systemd[1]: Stopped initrd-switch-root.service.
+[2026-12-02T03:37:56.015367+00:00] Serial output: [   59.817923] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[2026-12-02T03:37:56.015379+00:00] Serial output: [   59.839650] systemd[1]: Created slice Slice /system/getty.
+[2026-12-02T03:37:56.015389+00:00] Serial output: [   59.856599] systemd[1]: Created slice Slice /system/serial-getty.
+[2026-12-02T03:37:56.015399+00:00] Serial output: [   59.871979] systemd[1]: Created slice User and Session Slice.
+[2026-12-02T03:37:56.015410+00:00] Serial output: [   59.877719] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[2026-12-02T03:37:56.015419+00:00] Serial output: [   59.882271] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[2026-12-02T03:37:56.015427+00:00] Serial output: [   59.885835] systemd[1]: Expecting device /dev/ttyAMA0...
+[2026-12-02T03:37:56.015434+00:00] Serial output: [   59.887425] systemd[1]: Reached target Local Encrypted Volumes.
+[2026-12-02T03:37:56.015442+00:00] Serial output: [   59.891136] systemd[1]: Stopped target initrd-fs.target.
+[2026-12-02T03:37:56.015450+00:00] Serial output: [   59.893170] systemd[1]: Stopped target initrd-root-fs.target.
+[2026-12-02T03:37:56.015457+00:00] Serial output: [   59.894468] systemd[1]: Stopped target initrd-switch-root.target.
+[2026-12-02T03:37:56.015464+00:00] Serial output: [   59.895842] systemd[1]: Reached target Virtual Machines and Containers.
+[2026-12-02T03:37:56.015471+00:00] Serial output: [   59.900433] systemd[1]: Reached target Path Units.
+[2026-12-02T03:37:56.015479+00:00] Serial output: [   59.901989] systemd[1]: Reached target Remote File Systems.
+[2026-12-02T03:37:56.015486+00:00] Serial output: [   59.903598] systemd[1]: Reached target Slice Units.
+[2026-12-02T03:37:56.015493+00:00] Serial output: [   59.907128] systemd[1]: Reached target Swaps.
+[2026-12-02T03:37:56.015500+00:00] Serial output: [   59.909825] systemd[1]: Reached target ZFS pool import target.
+[2026-12-02T03:37:56.015507+00:00] Serial output: [   59.934330] systemd[1]: Listening on Process Core Dump Socket.
+[2026-12-02T03:37:56.015515+00:00] Serial output: [   59.950968] systemd[1]: Listening on Credential Encryption/Decryption.
+[2026-12-02T03:37:56.015522+00:00] Serial output: [   59.986674] systemd[1]: Starting Journal Log Access Socket...
+[2026-12-02T03:37:56.015530+00:00] Serial output: [   59.999019] systemd[1]: Listening on Journal Audit Socket.
+[2026-12-02T03:37:56.015538+00:00] Serial output: [   60.007441] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[2026-12-02T03:37:56.015545+00:00] Serial output: [   60.016459] systemd[1]: Listening on Network Management Netlink Socket.
+[2026-12-02T03:37:56.015552+00:00] Serial output: [   60.023197] systemd[1]: Listening on Userspace Out-Of-Memory (OOM) Killer Socket.
+[2026-12-02T03:37:56.015560+00:00] Serial output: [   60.026187] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-02T03:37:56.015567+00:00] Serial output: [   60.031167] systemd[1]: Listening on udev Control Socket.
+[2026-12-02T03:37:56.015575+00:00] Serial output: [   60.068666] systemd[1]: Mounting Huge Pages File System...
+[2026-12-02T03:37:56.015582+00:00] Serial output: [   60.100427] systemd[1]: Mounting POSIX Message Queue File System...
+[2026-12-02T03:37:56.015589+00:00] Serial output: [   60.170024] systemd[1]: Mounting Kernel Debug File System...
+[2026-12-02T03:37:56.015598+00:00] Serial output: [   60.238854] systemd[1]: Mounting Kernel Trace File System...
+[2026-12-02T03:37:56.015634+00:00] Serial output: [   60.341871] systemd[1]: Starting Create List of Static Device Nodes...
+[2026-12-02T03:37:56.015646+00:00] Serial output: [   60.357635] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[2026-12-02T03:37:56.015655+00:00] Serial output: [   60.474222] systemd[1]: Mounting Kernel Configuration File System...
+[2026-12-02T03:37:56.015663+00:00] Serial output: [   60.493401] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[2026-12-02T03:37:56.015673+00:00] Serial output: [   60.494415] systemd[1]: Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[2026-12-02T03:37:56.015683+00:00] Serial output: [   60.618255] systemd[1]: Starting Load Kernel Module fuse...
+[2026-12-02T03:37:56.015691+00:00] Serial output: [   60.633669] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[2026-12-02T03:37:56.015699+00:00] Serial output: [   60.803596] systemd[1]: Starting Journal Service...
+[2026-12-02T03:37:56.015709+00:00] Serial output: [   60.956413] systemd[1]: Starting Load Kernel Modules...
+[2026-12-02T03:37:56.015720+00:00] Serial output: [   61.063096] systemd[1]: Starting Userspace Out-Of-Memory (OOM) Killer...
+[2026-12-02T03:37:56.015731+00:00] Serial output: [   61.174528] systemd[1]: Starting Remount Root and Kernel File Systems...
+[2026-12-02T03:37:56.015741+00:00] Serial output: [   61.189705] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-02T03:37:56.015751+00:00] Serial output: [   61.426908] fuse: init (API version 7.45)
+[2026-12-02T03:37:56.015761+00:00] Serial output: [   61.430371] systemd[1]: Starting Coldplug All udev Devices...
+[2026-12-02T03:37:56.015771+00:00] Serial output: [   61.692773] spl: loading out-of-tree module taints kernel.
+[2026-12-02T03:37:56.015780+00:00] Serial output: [   61.782355] systemd[1]: Listening on Journal Log Access Socket.
+[2026-12-02T03:37:56.015790+00:00] Serial output: [   61.793592] systemd[1]: Mounted Huge Pages File System.
+[2026-12-02T03:37:56.015801+00:00] Serial output: [   61.811775] systemd[1]: Mounted POSIX Message Queue File System.
+[2026-12-02T03:37:56.015810+00:00] Serial output: [   61.848927] systemd[1]: Mounted Kernel Debug File System.
+[2026-12-02T03:37:56.015818+00:00] Serial output: [   61.869901] systemd[1]: Mounted Kernel Trace File System.
+[2026-12-02T03:37:56.015825+00:00] Serial output: [   61.918678] systemd[1]: Finished Create List of Static Device Nodes.
+[2026-12-02T03:37:56.015833+00:00] Serial output: [   61.962393] systemd[1]: Mounted Kernel Configuration File System.
+[2026-12-02T03:37:56.015842+00:00] Serial output: [   62.011176] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[2026-12-02T03:37:56.015854+00:00] Serial output: [   62.049714] systemd[1]: Finished Load Kernel Module fuse.
+[2026-12-02T03:37:56.015864+00:00] Serial output: [   62.174082] systemd[1]: Mounting FUSE Control File System...
+[2026-12-02T03:37:56.015875+00:00] Serial output: [   62.262191] systemd-journald[298]: Collecting audit messages is enabled.
+[2026-12-02T03:37:56.015886+00:00] Serial output: [   62.318251] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[2026-12-02T03:37:56.015896+00:00] Serial output: [   62.344825] EXT4-fs (vda2): re-mounted 44444444-4444-4444-8888-888888888888.
+[2026-12-02T03:37:56.015906+00:00] Serial output: [   62.673797] systemd[1]: Finished Remount Root and Kernel File Systems.
+[2026-12-02T03:37:56.015917+00:00] Serial output: [   62.695390] systemd[1]: Started Journal Service.
+[2026-12-02T03:37:56.015926+00:00] Serial output: [   63.808067] zfs: module license 'CDDL' taints kernel.
+[2026-12-02T03:37:56.015936+00:00] Serial output: [   63.812615] Disabling lock debugging due to kernel taint
+[2026-12-02T03:37:56.015946+00:00] Serial output: [   63.812783] zfs: module license taints kernel.
+[2026-12-02T03:37:56.015957+00:00] Serial output: [   65.047553] ZFS: Loaded module v2.4.4-1, ZFS pool version 5000, ZFS filesystem version 5
+[2026-12-02T03:37:56.015967+00:00] Serial output: [   65.345000] systemd-journald[298]: Received client request to flush runtime journal.
+[2026-12-02T03:37:56.015977+00:00] Serial output: [   75.701970] EXT4-fs (vda2): resizing filesystem from 1093998 to 2087424 blocks
+[2026-12-02T03:37:56.015988+00:00] Serial output: [   76.382398] EXT4-fs (vda2): resized filesystem to 2087424
+[2026-12-02T03:37:56.016001+00:00] Serial output: [   90.118269] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[2026-12-02T03:37:56.016012+00:00] Serial output: [   90.444809] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[2026-12-02T03:37:56.016022+00:00] Serial output: [   90.445726] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[2026-12-02T03:37:56.016032+00:00] Serial output: pre-nixos boot image version 0.33.2
+[2026-12-02T03:37:56.016045+00:00] Serial output: pre-nixos: waiting for the disks to settle (quiet 15 s, at most 120 s)
+[2026-12-02T03:37:56.016056+00:00] Serial output: [  138.861339] virtio_net virtio1 lan: renamed from enp0s2
+[2026-12-02T03:37:56.016066+00:00] Serial output: LAN IPv4 address: 10.0.2.15
+[2026-12-02T03:37:56.073900+00:00] Serial output: 7
+[2026-12-02T03:37:56.638934+00:00] Serial output: 8
+[2026-12-02T03:37:56.671672+00:00] Serial output: 7
+[2026-12-02T03:37:57.019292+00:00] Serial output: 8
+[2026-12-02T03:37:57.022629+00:00] Serial output: 3008;start=348230c807d04383b452cfc11bcf59c0;user=root;hostname=nixos;machineid=9fc8ea7468db43c98507afb392431488;bootid=95cdb114cb4e48849a9db59017de91e0;pid=938;pidfdid=939;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=8b7c363b824943d4b49ee11cb448c95d;type=service
+[2026-12-02T03:37:57.825363+00:00] Serial output: <<< Welcome to the pre-nixos auto-install boot image (sd-card-26.05.20261031.fa13731, aarch64) - ttyAMA0 >>>
+[2026-12-02T03:37:57.825449+00:00] Serial output: Automatic installation is disabled; run pre-nixos to configure networking and start installation.
+[2026-12-02T03:37:57.825464+00:00] Serial output: (PRE_NIXOS_AUTO_INSTALL=)
+[2026-12-02T03:37:57.825473+00:00] Serial output: The "nixos" and "root" accounts have empty passwords for console logins.
+[2026-12-02T03:37:57.825482+00:00] Serial output: SSH access:
+[2026-12-02T03:37:57.825490+00:00] Serial output: - Use the matching private key for the embedded root SSH key to log in as root.
+[2026-12-02T03:37:57.825498+00:00] Serial output: - Add additional public keys to /root/.ssh/authorized_keys if needed.
+[2026-12-02T03:37:57.825506+00:00] Serial output: Networking starts automatically; verify connectivity with ip addr or networkctl.
+[2026-12-02T03:37:57.825514+00:00] Serial output: Run "nixos-help" for the NixOS manual.
+[2026-12-02T03:37:57.825522+00:00] Serial output: nixos
+[2026-12-02T03:37:57.825534+00:00] Matched pattern: 'login: '
+[2026-12-02T03:37:57.825647+00:00] Awaiting patterns: \(automatic login\) (timeout=1s)
+[2026-12-02T03:37:57.825922+00:00] Serial output: nixos
+[2026-12-02T03:37:57.825940+00:00] Matched pattern: '\\(automatic login\\)'
+[2026-12-02T03:37:57.825953+00:00] Automatic login banner observed
+[2026-12-02T03:37:57.876200+00:00] Awaiting patterns: __PROMPT_READY__1796182677825__ (timeout=120s)
+[2026-12-02T03:37:57.881551+00:00] Serial output: export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '
+[2026-12-02T03:37:57.881585+00:00] Matched pattern: '__PROMPT_READY__1796182677825__'
+[2026-12-02T03:37:57.881649+00:00] Awaiting patterns: PRE-NIXOS>  (timeout=120s)
+[2026-12-02T03:37:59.336128+00:00] Serial output: \n'
+[2026-12-02T03:37:59.338090+00:00] Serial output: 3008;start=433006f32a7a40bfb53dfdd9c5085676;user=root;hostname=nixos;machineid=9fc8ea7468db43c98507afb392431488;bootid=95cdb114cb4e48849a9db59017de91e0;pid=938;pidfdid=939;comm=login;targetuser=nixos;sessionid=3;type=session
+[2026-12-02T03:38:00.186977+00:00] Serial output: pre-nixos boot image version 0.33.2
+[2026-12-02T03:38:00.187065+00:00] Serial output: LAN IPv4 address: 10.0.2.15
+[2026-12-02T03:38:00.191057+00:00] Serial output: [
+[2026-12-02T03:38:00.191598+00:00] Serial output: 0;nixos@nixos: ~nixos@nixos:~]$
+[2026-12-02T03:38:00.219036+00:00] Serial output: export PS1='
+[2026-12-02T03:38:00.219093+00:00] Matched pattern: 'PRE-NIXOS> '
+[2026-12-02T03:38:00.219109+00:00] Shell prompt configured for interaction
+[2026-12-02T03:38:00.219109+00:00]   context=initial login
+[2026-12-02T03:38:00.269508+00:00] Running command: printf '__UID_MARK__1796182680219__%s__UID_MARK__1796182680219__\n' "$(id -u)"
+[2026-12-02T03:38:00.320292+00:00] Failed to parse id -u output; resynchronising prompt before retry
+[2026-12-02T03:38:00.320292+00:00]   attempt=1, error=UID marker not found in output block: '', block=UID marker not found in output block: ''
+[2026-12-02T03:38:00.370569+00:00] Awaiting patterns: __PROMPT_READY__1796182680320__ (timeout=120s)
+[2026-12-02T03:38:00.370852+00:00] Serial output: printf '__UID_MARK__1796182680219__%s__UID_MARK__1796182680219__\n' "$(id -u)"
+[2026-12-02T03:38:00.373634+00:00] Serial output: export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '
+[2026-12-02T03:38:00.373667+00:00] Matched pattern: '__PROMPT_READY__1796182680320__'
+[2026-12-02T03:38:00.373691+00:00] Awaiting patterns: PRE-NIXOS>  (timeout=120s)
+[2026-12-02T03:38:00.513495+00:00] Serial output: \n'
+[2026-12-02T03:38:00.513612+00:00] Serial output: __UID_MARK__1796182680219__1000__UID_MARK__1796182680219__
+[2026-12-02T03:38:00.514253+00:00] Matched pattern: 'PRE-NIXOS> '
+[2026-12-02T03:38:00.514278+00:00] Shell prompt configured for interaction
+[2026-12-02T03:38:00.514278+00:00]   context=uid validation resync
+[2026-12-02T03:38:00.564661+00:00] Running command: printf '__UID_MARK__1796182680219__%s__UID_MARK__1796182680219__\n' "$(id -u)"
+[2026-12-02T03:38:00.615170+00:00] Recovered UID marker after parse failure
+[2026-12-02T03:38:00.615170+00:00]   attempt=2, source=serial log tail, uid=2004
+[2026-12-02T03:38:00.615229+00:00] Initial shell lacks root privileges
+[2026-12-02T03:38:00.615251+00:00] Attempting to escalate with sudo -i
+[2026-12-02T03:38:00.665556+00:00] Awaiting patterns: \[sudo\] password for nixos:, root@.*# ?, (?:^|[\r\n])(?:sh-[0-9.]+)?# ? (timeout=120s)
+[2026-12-02T03:38:00.665917+00:00] Serial output: PRE-NIXOS> printf '__UID_MARK__1796182680219__%s__UID_MARK__1796182680219__\n' "$(id -u)"
+[2026-12-02T03:38:00.793525+00:00] Serial output: sudo -i
+[2026-12-02T03:38:00.793612+00:00] Serial output: __UID_MARK__1796182680219__1000__UID_MARK__1796182680219__
+[2026-12-02T03:38:00.796933+00:00] Serial output: PRE-NIXOS> sudo -i
+[2026-12-02T03:38:02.518443+00:00] Serial output: pre-nixos boot image version 0.33.2
+[2026-12-02T03:38:02.518532+00:00] Serial output: LAN IPv4 address: 10.0.2.15
+[2026-12-02T03:38:02.525965+00:00] Serial output: [
+[2026-12-02T03:38:02.526296+00:00] Serial output: 0;
+[2026-12-02T03:38:02.526322+00:00] Matched pattern: 'root@.*# ?'
+[2026-12-02T03:38:02.576586+00:00] Awaiting patterns: __PROMPT_READY__1796182682526__ (timeout=120s)
+[2026-12-02T03:38:02.616767+00:00] Serial output: export PS1='PRE-NIXOS> ' SYSTEMD_PAGER=cat PAGER=cat; printf '
+[2026-12-02T03:38:02.616827+00:00] Matched pattern: '__PROMPT_READY__1796182682526__'
+[2026-12-02T03:38:02.616857+00:00] Awaiting patterns: PRE-NIXOS>  (timeout=120s)
+[2026-12-02T03:38:02.624467+00:00] Serial output: \n'
+[2026-12-02T03:38:02.629376+00:00] Serial output: __PROMPT_READY__1796182682526__
+[2026-12-02T03:38:02.633109+00:00] Matched pattern: 'PRE-NIXOS> '
+[2026-12-02T03:38:02.633168+00:00] Shell prompt configured for interaction
+[2026-12-02T03:38:02.633168+00:00]   context=sudo -i
+[2026-12-02T03:38:02.687439+00:00] Running command: printf '__UID_MARK__1796182682633__%s__UID_MARK__1796182682633__\n' "$(id -u)"
+[2026-12-02T03:38:02.891223+00:00] id -u after sudo -i returned: '0'
+[2026-12-02T03:38:02.891338+00:00] Successfully escalated privileges with sudo -i
+[2026-12-02T03:38:02.969919+00:00] Running command: printf '__UID_MARK__1796182682908__%s__UID_MARK__1796182682908__\n' "$(id -u)"
+[2026-12-02T03:38:03.157119+00:00] Running command: { printf '\n__BEGIN__\n'; uname -m; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:38:03.373058+00:00] Checked command exited with status 0: uname -m
+[2026-12-02T03:38:03.373058+00:00]   aarch64
+[2026-12-02T03:38:03.427643+00:00] Running command: printf '__UID_MARK__1796182683373__%s__UID_MARK__1796182683373__\n' "$(id -u)"
+[2026-12-02T03:38:03.600581+00:00] Running command: { printf '\n__BEGIN__\n'; cat /proc/cmdline; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:38:03.796612+00:00] Checked command exited with status 0: cat /proc/cmdline
+[2026-12-02T03:38:03.796612+00:00]   console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8 init=/nix/store/hpbx5sv65m25w9cn2wsvl7z2wlmd84lv-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init systemd.default_device_timeout_sec=900
+[2026-12-02T03:38:03.799456+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:09.012728+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:14.165931+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:19.327199+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:24.515072+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:29.682364+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:34.881638+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:40.045047+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:45.194939+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:50.346205+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:38:55.526701+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:00.684766+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:05.908424+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:11.077876+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:16.230128+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:21.423632+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:26.581356+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:31.765006+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:37.051155+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:42.308783+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:47.549295+00:00] Running command: cat /run/pre-nixos/storage-status 2>/dev/null || true
+[2026-12-02T03:39:47.692238+00:00] Running command: :
+[2026-12-02T03:39:47.804531+00:00] Running command: printf '__UID_MARK__1796182787748__%s__UID_MARK__1796182787748__\n' "$(id -u)"
+[2026-12-02T03:39:47.953293+00:00] Running command: { printf '\n__BEGIN__\n'; lsblk -nrpo NAME /dev/vda; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:39:48.121270+00:00] Checked command exited with status 0: lsblk -nrpo NAME /dev/vda
+[2026-12-02T03:39:48.121270+00:00]   /dev/vda
+[2026-12-02T03:39:48.121270+00:00]   /dev/vda1
+[2026-12-02T03:39:48.121270+00:00]   /dev/vda2
+[2026-12-02T03:39:48.176941+00:00] Running command: printf '__UID_MARK__1796182788121__%s__UID_MARK__1796182788121__\n' "$(id -u)"
+[2026-12-02T03:39:48.332652+00:00] Running command: { printf '\n__BEGIN__\n'; findmnt -n -o SOURCE /; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:39:48.505043+00:00] Checked command exited with status 0: findmnt -n -o SOURCE /
+[2026-12-02T03:39:48.505043+00:00]   /dev/vda2
+[2026-12-02T03:39:48.561048+00:00] Running command: printf '__UID_MARK__1796182788505__%s__UID_MARK__1796182788505__\n' "$(id -u)"
+[2026-12-02T03:39:48.713700+00:00] Running command: { printf '\n__BEGIN__\n'; pvs --noheadings -o pv_name,vg_name; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:39:49.067105+00:00] Checked command exited with status 0: pvs --noheadings -o pv_name,vg_name
+[2026-12-02T03:39:49.067105+00:00]   /dev/vdb2  main
+[2026-12-02T03:39:49.123106+00:00] Running command: printf '__UID_MARK__1796182789067__%s__UID_MARK__1796182789067__\n' "$(id -u)"
+[2026-12-02T03:39:49.271853+00:00] Running command: { printf '\n__BEGIN__\n'; lvs --noheadings -o lv_name,vg_name; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:39:49.622621+00:00] Checked command exited with status 0: lvs --noheadings -o lv_name,vg_name
+[2026-12-02T03:39:49.622621+00:00]   slash main
+[2026-12-02T03:39:49.624150+00:00] Running command: :
+[2026-12-02T03:39:49.681084+00:00] Running command: systemctl is-active pre-nixos 2>/dev/null || true
+[2026-12-02T03:39:49.865169+00:00] pre-nixos reported inactive state
+[2026-12-02T03:39:49.865274+00:00] Running command: :
+[2026-12-02T03:39:49.922047+00:00] Running command: ip -o -4 addr show dev lan 2>/dev/null || true
+[2026-12-02T03:39:50.057365+00:00] Running command: :
+[2026-12-02T03:39:50.113863+00:00] Executing SSH command
+[2026-12-02T03:39:50.113863+00:00]   User: root
+[2026-12-02T03:39:50.113863+00:00]   Host: 127.0.0.1
+[2026-12-02T03:39:50.113863+00:00]   Port: 46765
+[2026-12-02T03:39:50.113863+00:00]   Command: id -un
+[2026-12-02T03:39:57.664218+00:00] SSH command succeeded on attempt 1
+[2026-12-02T03:39:57.664218+00:00]   root
+[2026-12-02T03:39:57.665586+00:00] Running command: :
+[2026-12-02T03:39:57.762341+00:00] Running command: systemctl is-active pre-nixos 2>/dev/null || true
+[2026-12-02T03:39:57.962521+00:00] pre-nixos reported inactive state
+[2026-12-02T03:39:57.962610+00:00] Running command: :
+[2026-12-02T03:39:58.075054+00:00] Running command: printf '__UID_MARK__1796182798018__%s__UID_MARK__1796182798018__\n' "$(id -u)"
+[2026-12-02T03:39:58.240989+00:00] Running command: { printf '\n__BEGIN__\n'; systemctl show -p Environment pre-nixos; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:39:58.608426+00:00] Checked command exited with status 0: systemctl show -p Environment pre-nixos
+[2026-12-02T03:39:58.608426+00:00]   Environment=LOCALE_ARCHIVE=/nix/store/n44109jljfjd3hqpwa99zp3h5rz17wpv-glibc-locales-2.42-103/lib/locale/locale-archive NIX_PATH=nixpkgs=/nix/store/9hvmp6aj4yi9d99fpks1msa8w2g95y0b-07n9a4m7mp105215ms5x0ybli2kc3da4-source PATH=/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/bin:/nix/store/l1f461pgl1d58b1kmms235lwk4cqwdfr-disko/bin:/nix/store/jf2mqfiyfinlzm4jlj7jg2ls0gbha72h-dosfstools-4.2/bin:/nix/store/b3ik1yjva4f6lx5f0mxsnf9xjmb7am9j-e2fsprogs-1.47.4-bin/bin:/nix/store/2j66pq3y91qxmbfw2gsp4l8cd95hdrmd-ethtool-7.0/bin:/nix/store/hy7q2gvh68iln5jj2v4nimvjv31y590i-gptfdisk-1.0.10/bin:/nix/store/dxk57wwjcgi4l3zdq35fdn7mj1rva25g-iproute2-7.0.0/bin:/nix/store/rw6smlw4sz7r6z8djqpp7knxmywd0lr3-lvm2-2.03.39-bin/bin:/nix/store/i15fyklf568diggfknmyzw9i4ic3hfai-mdadm-4.4/bin:/nix/store/wb9xlgy33zfy8050bmpm2d9i6kmyf4d8-nix-2.34.9/bin:/nix/store/f1b1vgyf8r7kclc5n3glh29a6j59zs3g-nixos-install-tools-26.05pre-git/bin:/nix/store/51zpjc9idad6zi6i7sc2f25qqs2lnrx8-parted-3.7/bin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/bin:/nix/store/7f5jf09sfyd7489wd5vrjnsrbyhafkja-util-linux-2.42.4-bin/bin:/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/bin:/nix/store/h5i2wis3pa9ywi7y91xkvshcf7wgqf60-findutils-4.10.0/bin:/nix/store/5sshm9d83mk531md2cl4979d7x208fbn-gnugrep-3.12/bin:/nix/store/27pzci10xzdiibqpyr9fwnsf9hxgm03a-gnused-4.10/bin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/bin:/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/sbin:/nix/store/l1f461pgl1d58b1kmms235lwk4cqwdfr-disko/sbin:/nix/store/jf2mqfiyfinlzm4jlj7jg2ls0gbha72h-dosfstools-4.2/sbin:/nix/store/b3ik1yjva4f6lx5f0mxsnf9xjmb7am9j-e2fsprogs-1.47.4-bin/sbin:/nix/store/2j66pq3y91qxmbfw2gsp4l8cd95hdrmd-ethtool-7.0/sbin:/nix/store/hy7q2gvh68iln5jj2v4nimvjv31y590i-gptfdisk-1.0.10/sbin:/nix/store/dxk57wwjcgi4l3zdq35fdn7mj1rva25g-iproute2-7.0.0/sbin:/nix/store/rw6smlw4sz7r6z8djqpp7knxmywd0lr3-lvm2-2.03.39-bin/sbin:/nix/store/i15fyklf568diggfknmyzw9i4ic3hfai-mdadm-4.4/sbin:/nix/store/wb9xlgy33zfy8050bmpm2d9i6kmyf4d8-nix-2.34.9/sbin:/nix/store/f1b1vgyf8r7kclc5n3glh29a6j59zs3g-nixos-install-tools-26.05pre-git/sbin:/nix/store/51zpjc9idad6zi6i7sc2f25qqs2lnrx8-parted-3.7/sbin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/sbin:/nix/store/7f5jf09sfyd7489wd5vrjnsrbyhafkja-util-linux-2.42.4-bin/sbin:/nix/store/f2jmqpvrz2d2m3iw9i9zjkggh4na5jcs-coreutils-9.11/sbin:/nix/store/h5i2wis3pa9ywi7y91xkvshcf7wgqf60-findutils-4.10.0/sbin:/nix/store/5sshm9d83mk531md2cl4979d7x208fbn-gnugrep-3.12/sbin:/nix/store/27pzci10xzdiibqpyr9fwnsf9hxgm03a-gnused-4.10/sbin:/nix/store/vvzrm94z50vsapw300sjk23zc2f0dfnf-systemd-260.5/sbin PRE_NIXOS_EXEC=1 PRE_NIXOS_INSTALLED_BOOT=rpi4-uboot-extlinux PRE_NIXOS_NIXPKGS=/nix/store/9hvmp6aj4yi9d99fpks1msa8w2g95y0b-07n9a4m7mp105215ms5x0ybli2kc3da4-source PRE_NIXOS_RPI_FIRMWARE=/nix/store/2b2hyxxi9mi7rks5q4kbilnxm3madb0y-rpi4-nvme-firmware PRE_NIXOS_STATE_DIR=/run/pre-nixos PRE_NIXOS_VERSION=0.33.2 PYTHONUNBUFFERED=1 TZDIR=/nix/store/y6gs5vg5fj795hhh1yxliwlnwdf0z8vs-tzdata-2026e/share/zoneinfo
+[2026-12-02T03:39:58.664102+00:00] Running command: printf '__UID_MARK__1796182798608__%s__UID_MARK__1796182798608__\n' "$(id -u)"
+[2026-12-02T03:39:58.831090+00:00] Running command: { printf '\n__BEGIN__\n'; findmnt -n -o FSTYPE /mnt/boot; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:39:59.003094+00:00] Checked command exited with status 0: findmnt -n -o FSTYPE /mnt/boot
+[2026-12-02T03:39:59.003094+00:00]   vfat
+[2026-12-02T03:39:59.057873+00:00] Running command: printf '__UID_MARK__1796182799003__%s__UID_MARK__1796182799003__\n' "$(id -u)"
+[2026-12-02T03:39:59.213839+00:00] Running command: pre-nixos-install-boot-files --root /mnt; echo EXIT=$?
+[2026-12-02T03:40:01.315200+00:00] Running command: printf '__UID_MARK__1796182801260__%s__UID_MARK__1796182801260__\n' "$(id -u)"
+[2026-12-02T03:40:01.464557+00:00] Running command: { printf '\n__BEGIN__\n'; test ! -e /mnt/boot/u-boot-rpi4.bin; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:40:01.538793+00:00] Checked command exited with status 0: test ! -e /mnt/boot/u-boot-rpi4.bin
+[2026-12-02T03:40:01.538793+00:00]   <no output>
+[2026-12-02T03:40:01.595275+00:00] Running command: printf '__UID_MARK__1796182801538__%s__UID_MARK__1796182801538__\n' "$(id -u)"
+[2026-12-02T03:40:01.757200+00:00] Running command: { printf '\n__BEGIN__\n'; pre-nixos-install-boot-files --root /mnt --ignore-boot-order; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:40:04.305885+00:00] Checked command exited with status 0: pre-nixos-install-boot-files --root /mnt --ignore-boot-order
+[2026-12-02T03:40:04.305885+00:00]   rpi4-uboot-extlinux: copied 31 files to /mnt/boot
+[2026-12-02T03:40:04.360446+00:00] Running command: printf '__UID_MARK__1796182804305__%s__UID_MARK__1796182804305__\n' "$(id -u)"
+[2026-12-02T03:40:04.512804+00:00] Running command: { printf '\n__BEGIN__\n'; cmp "$PRE_NIXOS_RPI_FIRMWARE/u-boot-rpi4.bin" /mnt/boot/u-boot-rpi4.bin; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:40:04.660399+00:00] Checked command exited with status 0: cmp "$PRE_NIXOS_RPI_FIRMWARE/u-boot-rpi4.bin" /mnt/boot/u-boot-rpi4.bin
+[2026-12-02T03:40:04.660399+00:00]   <no output>
+[2026-12-02T03:40:04.714498+00:00] Running command: printf '__UID_MARK__1796182804660__%s__UID_MARK__1796182804660__\n' "$(id -u)"
+[2026-12-02T03:40:04.870379+00:00] Running command: { printf '\n__BEGIN__\n'; grep -qx kernel=u-boot-rpi4.bin /mnt/boot/config.txt; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:40:05.033864+00:00] Checked command exited with status 0: grep -qx kernel=u-boot-rpi4.bin /mnt/boot/config.txt
+[2026-12-02T03:40:05.033864+00:00]   <no output>
+[2026-12-02T03:40:05.089473+00:00] Running command: printf '__UID_MARK__1796182805033__%s__UID_MARK__1796182805033__\n' "$(id -u)"
+[2026-12-02T03:40:05.236925+00:00] Running command: { printf '\n__BEGIN__\n'; test -f /mnt/boot/start4.elf; printf '\n__EXIT__=%s\n' $?; }
+[2026-12-02T03:40:05.306728+00:00] Checked command exited with status 0: test -f /mnt/boot/start4.elf
+[2026-12-02T03:40:05.306728+00:00]   <no output>
+[2026-12-02T03:40:05.307334+00:00] Disk free at VM teardown: 37.7 GiB

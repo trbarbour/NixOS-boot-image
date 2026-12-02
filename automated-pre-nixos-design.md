@@ -1,6 +1,6 @@
 # Automated Pre-NixOS Setup — Design (per Design-Debate Template)
 
-**Doc status:** Draft v0.43
+**Doc status:** Draft v0.44
 **Date:** 2026-10-30 (UTC)
 **Author:** ChatGPT  
 **Based on:** `generic-debate-design-prompt-template.md` → applied to `automated-pre-nixos-setup.md` requirements
@@ -228,6 +228,14 @@ Provision bare-metal servers to a **known, repeatable disk + network baseline** 
 - The site is the only source [R-A3]. The legacy `PRE_NIXOS_ROOT_KEY` / `PRE_NIXOS_AUTO_INSTALL` build variables were removed (task queue item 57, user decision 2026-11-16); set during an `--impure` evaluation, they are an evaluation error naming the site setting that replaces them.
 - Design: `plans/2026-10-21T135252Z-site-settings-pure-images-design.md`.
 - `rootHashedPassword` (R-A1, R-A2): a crypt hash, validated against NixOS's Modular Crypt Format pattern at evaluation, and by libxcrypt itself when the package is built (parameters and digest length). It is embedded in the package and written as `users.users.root.hashedPassword`. Before `nixos-install`, root's field in an existing `/mnt/etc/shadow` is set to it too: with mutable users NixOS applies the hash only to a new entry, so a reinstall would keep root locked. The installer keeps its empty console password. Design: `plans/2026-11-10T140423Z-root-password-design.md`.
+
+### 7.8.2 SD image root filesystem headroom [R-P3]
+- nixpkgs' `make-ext4-fs.nix` builds the SD image's root filesystem with `mkfs.ext4 -d`, shrinks it with `resize2fs -M` and adds 16 MiB. The shrink drops whole block groups with their inodes, so the free inodes left are a lottery (49 of 258048 at 0.33.1).
+- The stock `expand-root-partition` service grows the filesystem only in stage 2. Stage-1 activation and Switch Root write to it before that, and failed on the CM4 and in the AArch64 VM test with ENOSPC (#364).
+- `nix/sd-root-headroom.sh`, as `sdImage.preBuildCommands` (the stock hook), grows the root filesystem image by 256 MiB, adding block groups with their inodes. It fails the build unless at least 8192 inodes and 128 MiB are free (0.33.2: 16177 inodes, 328 MiB). The boot chain and consoles (R-P2) are unchanged.
+- Rejected:
+  - growing the partition in the initrd before activation (it changes the stock boot order and writes to the card earlier);
+  - building the filesystem ourselves (a fork of nixpkgs' builder).
 
 ### 7.9 Outputs
 - `/var/log/pre‑nixos/plan.json` — full machine‑readable plan.

@@ -1,0 +1,550 @@
+
+RPi: BOOTLOADER release VERSION:febe323f DATE: 2022/11/04 TIME: 15:19:15 BOOTMODE: 0x00000006 part: 0 BUILD_TIMESTAMP=1667575155 0x21232b9c 0x00d03140 0x00074181
+PM_RSTS: 0x00001000
+part 00000000 reset_info 00000000
+uSD voltage 3.3V
+Initialising SDRAM 'Micron' 32Gb x2 total-size: 64 Gbit 3200
+DDR 3200 1 0 64 152
+
+Boot mode: NVME (06) order f251
+PCIe timeout: 0x0000008f
+Failed to open device: 'nvme'
+Retry NVME 1
+VID 0x1d97 MN FORESEE XP1000F512G
+NVME on
+MBR: 0x00000001,4294967295 type: 0xee
+MBR: 0x00000000,       0 type: 0x00
+MBR: 0x00000000,       0 type: 0x00
+MBR: 0x00000000,       0 type: 0x00
+Trying partition: 0
+GPT 9e2b8e2d53ea8e468cd52dc0161aa45f 000000001 03b9e12af num-partitions 128 entry-size 128
+GPT partition: 0 c12a7328-f81f-11d2-ba4b-00a0c93ec93b 000000800..0000327ff
+Matched GUID bootable-part-idx 0 want partition 0
+type: 32 lba: 2048 oem: 'MSDOS5.0' volume: ' NO NAME    '
+rsc 6654 fat-sectors 769 c-count 98304 c-size 2
+root dir cluster 2 sectors 0 entries 0
+FAT32 clusters 98304
+Trying partition: 0
+GPT 9e2b8e2d53ea8e468cd52dc0161aa45f 000000001 03b9e12af num-partitions 128 entry-size 128
+GPT partition: 0 c12a7328-f81f-11d2-ba4b-00a0c93ec93b 000000800..0000327ff
+Matched GUID bootable-part-idx 0 want partition 0
+type: 32 lba: 2048 oem: 'MSDOS5.0' volume: ' NO NAME    '
+rsc 6654 fat-sectors 769 c-count 98304 c-size 2
+root dir cluster 2 sectors 0 entries 0
+FAT32 clusters 98304
+Firmware not found
+ERROR: 4
+Boot mode: SD (01) order f25
+NVME off
+SD HOST: 200000000 CTL0: 0x00800000 BUS: 400000 Hz actual: 390625 HZ div: 512 (256) status: 0x1fff0000 delay: 276
+SD HOST: 200000000 CTL0: 0x00800f00 BUS: 400000 Hz actual: 390625 HZ div: 512 (256) status: 0x1fff0000 delay: 276
+OCR c0ff8000 [150]
+CID: 001b534d47453453353084666739a173
+CSD: 400e0032db79000775ff7f800a400000
+SD: bus-width: 4 spec: 2 SCR: 0x02058487 0x00000000
+SD HOST: 200000000 CTL0: 0x00800f04 BUS: 50000000 Hz actual: 50000000 HZ div: 4 (2) status: 0x1fff0000 delay: 2
+MBR: 0x00004000,   61440 type: 0x0b
+MBR: 0x00013000, 8227696 type: 0x83
+MBR: 0x00000000,       0 type: 0x00
+MBR: 0x00000000,       0 type: 0x00
+Trying partition: 0
+type: 16 lba: 16384 oem: 'mkfs.fat' volume: '  V       ^ '
+rsc 4 fat-sectors 60 c-count 15321 c-size 4
+root dir cluster 1 sectors 32 entries 512
+FAT16 clusters 15321
+Trying partition: 0
+type: 16 lba: 16384 oem: 'mkfs.fat' volume: '  V       ^ '
+rsc 4 fat-sectors 60 c-count 15321 c-size 4
+root dir cluster 1 sectors 32 entries 512
+FAT16 clusters 15321
+Read config.txt bytes     1008 hnd 0xf1
+Read start4.elf bytes  2263968 hnd 0x6c7
+Read fixup4.dat bytes     5456 hnd 0xf6
+0x00d03140 0x00000000 0x00001fff
+MEM GPU: 76 ARM: 948 TOTAL: 1024
+Firmware: 5560078dcc8591a00f57b9068d13e5544aeef3aa Apr 30 2025 13:33:39
+Starting start4.elf @ 0xfec00200 partition 0
++
+
+
+U-Boot 2026.04 (Apr 06 2026 - 17:59:18 +0000)
+
+DRAM:  7.9 GiB
+RPI Compute Module 4 (0xd03140)
+Core:  215 devices, 17 uclasses, devicetree: board
+MMC:   mmcnr@7e300000: 1, mmc@7e340000: 0
+Loading Environment from FAT... Unable to read "uboot.env" from mmc0:1...
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   eth0: ethernet@7d580000
+
+PCIe BRCM: link up, 5.0 Gbps x1 (SSC)
+starting USB...
+No USB controllers found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+Card did not respond to voltage select! : -110
+Cannot persist EFI variables without system partition
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+** Booting bootflow 'mmc@7e340000.bootdev.part_2' with extlinux
+------------------------------------------------------------
+1:      NixOS - Default
+Enter choice: 1:        NixOS - Default
+Retrieving file: /boot/extlinux/../nixos/ck32fzqaii06h539xc0g9c73q4ff873h-linux-6.18.60-Image
+Retrieving file: /boot/extlinux/../nixos/ibp0m7zvxz66m3r3szbq63phbv0c6qwn-initrd-linux-6.18.60-initrd
+append: init=/nix/store/bz23jggk6bv5r8nmxs96pjvb153d039j-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8
+Retrieving file: /boot/extlinux/../nixos/ck32fzqaii06h539xc0g9c73q4ff873h-linux-6.18.60-dtbs/broadcom/bcm2711-rpi-cm4.dtb
+Skipping fdtdir ../nixos/ck32fzqaii06h539xc0g9c73q4ff873h-linux-6.18.60-dtbs for failure retrieving dts
+Moving Image from 0x80000 to 0x200000, end=0x40b0000
+## Flattened Device Tree blob at 3af32b70
+   Booting using the fdt blob at 0x3af32b70
+Working FDT set to 3af32b70
+   Loading Ramdisk to 1e4c3000, end 1ffff15c ... OK
+   Loading Device Tree to 000000001e4b1000, end 000000001e4c225a ... OK
+Working FDT set to 1e4b1000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    0.000000] Linux version 6.18.60 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1-NixOS SMP PREEMPT Fri Oct 30 12:06:41 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: Raspberry Pi Compute Module 4 Rev 1.0
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x000000002c000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x000000002c000000..0x000000002fffffff (65536 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x000000003ef667e0..0x000000003ef669e2 (0 KiB) nomap non-reusable nvram@0
+[    0.000000] OF: reserved mem: 0x000000003ef663a0..0x000000003ef6679f (1 KiB) nomap non-reusable nvram@1
+[    0.000000] NUMA: Faking a node at [mem 0x0000000000000000-0x00000001ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x1fee04080-0x1fee077ff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000000000-0x000000003fffffff]
+[    0.000000]   DMA32    [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   Normal   [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000003b3fffff]
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000fbffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000001ffffffff]
+[    0.000000] On node 0, zone DMA32: 19456 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 76 pages/cpu s186968 r8192 d116136 u311296
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v3a
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: init=/nix/store/bz23jggk6bv5r8nmxs96pjvb153d039j-nixos-system-nixos-sd-card-26.05.20261031.fa13731/init console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 nohibernate root=fstab loglevel=7 lsm=landlock,yama,bpf console=ttyS0,115200n8
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x0000000037400000-0x000000003b400000] (64MB)
+[    0.000000] Fallback order for Node 0: 0
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2061312
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] allocated 16777216 bytes of page_ext
+[    0.000000] ftrace: allocating 75000 entries in 294 pages
+[    0.000000] ftrace: allocated 294 pages with 4 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu:     RCU event tracing is enabled.
+[    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=384 to nr_cpu_ids=4.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Rude variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GIC: Using split EOI/Deactivate mode
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 54.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0xc743ce346, max_idle_ns: 440795203123 ns
+[    0.000000] sched_clock: 56 bits at 54MHz, resolution 18ns, wraps every 4398046511102ns
+[    0.000478] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.000718] Console: colour dummy device 80x25
+[    0.000726] printk: legacy console [tty0] enabled
+[    0.001063] Calibrating delay loop (skipped), value calculated using timer frequency.. 108.00 BogoMIPS (lpj=216000)
+[    0.001078] pid_max: default: 32768 minimum: 301
+[    0.001243] LSM: initializing lsm=capability,landlock,yama,bpf,ima
+[    0.001412] landlock: Up and running.
+[    0.001419] Yama: becoming mindful.
+[    0.001681] LSM support for eBPF active
+[    0.001854] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.001911] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.004302] rcu: Hierarchical SRCU implementation.
+[    0.004326] rcu:     Max phase no-delay instances is 1000.
+[    0.004516] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.007365] EFI services will not be available.
+[    0.007730] smp: Bringing up secondary CPUs ...
+[    0.008178] Detected PIPT I-cache on CPU1
+[    0.008285] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[    0.008808] Detected PIPT I-cache on CPU2
+[    0.008884] CPU2: Booted secondary processor 0x0000000002 [0x410fd083]
+[    0.009355] Detected PIPT I-cache on CPU3
+[    0.009432] CPU3: Booted secondary processor 0x0000000003 [0x410fd083]
+[    0.009535] smp: Brought up 1 node, 4 CPUs
+[    0.009570] SMP: Total of 4 processors activated.
+[    0.009576] CPU: All CPU(s) started at EL2
+[    0.009590] CPU features: detected: 32-bit EL0 Support
+[    0.009596] CPU features: detected: 32-bit EL1 Support
+[    0.009603] CPU features: detected: CRC32 instructions
+[    0.009614] CPU features: detected: PMUv3
+[    0.009650] alternatives: applying system-wide alternatives
+[    0.010681] Memory: 7832908K/8245248K available (24384K kernel code, 7094K rwdata, 26608K rodata, 4736K init, 1103K bss, 321896K reserved, 65536K cma-reserved)
+[    0.011920] devtmpfs: initialized
+[    0.021670] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.021807] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.022737] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.022764] 0 pages in range for non-PLT usage
+[    0.022767] 508240 pages in range for PLT usage
+[    0.023114] pinctrl core: initialized pinctrl subsystem
+[    0.025013] DMI not present or invalid.
+[    0.027984] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.029548] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.030020] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.030980] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.031040] audit: initializing netlink subsys (disabled)
+[    0.031215] audit: type=2000 audit(0.028:1): state=initialized audit_enabled=0 res=1
+[    0.032640] thermal_sys: Registered thermal governor 'fair_share'
+[    0.032647] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.032659] thermal_sys: Registered thermal governor 'step_wise'
+[    0.032665] thermal_sys: Registered thermal governor 'user_space'
+[    0.032671] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.032747] cpuidle: using governor ladder
+[    0.032773] cpuidle: using governor menu
+[    0.033013] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.033091] ASID allocator initialised with 32768 entries
+[    0.035015] Serial: AMBA PL011 UART driver
+[    0.038518] /soc/interrupt-controller@40041000: Fixed dependency cycle(s) with /soc/interrupt-controller@40041000
+[    0.047176] /scb/pcie@7d500000: Fixed dependency cycle(s) with /scb/pcie@7d500000
+[    0.047525] /scb/pcie@7d500000: Fixed dependency cycle(s) with /scb/pcie@7d500000
+[    0.052158] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.052182] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.052190] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.052197] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.052203] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.052210] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.052217] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.052223] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.054211] fbcon: Taking over console
+[    0.054245] ACPI: Interpreter disabled.
+[    0.056306] iommu: Default domain type: Translated
+[    0.056323] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.065041] SCSI subsystem initialized
+[    0.065516] usbcore: registered new interface driver usbfs
+[    0.065565] usbcore: registered new interface driver hub
+[    0.065592] usbcore: registered new device driver usb
+[    0.065825] usb_phy_generic phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[    0.066527] pps_core: LinuxPPS API ver. 1 registered
+[    0.066536] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.066551] PTP clock support registered
+[    0.066633] EDAC MC: Ver: 3.0.0
+[    0.067097] scmi_core: SCMI protocol bus registered
+[    0.067854] FPGA manager framework
+[    0.068904] vgaarb: loaded
+[    0.069337] clocksource: Switched to clocksource arch_sys_counter
+[    0.110373] VFS: Disk quotas dquot_6.6.0
+[    0.110432] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.110989] netfs: FS-Cache loaded
+[    0.111169] pnp: PnP ACPI: disabled
+[    0.116365] NET: Registered PF_INET protocol family
+[    0.116846] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.161538] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.161671] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.161880] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.162771] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.164823] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.165214] MPTCP token hash table entries: 8192 (order: 6, 196608 bytes, linear)
+[    0.165753] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.166257] UDP-Lite hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.166860] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.166920] NET: Registered PF_XDP protocol family
+[    0.166945] PCI: CLS 0 bytes, default 64
+[    0.167213] Trying to unpack rootfs image as initramfs...
+[    0.174081] kvm [1]: nv: 568 coarse grained trap handlers
+[    0.174579] kvm [1]: nv: 664 fine grained trap handlers
+[    0.174908] kvm [1]: IPA Size Limit: 44 bits
+[    0.177944] kvm [1]: vgic interrupt IRQ9
+[    0.178019] kvm [1]: Hyp nVHE mode initialized successfully
+[    0.298431] Initialise system trusted keyrings
+[    0.298766] workingset: timestamp_bits=42 max_order=21 bucket_order=0
+[    0.299888] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.300078] 9p: Installing v9fs 9p2000 file system support
+[    0.330574] Key type asymmetric registered
+[    0.330607] Asymmetric key parser 'x509' registered
+[    0.330761] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.331045] io scheduler mq-deadline registered
+[    0.331060] io scheduler kyber registered
+[    0.340401] pinctrl-bcm2835 fe200000.gpio: GPIO_OUT persistence: no
+[    0.845002] Freeing initrd memory: 27888K
+[    0.848713] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.874579] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.876130] bcm2835-aux-uart fe215040.serial: there is not valid maps for state default
+[    0.876445] printk: legacy console [ttyS0] disabled
+[    0.876710] fe215040.serial: ttyS0 at MMIO 0xfe215040 (irq = 23, base_baud = 62499999) is a 16550
+[    0.876742] printk: legacy console [ttyS0] enabled
+[    2.054387] msm_serial: driver initialized
+[    2.058314] SuperH (H)SCI(F) driver initialized
+[    2.062699] STM32 USART driver initialized
+[    2.068087] iproc-rng200 fe104000.rng: hwrng registered
+[    2.078985] loop: module loaded
+[    2.083422] bcm2835-power bcm2835-power: Broadcom BCM2835 power domains driver
+[    2.091090] megasas: 07.734.00.00-rc1
+[    2.099034] tun: Universal TUN/TAP device driver, 1.6
+[    2.104378] thunder_xcv, ver 1.0
+[    2.107107] thunder_bgx, ver 1.0
+[    2.110369] nicpf, ver 1.0
+[    2.114099] e1000: Intel(R) PRO/1000 Network Driver
+[    2.118477] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.124304] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.129302] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.135317] igb: Intel(R) Gigabit Ethernet Network Driver
+[    2.140757] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    2.146437] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    2.152744] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    2.158990] sky2: driver version 1.30
+[    2.165557] usbcore: registered new interface driver usb-storage
+[    2.171192] usbcore: registered new interface driver usbserial_generic
+[    2.177694] usbserial: USB Serial support registered for generic
+[    2.184939] hv_vmbus: registering driver hyperv_keyboard
+[    2.190900] i2c_dev: i2c /dev entries driver
+[    2.198634] bcm2835-wdt bcm2835-wdt: Broadcom BCM2835 watchdog timer
+[    2.206525] sdhci: Secure Digital Host Controller Interface driver
+[    2.212240] sdhci: Copyright(c) Pierre Ossman
+[    2.217223] Synopsys Designware Multimedia Card Interface Driver
+[    2.223480] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.231703] hid: raw HID events driver (C) Jiri Kosina
+[    2.236850] usbcore: registered new interface driver usbhid
+[    2.241999] usbhid: USB HID core driver
+[    2.246449] bcm2835-mbox fe00b880.mailbox: mailbox enabled
+[    2.253656] hw perfevents: enabled with armv8_cortex_a72 PMU driver, 7 (0,8000003f) counters available
+[    2.261975] mmc1: SDHCI controller on fe300000.mmcnr [fe300000.mmcnr] using PIO
+[    2.265904] drop_monitor: Initializing network drop monitor service
+[    2.276552] NET: Registered PF_INET6 protocol family
+[    2.282153] Segment Routing with IPv6
+[    2.285305] In-situ OAM (IOAM) with IPv6
+[    2.289352] NET: Registered PF_PACKET protocol family
+[    2.294500] 9pnet: Installing 9P2000 support
+[    2.298747] Key type dns_resolver registered
+[    2.313352] registered taskstats version 1
+[    2.317284] Loading compiled-in X.509 certificates
+[    2.339363] Demotion targets for Node 0: null
+[    2.343597] Key type .fscrypt registered
+[    2.347230] Key type fscrypt-provisioning registered
+[    2.352485] ima: No TPM chip found, activating TPM-bypass!
+[    2.357813] ima: Allocated hash algorithm: sha1
+[    2.362383] ima: No architecture policies found
+[    2.368511] mmc1: new high speed SDIO card at address 0001
+[    2.370048] uart-pl011 fe201000.serial: there is not valid maps for state default
+[    2.381628] fe201000.serial: ttyAMA1 at MMIO 0xfe201000 (irq = 30, base_baud = 0) is a PL011 rev3
+[    2.390404] serial serial0: tty port ttyAMA1 registered
+[    2.400897] raspberrypi-firmware soc:firmware: Attached to firmware from 2025-04-30T13:33:39
+[    2.436187] xhci-hcd fe9c0000.xhci: xHCI Host Controller
+[    2.441035] xhci-hcd fe9c0000.xhci: new USB bus registered, assigned bus number 1
+[    2.448749] xhci-hcd fe9c0000.xhci: USB3 root hub has no ports
+[    2.454486] xhci-hcd fe9c0000.xhci: hcc params 0x0220fe65 hci version 0x110 quirks 0x0000000000000010
+[    2.463853] xhci-hcd fe9c0000.xhci: irq 31, io mem 0xfe9c0000
+[    2.470320] hub 1-0:1.0: USB hub found
+[    2.473572] hub 1-0:1.0: 1 port detected
+[    2.525445] mmc0: SDHCI controller on fe340000.mmc [fe340000.mmc] using ADMA
+[    2.568404] clk: Disabling unused clocks
+[    2.576188] PM: genpd: Disabling unused power domai[    2.589243] Freeing unused kernel memory: 4736K
+[    2.593622] Run /init as init process
+[    2.610033] systemd[1]: System time advanced to built-in epoch: Tue 2026-03-17 19:55:52 UTC
+[    2.646491] mmc0: new UHS-I speed DDR50 SDXC card at address 59b4
+[    2.725376] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    2.917903] hub 1-1:1.0: USB hub found
+[    2.921181] hub 1-1:1.0: 4 ports detected
+[    2.981786] systemd[1]: Successfully made /usr/ read-only.
+[    3.333419] systemd[1]: systemd 260.5 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP +LIBARCHIVE)
+[    3.364937] systemd[1]: Detected architecture arm64.
+[    3.369878] systemd[1]: Running in initrd.
+Booting initrd of NixOS 26.05 (Yarara) (Initrd).
+[    3.389655] systemd[1]: Initializing machine ID from random generator.
+[    3.395922] systemd[1]: Hostname set to <nixos>.
+[    3.541215] systemd[1]: Queued start job for default target Initrd Default Target.
+[    3.568368] systemd[1]: Created slice Slice /system/modprobe.
+[  OK  ] Created slice Slice /system/modprobe.
+[    3.585638] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Started Dispatch Password Requests to Console Directory Watch.
+[    3.609444] systemd[1]: Expecting device /dev/disk/by-label/NIXOS_SD...
+         Expecting device /dev/disk/by-label/NIXOS_SD...
+[    3.629427] systemd[1]: Reached target Path Units.
+[  OK  ] Reached target Path Units.
+[    3.645453] systemd[1]: Reached target Slice Units.
+[  OK  ] Reached target Slice Units.
+[    3.661416] systemd[1]: Reached target Swaps.
+[  OK  ] Reached target Swaps.
+[    3.677466] systemd[1]: Reached target Timer Units.
+[  OK  ] Reached target Timer Units.
+[    3.693717] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[  OK  ] Listening on D-Bus System Message Bus Socket.
+[    3.713703] systemd[1]: Listening on Journal Socket (/dev/log).
+[  OK  ] Listening on Journal Socket (/dev/log).
+[    3.733674] systemd[1]: Listening on Journal Sockets.
+[  OK  ] Listening on Journal Sockets.
+[    3.749642] systemd[1]: Listening on udev Control Socket.
+[  OK  ] Listening on udev Control Socket.
+[    3.765549] systemd[1]: Listening on udev Kernel Socket.
+[  OK  ] Listening on udev Kernel Socket.
+[    3.781433] systemd[1]: Reached target Socket Units.
+[  OK  ] Reached target Socket Units.
+[    3.799919] systemd[1]: Starting Create List of Static Device Nodes...
+         Starting Create List of Static Device Nodes...
+[    3.817581] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    3.830503] systemd[1]: Mounting Kernel Configuration File System...
+         Mounting Kernel Configuration File System...
+[    3.862495] systemd[1]: Starting Journal Service...
+         Starting Journal Service...
+[    3.880181] systemd[1]: Starting Load Kernel Modules...
+         Starting Load Kernel Modules...
+[    3.897589] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.909246] systemd[1]: Starting Coldplug All udev Devices...
+[    3.924941] systemd-journald[105]: Collecting audit messages is disabled.
+         Starting Coldplug All udev Devices...
+[    3.961782] systemd[1]: Finished Create List of Static Device Nodes.
+[  OK  ] Finished Create List of Static Device Nodes.
+[    3.983005] systemd[1]: Started Journal Service.
+[  OK  ] Started Journal Service.
+[    3.995399] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    4.007631] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[  OK  ] Mounted Kernel Configuration File System.
+[  OK  ] Finished Load Kernel Modules.
+         Starting Apply Kernel Variables...
+         Starting Create Static Device Nodes in /dev gracefully...
+[  OK  ] Finished Apply Kernel Variables.
+[  OK  ] Finished Create Static Device Nodes in /dev gracefully.
+         Starting Create Static Device Nodes in /dev...
+[  OK  ] Finished Create Static Device Nodes in /dev.
+[  OK  ] Reached target Preparation for Local File Systems.
+[  OK  ] Reached target Local File Systems.
+         Starting Create System Files and Directories...
+         Starting Rule-based Manager for Device Events and Files...
+[  OK  ] Finished Create System Files and Directories.
+[  OK  ] Started Rule-based Manager for Device Events and Files.
+[  OK  ] Finished Coldplug All udev Devices.
+[  OK  ] Reached target System Initialization.
+[  OK  ] Reached target Basic System.
+[    6.280482] brcm-pcie fd500000.pcie: host bridge /scb/pcie@7d500000 ranges:
+[    6.293651] brcm-pcie fd500000.pcie:      MEM 0x0600000000..0x063fffffff -> 0x00c0000000
+[    6.301505] brcm-pcie fd500000.pcie:   IB MEM 0x0000000000..0x01ffffffff -> 0x0400000000
+[    6.314849] brcm-pcie fd500000.pcie: PCI host bridge to bus 0000:00
+[    6.320776] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    6.326280] pci_bus 0000:00: root bus resource [mem 0x600000000-0x63fffffff] (bus address [0xc0000000-0xffffffff])
+[    6.343558] pci 0000:00:00.0: [14e4:2711] type 01 class 0x060400 PCIe Root Port
+[    6.356776] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    6.361373] pci 0000:00:00.0:   bridge window [mem 0x600000000-0x6000fffff]
+[    6.368495] pci 0000:00:00.0: PME# supported from D0 D3hot
+[    6.376269] pci_bus 0000:01: supply vpcie3v3 not found, using dummy regulator
+[    6.386213] pci_bus 0000:01: supply vpcie3v3aux not found, using dummy regulator
+[    6.394421] pci_bus 0000:01: supply vpcie12v not found, using dummy regulator
+[    6.449802] mmcblk0: mmc0:59b4 GE4S5 239 GiB
+[    6.458822]  mmcblk0: p1 p2
+         Starting Virtual Console Setup...
+[    6.505412] brcm-pcie fd500000.pcie: clkreq-mode set to default
+[    6.513491] brcm-pcie fd500000.pcie: link up, 5.0 GT/s PCIe x1 (SSC)
+[    6.519458] pci 0000:01:00.0: [1d97:5216] type 00 class 0x010802 PCIe Endpoint
+[    6.526772] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x00003fff 64bit]
+[    6.533259] pci 0000:01:00.0: ROM [mem 0x00000000-0x0001ffff pref]
+[    6.539711] pci 0000:01:00.0: 4.000 Gb/s available PCIe bandwidth, limited by 5.0 GT/s PCIe x1 link at 0000:00:00.0 (capable of 31.504 Gb/s with 8.0 GT/s PCIe x4 link)
+[    6.555065] pci 0000:00:00.0: bridge window [mem 0x600000000-0x6000fffff]: assigned
+[    6.562425] pci 0000:01:00.0: ROM [mem 0x600000000-0x60001ffff pref]: assigned
+[    6.569723] pci 0000:01:00.0: BAR 0 [mem 0x600020000-0x600023fff 64bit]: assigned
+[    6.577311] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    6.582328] pci 0000:00:00.0:   bridge window [mem 0x600000000-0x6000fffff]
+[    6.589355] pci_bus 0000:00: resource 4 [mem 0x600000000-0x63fffffff]
+[    6.595877] pci_bus 0000:01: resource 1 [mem 0x600000000-0x6000fffff]
+[    6.602603] pcieport 0000:00:00.0: enabling device (0000 -> 0002)
+[    6.608774] pcieport 0000:00:00.0: PME: Signaling with IRQ 33
+[    6.614757] pcieport 0000:00:00.0: AER: enabled with IRQ 33
+[  OK  ] Found device /dev/disk/by-label/NIXOS_SD.
+[    6.635091] Key type psk registered
+[  OK  ] Reached target Initrd Root Device.
+         Starting File System Check on /dev/disk/by-label/NIXOS_SD...
+[    6.675690] nvme nvme0: pci function 0000:01:00.0
+[    6.680006] nvme 0000:01:00.0: enabling device (0000 -> 0002)
+[    6.688560] nvme nvme0: D3 entry latency set to 8 seconds
+[[    6.694897] hwmon hwmon0: temp1_input not attached to any thermal zone
+  OK  ] Finished Virtual Console Setup.
+[    6.739831] nvme nvme0: allocated 64 MiB host memory buffer (16 segments).
+[  OK  ] Finished File System Check on /dev/disk/by-label/NIXOS_SD.
+         Mounting /sysroot...
+[    6.919267] EXT4-fs (mmcblk0p2): mounted filesystem 44444444-4444-4444-8888-888888888888 r/w with ordered data mode. Quota mode: none.
+[  OK  ] Mounted /sy[    6.952603] nvme nvme0: 1/0/0 default/read/poll queues
+sroot.
+[  OK  ] Reached target Init[    6.970966]  nvme0n1: p1 p2 p3
+rd Root File System.
+         Starting Find NixOS closure...
+         Starting Mountpoints Configured in the Real Root...
+[  OK  ] Finished Find NixOS closure.
+[  OK  ] Finished Mountpoints Configured in the Real Root.
+         Mounting /sysroot/run...
+[  OK  ] Mounted /sysroot/run.
+[  OK  ] Reached target Initrd File Systems.
+         Starting Create Volatile Files and Directories in the Real Root...
+[  OK  ] Finished Create Volatile Files and Directories in the Real Root.
+[  OK  ] Reached target Initrd Default Target.
+         Starting Cleaning Up and Shutting Down Daemons...
+[  OK  ] Stopped target Initrd Default Target.
+[  OK  ] Stopped target Basic System.
+[  OK  ] Stopped target Initrd Root Device.
+[  OK  ] Stopped target Path Units.
+[  OK  ] Stopped Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Stopped target Slice Units.
+[  OK  ] Stopped target Socket Units.
+[  OK  ] Stopped target System Initialization.
+[  OK  ] Stopped target Swaps.
+[  OK  ] Stopped target Timer Units.
+[  OK  ] Closed D-Bus System Message Bus Socket.
+[  OK  ] Stopped Find NixOS closure.
+[  OK  ] Stopped Apply Kernel Variables.
+[  OK  ] Stopped Load Kernel Modules.
+[  OK  ] Stopped Create Volatile Files and Directories in the Real Root.
+[  OK  ] Stopped Create System Files and Directories.
+[  OK  ] Stopped target Local File Systems.
+[  OK  ] Stopped target Preparation for Local File Systems.
+[  OK  ] Stopped Coldplug All udev Devices.
+         Stopping Rule-based Manager for Device Events and Files...
+[  OK  ] Stopped Virtual Console Setup.
+[  OK  ] Stopped Rule-based Manager for Device Events and Files.
+[  OK  ] Finished Cleaning Up and Shutting Down Daemons.
+[  OK  ] Closed udev Control Socket.
+         Starting Cleanup udev Database...
+[  OK  ] Stopped Create Static Device Nodes in /dev.
+[  OK  ] Stopped Create Static Device Nodes in /dev gracefully.
+[  OK  ] Stopped Create List of Static Device Nodes.
+[  OK  ] Finished Cleanup udev Database.
+[  OK  ] Reached target Switch Root.
+         Starting NixOS Activation...
+[  OK  ] Finished NixOS Activation.
+         Starting Switch Root...
+[FAILED] Failed to start Switch Root.
+See 'systemctl status initrd-switch-root.service' for details.
+You are in emergency mode. After logging
+Cannot open access to console, the root account is locked.
+See sulogin(8) man page for more details.
+
+Press Enter to continue.

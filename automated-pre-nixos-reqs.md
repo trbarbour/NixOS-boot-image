@@ -167,6 +167,7 @@ The system must automate the hardware setup process on new servers prior to NixO
 - The AArch64 image is the stock NixOS AArch64 SD image plus pre-nixos.
   pre-nixos must **not change the stock image's boot chain or its set of
   kernel consoles**. Their order follows R-C2. [R-P2]
+- Every build of the AArch64 image boots: its root filesystem has room (blocks and inodes) for what the first boot writes before the filesystem is grown to fill the card, and a build without that room fails. [R-P3]
 - Every platform's image builds from this repository on an x86_64 build host,
   including a Claude Code cloud session. [R-T1]
 

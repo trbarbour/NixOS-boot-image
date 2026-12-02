@@ -161,6 +161,13 @@
       aarch64System = "aarch64-linux";
       stockSdImageModules = [ "${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64-installer.nix" ];
 
+      # sdImage.preBuildCommands: nix/sd-root-headroom.sh on the root
+      # filesystem image ($root_fs), which it may replace with a grown copy.
+      sdRootHeadroomCommands = buildPkgs: ''
+        root_fs=$(PATH=${lib.makeBinPath [ buildPkgs.e2fsprogs buildPkgs.coreutils buildPkgs.gawk ]}:$PATH \
+          ${buildPkgs.bash}/bin/bash ${./nix/sd-root-headroom.sh} "$root_fs")
+      '';
+
       # Boot-image formats (design D5): the system each runs on, the stock
       # image modules, and the image attribute.
       formats = {
@@ -188,6 +195,13 @@
                 inherit (config.sdImage) populateFirmwareCommands;
                 ubootRpi4Nvme = pkgs.callPackage ./nix/uboot-rpi4-nvme.nix { };
               };
+            })
+            # #364 (task queue item 59): the stock root filesystem is shrunk to
+            # its minimum, leaving its free inodes to chance (49 at 0.33.1), and
+            # stage-1 activation and Switch Root failed before stage 2 grows
+            # it.  Grow it at build time, and fail the build without headroom.
+            ({ pkgs, ... }: {
+              sdImage.preBuildCommands = sdRootHeadroomCommands pkgs.buildPackages;
             })
           ];
           image = config: config.system.build.sdImage;
@@ -993,6 +1007,18 @@
             assert pkgs.lib.assertMsg (withConsole "display" == stock && withConsole "serial" == serialStock && ours == serialStock)
               "pre-nixos changes the stock AArch64 boot settings beyond R-C2 (R-P2): ours=${builtins.toJSON ours} stock=${builtins.toJSON stock}";
             pkgs.runCommand "stock-aarch64-boot-settings" {} ''
+              touch $out
+            '';
+          # #364: the SD image grows its root filesystem before assembly.
+          sd-root-headroom =
+            let commands = aarch64Config.config.sdImage.preBuildCommands; in
+            assert pkgs.lib.assertMsg (pkgs.lib.hasInfix "sd-root-headroom.sh" commands)
+              "the SD image does not run nix/sd-root-headroom.sh: ${commands}";
+            # The script grows sd-image.nix's decompressed root-fs.img in place
+            # and refuses a store path, which an uncompressed build would pass.
+            assert pkgs.lib.assertMsg aarch64Config.config.sdImage.compressImage
+              "nix/sd-root-headroom.sh needs sdImage.compressImage";
+            pkgs.runCommand "sd-root-headroom" {} ''
               touch $out
             '';
         };
