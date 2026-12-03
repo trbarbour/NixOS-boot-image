@@ -266,3 +266,34 @@ Closed task-queue items, kept verbatim with their full history when they leave `
         - Codex: the AArch64 machine's named CPU model cannot run under KVM, so TCG only;
         - the HBA test stalled under KVM after the initrd loaded. H2 (a regression) was refuted locally under TCG (passes, 13:35–13:43Z); H1 (mptsas1068 + KVM) was confirmed by CI with that VM on TCG.
       - Green on 7945d46 (run 13:44–14:10Z): **tier 2: 16 passed, 25 min 13 s; tier 3: 5 passed, 12 min 43 s**; tier 1 about 3 min.
+
+## Closed 2026-12-03: item 31 (left to post-install configuration; user decision)
+
+31. **Use the Waveshare CM4-POE-UPS-BOX's battery-backed RTC.** *(user request, 2026-10-24; fixes item 30 at the source)*
+    - **Facts (verified here):**
+      - Kernel 6.18.56 sets the clock from `rtc0` when it registers, even for a module driver (`drivers/rtc/class.c:433–435`).
+      - `CONFIG_RTC_HCTOSYS=y` and `CONFIG_RTC_SYSTOHC=y` (written back after NTP sync).
+      - `rtc-pcf85063`, `i2c-bcm2835` and `i2c-mux-pinctrl` are modules.
+      - Linux gets the **firmware's** device tree: U-Boot's `fdtdir` lookup fails ("Skipping fdtdir"), and the `blconfig` alias, which is only in the firmware's DT, is readable. So `config.txt` overlays apply.
+      - **But the stock firmware set (`sd-image-aarch64.nix` `populateFirmwareCommands`, reused by `nix/rpi4-nvme-firmware.nix`) copies no `overlays/` directory, so `dtoverlay=` cannot work today.**
+    - **Unverified:** the board's RTC chip and bus. Waveshare's CM4 PoE Board wiki (found by search; the UPS-BOX page was unreachable from here) says: PCF85063A on i2c-10, address 0x51, `dtparam=i2c_vc=on` and `dtoverlay=i2c-rtc,pcf85063a,i2c_csi_dsi`.
+    - **Plan:**
+      1. A manual experiment on the installed CM4: copy `i2c-rtc.dtbo` into `/boot/overlays/`, add the lines, reboot, check `/dev/rtc0`, set the RTC, reboot, and check that `who -b` is right.
+      2. Then a design debate: ship `overlays/` in the firmware set, and how a site adds `config.txt` lines (a new site setting?), traced to this request.
+    - **2026-11-12, audit:** item 30 (`uptime` wrong on a first boot) is folded in here; this item fixes it at the source.
+    - 2026-12-02 (user): on **B3**, the first boot of a fresh 0.34.0 install, `uptime` shows "up 259 days", the epoch error of item 30 (2026-03-17 to now). The user will check whether the device tree supports the onboard RTC.
+      - Suggested checks: `ls /dev/rtc*`; `dmesg | grep -i rtc`; `modprobe i2c-dev; ls /dev/i2c-*` (bus 10 needs `i2c_vc`); `i2cdetect -y 10` (PCF85063A at 0x51?).
+      - Open question: is the RTC backed by its own cell, or by the UPS's 18650 cells (B3 has none)?
+      - User, B3: `who -b` shows 2026-03-17 (item 30's cause confirmed on B3); **no `/dev/rtc`; no `i2c-10`**. The RTC's bus is not enabled in the firmware's device tree.
+      - Next, a manual and reversible step on B3: append `dtparam=i2c_vc=on` to `/boot/config.txt` (a base-DT parameter, no `overlays/` needed); reboot; `modprobe i2c-dev; ls /dev/i2c-*`; `i2cdetect -y 10` (and `-y 0`). If 0x51 answers, add the `i2c-rtc` overlay as the next experiment.
+      - **Result (user, B3, 2026-12-02), after `dtparam=i2c_vc=on` and a reboot:** `/dev/i2c-0`, `/dev/i2c-10`, `/dev/i2c-22` appear, and `i2cdetect -y 10` finds **0x51** (plus 0x0c, 0x2f, 0x43, not identified). **The PCF85063A at i2c-10/0x51 is verified on hardware** (`docs/test-reports/2026-12-02T143937Z-cm4-b3-rtc-i2cdetect.txt`).
+      - Next, with no overlay: `modprobe rtc-pcf85063`; `echo pcf85063 0x51 > /sys/bus/i2c/devices/i2c-10/new_device`; then `/dev/rtc0`, `hwclock -r`, `hwclock -w --utc` from an NTP-synced clock. Then power B3 off for a few minutes (it has no UPS cells) and read again: does the RTC keep time without the cells?
+      - User (2026-12-02): **the RTC has its own lithium backup cell.** The open question above is answered: it does not depend on the UPS cells.
+      - **Result (user, B3; `docs/test-reports/2026-12-02T145720Z-cm4-b3-rtc-driver.txt`):**
+        - `uptime` right on this second boot ("up 0:00"), as item 30 predicted.
+        - The driver works: `rtc-pcf85063` plus `new_device` gives `/dev/rtc0` (plain `hwclock -r` fails because `/dev/rtc` is another device; `--rtc=/dev/rtc0` works).
+        - At attach: `rtc rtc0: Power loss detected, invalid time` and `hctosys: unable to read the hardware clock`. The oscillator-stop flag was set: never set, most likely.
+        - About 2 min later the RTC read the right time before any `hwclock -w`. **Hypothesis:** the kernel wrote it (`CONFIG_RTC_SYSTOHC=y`, NTP-synced clock); not tested.
+        - Then `hwclock -w --utc` set it explicitly.
+      - Next: power B3 off completely for a few minutes; boot; attach the driver as above. Expect no "Power loss detected" and `hwclock --rtc=/dev/rtc0 -r` within seconds of `date -u`. Then design how the image enables it (the overlay vs a boot-time `new_device`; `i2c_vc` in `config.txt`).
+      - **Result (user, B3, 2026-12-02):** after a full power-off, the RTC kept time on its own cell, matching `date -u` to the second. **The hardware works; only its configuration is missing.** Next: the design (a design debate for the user), then implement test first.
