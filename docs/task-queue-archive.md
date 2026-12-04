@@ -248,3 +248,60 @@ Closed task-queue items, kept verbatim with their full history when they leave `
    - On the CM4 the stage-1 failure ended in "Cannot open access to console, the root account is locked", so its cause could not be read on the board.
    - User: "Yes, make the initrd emergency shell reachable." A site override was discussed; the user doubts it is worth it, since the installer's console login is passwordless anyway. Recommended: no override now; if an installer ever gets a console password, the initrd shell uses the same credential (`emergencyAccess` accepts a hash). **User, 2026-12-02: "OK, no override; go ahead with item 60 after the merge."**
    - Plan, test first: `boot.initrd.systemd.emergencyAccess = true` in the installer module (ISO and SD); a requirement in reqs §2.7; a flake check on both configurations; an AArch64 VM test booting with `rd.systemd.unit=emergency.target` that expects a root shell on serial.
+
+## Closed 2026-12-02: item 18 (done in 0.34.1, #367)
+
+18. **CI tiers 2 and 3, and the mypy ratchet.** *(user request, 2026-10-21; tier 1 is trbarbour/NixOS-boot-image#318)*
+    - 2026-10-21: #318 merged; `pre_nixos/boot_order.py` added to `[tool.mypy] files` on #317's branch.
+    - Tier 2: x86 VM tests (about 1 h), nightly or on a label.
+    - Tier 3: AArch64 image and VM tests under emulation; needs a binary cache (e.g. Cachix) to fit a 6-hour job.
+    - 2026-12-02 (after #364, which this would have caught): design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`.
+      - Probe run 46880929833: `ubuntu-24.04` has usable KVM; `ubuntu-24.04-arm` is native AArch64 without KVM; free for this public repo (billable 0 ms). So no binary cache is needed: tier 3 builds natively.
+      - User: run on image-relevant PRs and weekly, the weekly run skipping a commit a weekly run already passed; blocking.
+      - Built test first: `.github/workflows/vm.yml`, `scripts/vm_tier_gate.py`, the `aarch64` marker, `-accel kvm -accel tcg` in one `qemu_common_args` (also used by `test_installed_system_vm.py`); `tests/test_ci_vm_tiers.py`. R-Q2. 0.34.1.
+      - Local x86 VM `test_pre_nixos_vm.py` through the new harness (no KVM here, so TCG by fallback): **3 passed** (`notes/2026-12-02T124016Z-vm-run`, 12:35–12:44Z).
+      - First CI runs of the tiers (PR #367), each failure fixed test first:
+        - SD card read-only for the runner user (`zstd -d` keeps the store mode);
+        - `efi-virtio.rom` missing (`ipxe-qemu` is only recommended);
+        - Codex: the AArch64 machine's named CPU model cannot run under KVM, so TCG only;
+        - the HBA test stalled under KVM after the initrd loaded. H2 (a regression) was refuted locally under TCG (passes, 13:35–13:43Z); H1 (mptsas1068 + KVM) was confirmed by CI with that VM on TCG.
+      - Green on 7945d46 (run 13:44–14:10Z): **tier 2: 16 passed, 25 min 13 s; tier 3: 5 passed, 12 min 43 s**; tier 1 about 3 min.
+
+## Closed 2026-12-03: item 31 (left to post-install configuration; user decision)
+
+31. **Use the Waveshare CM4-POE-UPS-BOX's battery-backed RTC.** *(user request, 2026-10-24; fixes item 30 at the source)*
+    - **Facts (verified here):**
+      - Kernel 6.18.56 sets the clock from `rtc0` when it registers, even for a module driver (`drivers/rtc/class.c:433–435`).
+      - `CONFIG_RTC_HCTOSYS=y` and `CONFIG_RTC_SYSTOHC=y` (written back after NTP sync).
+      - `rtc-pcf85063`, `i2c-bcm2835` and `i2c-mux-pinctrl` are modules.
+      - Linux gets the **firmware's** device tree: U-Boot's `fdtdir` lookup fails ("Skipping fdtdir"), and the `blconfig` alias, which is only in the firmware's DT, is readable. So `config.txt` overlays apply.
+      - **But the stock firmware set (`sd-image-aarch64.nix` `populateFirmwareCommands`, reused by `nix/rpi4-nvme-firmware.nix`) copies no `overlays/` directory, so `dtoverlay=` cannot work today.**
+    - **Unverified:** the board's RTC chip and bus. Waveshare's CM4 PoE Board wiki (found by search; the UPS-BOX page was unreachable from here) says: PCF85063A on i2c-10, address 0x51, `dtparam=i2c_vc=on` and `dtoverlay=i2c-rtc,pcf85063a,i2c_csi_dsi`.
+    - **Plan:**
+      1. A manual experiment on the installed CM4: copy `i2c-rtc.dtbo` into `/boot/overlays/`, add the lines, reboot, check `/dev/rtc0`, set the RTC, reboot, and check that `who -b` is right.
+      2. Then a design debate: ship `overlays/` in the firmware set, and how a site adds `config.txt` lines (a new site setting?), traced to this request.
+    - **2026-11-12, audit:** item 30 (`uptime` wrong on a first boot) is folded in here; this item fixes it at the source.
+    - 2026-12-02 (user): on **B3**, the first boot of a fresh 0.34.0 install, `uptime` shows "up 259 days", the epoch error of item 30 (2026-03-17 to now). The user will check whether the device tree supports the onboard RTC.
+      - Suggested checks: `ls /dev/rtc*`; `dmesg | grep -i rtc`; `modprobe i2c-dev; ls /dev/i2c-*` (bus 10 needs `i2c_vc`); `i2cdetect -y 10` (PCF85063A at 0x51?).
+      - Open question: is the RTC backed by its own cell, or by the UPS's 18650 cells (B3 has none)?
+      - User, B3: `who -b` shows 2026-03-17 (item 30's cause confirmed on B3); **no `/dev/rtc`; no `i2c-10`**. The RTC's bus is not enabled in the firmware's device tree.
+      - Next, a manual and reversible step on B3: append `dtparam=i2c_vc=on` to `/boot/config.txt` (a base-DT parameter, no `overlays/` needed); reboot; `modprobe i2c-dev; ls /dev/i2c-*`; `i2cdetect -y 10` (and `-y 0`). If 0x51 answers, add the `i2c-rtc` overlay as the next experiment.
+      - **Result (user, B3, 2026-12-02), after `dtparam=i2c_vc=on` and a reboot:** `/dev/i2c-0`, `/dev/i2c-10`, `/dev/i2c-22` appear, and `i2cdetect -y 10` finds **0x51** (plus 0x0c, 0x2f, 0x43, not identified). **The PCF85063A at i2c-10/0x51 is verified on hardware** (`docs/test-reports/2026-12-02T143937Z-cm4-b3-rtc-i2cdetect.txt`).
+      - Next, with no overlay: `modprobe rtc-pcf85063`; `echo pcf85063 0x51 > /sys/bus/i2c/devices/i2c-10/new_device`; then `/dev/rtc0`, `hwclock -r`, `hwclock -w --utc` from an NTP-synced clock. Then power B3 off for a few minutes (it has no UPS cells) and read again: does the RTC keep time without the cells?
+      - User (2026-12-02): **the RTC has its own lithium backup cell.** The open question above is answered: it does not depend on the UPS cells.
+      - **Result (user, B3; `docs/test-reports/2026-12-02T145720Z-cm4-b3-rtc-driver.txt`):**
+        - `uptime` right on this second boot ("up 0:00"), as item 30 predicted.
+        - The driver works: `rtc-pcf85063` plus `new_device` gives `/dev/rtc0` (plain `hwclock -r` fails because `/dev/rtc` is another device; `--rtc=/dev/rtc0` works).
+        - At attach: `rtc rtc0: Power loss detected, invalid time` and `hctosys: unable to read the hardware clock`. The oscillator-stop flag was set: never set, most likely.
+        - About 2 min later the RTC read the right time before any `hwclock -w`. **Hypothesis:** the kernel wrote it (`CONFIG_RTC_SYSTOHC=y`, NTP-synced clock); not tested.
+        - Then `hwclock -w --utc` set it explicitly.
+      - Next: power B3 off completely for a few minutes; boot; attach the driver as above. Expect no "Power loss detected" and `hwclock --rtc=/dev/rtc0 -r` within seconds of `date -u`. Then design how the image enables it (the overlay vs a boot-time `new_device`; `i2c_vc` in `config.txt`).
+      - **Result (user, B3, 2026-12-02):** after a full power-off, the RTC kept time on its own cell, matching `date -u` to the second. **The hardware works; only its configuration is missing.** Next: the design (a design debate for the user), then implement test first.
+
+## Closed 2026-12-04: item 61 (fixed in 0.34.2)
+
+61. **The installed Pi gets the firmware's device tree by accident; make it intentional.** *(finding, 2026-12-03, user's suggestion during item 31)*
+   - `boot.loader.generic-extlinux-compatible.useGenerationDeviceTree` defaults to `true` (nixpkgs fa13731, `generic-extlinux-compatible/default.nix:41`), so extlinux has an `FDTDIR` line. `pre_nixos/templates/boot-rpi4-uboot-extlinux.nix` does not set it.
+   - On every boot U-Boot logs `Skipping fdtdir …-dtbs for failure retrieving dts` and falls back to the firmware's device tree, which carries `config.txt`'s `dtparam`/`dtoverlay` (seen in `docs/test-reports/2026-12-02T132658Z-cm4-0.34-install-serial.txt`, both boots).
+   - If the lookup ever succeeded, Linux would get the bare kernel tree, silently losing `config.txt` settings (e.g. the RTC's `i2c_vc`).
+   - Plan, test first: set it to `false` in the installed-Pi template (nixos-hardware's U-Boot mode does the same, `mkDefault false`). The flake check `installed-rpi-boot-loader` asserts it, and the rendered extlinux has no `FDTDIR`. The installer SD image stays stock (R-P2). Version patch.

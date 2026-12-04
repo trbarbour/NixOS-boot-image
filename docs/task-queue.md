@@ -1,6 +1,6 @@
 # Task Queue
 
-_Last updated: 2026-12-02T04-35Z_
+_Last updated: 2026-12-02T14-15Z_
 
 ## Rules
 - **CI minutes (user decision, 2026-11-11):** record-keeping commits (notes, the task queue, VM run logs) go out with the next code push. When one must come after the last code push of a PR, its commit message carries `[skip ci]`. Not before the PR is opened: CI runs only for pull requests (and pushes to `main`), so the PR's first run would land on a `[skip ci]` head and be skipped (2026-11-11, item 52). Never write the skip marker in any other commit message, not even to describe this rule: GitHub matches it anywhere in the head commit's message. Commit d5e1bb0's subject quoted it and suppressed all of PR #353's CI, even after a close and reopen (2026-11-12). Most of #352's CI runs came from record-keeping pushes, and the account's free Actions minutes ran out.
@@ -18,6 +18,11 @@ _Last updated: 2026-12-02T04-35Z_
 13. **Firmware updates on the installed Pi.** *(follow-up, plan item 8 design D2)*
     - The firmware and U-Boot on `/boot` are written once, at install, as on the stock SD card.
     - Decide whether `nixos-rebuild` should refresh them.
+    - 2026-12-03 (user pointed out; verified in nixos-hardware 274a526, 2026-12-01, `raspberry-pi/common/firmware.nix`, `config-txt.nix`):
+      - `hardware.raspberry-pi.configtxt` renders `config.txt` from `settings` and `deviceTreeOverlays`, with tests.
+      - `hardware.raspberry-pi.firmware.enable` rewrites the firmware partition on every switch: device trees, the vendor `overlays/`, GPU boot code, optionally U-Boot, and `config.txt`.
+      - So this item could be answered by having the generated configuration use that module. To check for our layout: `firmware.path = "/boot"` (ours), and our NVMe U-Boot is `u-boot-rpi4.bin`, while the module copies `u-boot.bin` from `firmware.uboot.package`.
+      - It would also make board settings (item 31's RTC, item 23's `avoid_warnings=1`) declarative after install.
 
 15. **`nix-collect-garbage` deletes unrooted experiment builds.** *(anomaly, 2026-10-19)*
     - The GC before the 0.18.1 regression deleted the NVMe U-Boot just built, which cost 17 minutes to rebuild.
@@ -30,22 +35,6 @@ _Last updated: 2026-12-02T04-35Z_
 
 17. **Report a second installer boot after a successful install (AArch64 item 9b).** *(plan §3.9)*
     - When the installer boots again on a board that already has an installed system, say on serial and in the TUI that the boot order is the likely cause.
-
-18. **CI tiers 2 and 3, and the mypy ratchet.** *(user request, 2026-10-21; tier 1 is trbarbour/NixOS-boot-image#318)*
-    - 2026-10-21: #318 merged; `pre_nixos/boot_order.py` added to `[tool.mypy] files` on #317's branch.
-    - Tier 2: x86 VM tests (about 1 h), nightly or on a label.
-    - Tier 3: AArch64 image and VM tests under emulation; needs a binary cache (e.g. Cachix) to fit a 6-hour job.
-    - 2026-12-02 (after #364, which this would have caught): design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`.
-      - Probe run 46880929833: `ubuntu-24.04` has usable KVM; `ubuntu-24.04-arm` is native AArch64 without KVM; free for this public repo (billable 0 ms). So no binary cache is needed: tier 3 builds natively.
-      - User: run on image-relevant PRs and weekly, the weekly run skipping a commit a weekly run already passed; blocking.
-      - Built test first: `.github/workflows/vm.yml`, `scripts/vm_tier_gate.py`, the `aarch64` marker, `-accel kvm -accel tcg` in one `qemu_common_args` (also used by `test_installed_system_vm.py`); `tests/test_ci_vm_tiers.py`. R-Q2. 0.34.1.
-      - Local x86 VM `test_pre_nixos_vm.py` through the new harness (no KVM here, so TCG by fallback): **3 passed** (`notes/2026-12-02T124016Z-vm-run`, 12:35–12:44Z).
-      - First CI runs of the tiers (PR #367), each failure fixed test first:
-        - SD card read-only for the runner user (`zstd -d` keeps the store mode);
-        - `efi-virtio.rom` missing (`ipxe-qemu` is only recommended);
-        - Codex: the AArch64 machine's named CPU model cannot run under KVM, so TCG only;
-        - the HBA test stalled under KVM after the initrd loaded. H2 (a regression) was refuted locally under TCG (passes, 13:35–13:43Z); H1 (mptsas1068 + KVM) was confirmed by CI with that VM on TCG.
-      - Green on 7945d46 (run 13:44–14:10Z): **tier 2: 16 passed, 25 min 13 s; tier 3: 5 passed, 12 min 43 s**; tier 1 about 3 min.
 
 20. **CMA pool exhausted on the CM4 during provisioning.** *(anomaly, 2026-10-22, item 10 attempt 1)*
     - `cma: __cma_alloc: linux,cma: alloc failed, req-size: 256 pages` (also 512 pages), with 176 of 16384 pages free.
@@ -178,24 +167,6 @@ _Last updated: 2026-12-02T04-35Z_
     - Without `CONFIG_BOOTSTD_FULL`, `bootflow scan` takes no flags or label. To boot the SD card when NVMe holds a system, the user had to run `setenv boot_targets mmc0; bootflow scan`.
     - Consider enabling `CONFIG_BOOTSTD_FULL` in `nix/uboot-rpi4-nvme.nix` (size and boot-time cost to check), and document the recovery path.
 
-31. **Use the Waveshare CM4-POE-UPS-BOX's battery-backed RTC.** *(user request, 2026-10-24; fixes item 30 at the source)*
-    - **Facts (verified here):**
-      - Kernel 6.18.56 sets the clock from `rtc0` when it registers, even for a module driver (`drivers/rtc/class.c:433–435`).
-      - `CONFIG_RTC_HCTOSYS=y` and `CONFIG_RTC_SYSTOHC=y` (written back after NTP sync).
-      - `rtc-pcf85063`, `i2c-bcm2835` and `i2c-mux-pinctrl` are modules.
-      - Linux gets the **firmware's** device tree: U-Boot's `fdtdir` lookup fails ("Skipping fdtdir"), and the `blconfig` alias, which is only in the firmware's DT, is readable. So `config.txt` overlays apply.
-      - **But the stock firmware set (`sd-image-aarch64.nix` `populateFirmwareCommands`, reused by `nix/rpi4-nvme-firmware.nix`) copies no `overlays/` directory, so `dtoverlay=` cannot work today.**
-    - **Unverified:** the board's RTC chip and bus. Waveshare's CM4 PoE Board wiki (found by search; the UPS-BOX page was unreachable from here) says: PCF85063A on i2c-10, address 0x51, `dtparam=i2c_vc=on` and `dtoverlay=i2c-rtc,pcf85063a,i2c_csi_dsi`.
-    - **Plan:**
-      1. A manual experiment on the installed CM4: copy `i2c-rtc.dtbo` into `/boot/overlays/`, add the lines, reboot, check `/dev/rtc0`, set the RTC, reboot, and check that `who -b` is right.
-      2. Then a design debate: ship `overlays/` in the firmware set, and how a site adds `config.txt` lines (a new site setting?), traced to this request.
-    - **2026-11-12, audit:** item 30 (`uptime` wrong on a first boot) is folded in here; this item fixes it at the source.
-    - 2026-12-02 (user): on **B3**, the first boot of a fresh 0.34.0 install, `uptime` shows "up 259 days", the epoch error of item 30 (2026-03-17 to now). The user will check whether the device tree supports the onboard RTC.
-      - Suggested checks: `ls /dev/rtc*`; `dmesg | grep -i rtc`; `modprobe i2c-dev; ls /dev/i2c-*` (bus 10 needs `i2c_vc`); `i2cdetect -y 10` (PCF85063A at 0x51?).
-      - Open question: is the RTC backed by its own cell, or by the UPS's 18650 cells (B3 has none)?
-      - User, B3: `who -b` shows 2026-03-17 (item 30's cause confirmed on B3); **no `/dev/rtc`; no `i2c-10`**. The RTC's bus is not enabled in the firmware's device tree.
-      - Next, a manual and reversible step on B3: append `dtparam=i2c_vc=on` to `/boot/config.txt` (a base-DT parameter, no `overlays/` needed); reboot; `modprobe i2c-dev; ls /dev/i2c-*`; `i2cdetect -y 10` (and `-y 0`). If 0x51 answers, add the `i2c-rtc` overlay as the next experiment.
-
 32. **The installed system's generation limit does not follow its ESP size.** *(gap, 2026-10-30, found while doing R-B3)*
     - The ESP is now 1 to 4 GiB (R-B3), at about 200 MB per generation. extlinux keeps 20 generations by default, which overflows a 1 GiB ESP; systemd-boot (x86) has no default limit at all. A full `/boot` makes `nixos-rebuild switch` fail.
     - Consider writing `boot.loader.{systemd-boot,generic-extlinux-compatible}.configurationLimit` into the generated configuration, derived from the planned ESP size. Needs a design debate (fixed headroom per generation vs. measured closure; what happens when a kernel grows).
@@ -231,6 +202,13 @@ _Last updated: 2026-12-02T04-35Z_
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
+- 2026-12-04T00-58Z - Item 61 fixed (0.34.2): the installed Pi sets `useGenerationDeviceTree = false`, so `extlinux.conf` has no `FDTDIR` and U-Boot keeps the firmware's device tree (with `config.txt`'s settings) on purpose, not because its fdtdir lookup fails. Test first: flake check `installed-rpi-boot-loader` failed (`generationDeviceTree: true`), then passed. Design §7.6.1 (v0.46).
+- 2026-12-03 - Item 31 closed (user decision): the RTC is left to post-install configuration. Verified on CM4 B3: PCF85063A at i2c-10/0x51 (after `dtparam=i2c_vc=on`), own lithium cell, keeps time across a power-off to the second; `rtc-pcf85063` plus `new_device` works. Route after install: nixos-hardware's `hardware.raspberry-pi.configtxt` (item 13). New item 61 from the same discussion. Full text in `docs/task-queue-archive.md`.
+- 2026-12-02T14-15Z - Item 18 done (0.34.1), merged in trbarbour/NixOS-boot-image#367 (all CI green, Codex clean after re-review): CI tiers 2 and 3.
+  - Tier 2 runs the x86 VM tests under KVM on `ubuntu-24.04` (16 tests, 25 min). Tier 3 builds the AArch64 SD image natively on `ubuntu-24.04-arm` and runs its VM tests (5 tests, 13 min).
+  - When: image-relevant PRs, and weekly on `main`, skipping a commit a weekly run already passed. Blocking. Free (public repo); no binary cache needed.
+  - Requirement R-Q2; design `plans/2026-12-02T122632Z-ci-tiers-2-3-design.md`; full history in `docs/task-queue-archive.md`.
+  - The mypy part of the item ("the ratchet") continues as before: `[tool.mypy] files` lists every clean `pre_nixos/` module, plus `scripts/` and `tests/vm/` whole (item 7).
 - 2026-12-02T13-46Z - **User's CM4 install with 0.34.0** (`docs/test-reports/2026-12-02T132658Z-cm4-0.34-install.md`): the SD installer booted past Switch Root, so **#364 is confirmed fixed on hardware**. The auto-install completed (13:26:58Z) and the installed system booted from NVMe to a serial login with a LAN address.
   - User's question: the EEPROM's `order` field lists the modes not yet tried, so the effective `BOOT_ORDER` is `0xf2516` (NVMe first).
   - The 2026-10-24 acceptance report had misread it as `0xf251`; a dated correction is appended there. `pre_nixos/boot_order.py` reads the EEPROM configuration, not the log.

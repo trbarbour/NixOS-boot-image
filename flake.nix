@@ -688,10 +688,18 @@
                     grub = config.boot.loader.grub.enable;
                     systemdBoot = config.boot.loader.systemd-boot.enable;
                     extlinux = config.boot.loader.generic-extlinux-compatible.enable;
+                    # Item 61: no FDTDIR line, so U-Boot keeps the firmware's
+                    # device tree, which carries config.txt's dtparam and
+                    # dtoverlay.  Until now that held only because U-Boot's
+                    # fdtdir lookup failed ("Skipping fdtdir ... failure
+                    # retrieving dts").  false makes nixpkgs pass -r to the
+                    # extlinux builder, which then writes no FDT/FDTDIR line
+                    # (generic-extlinux-compatible, nixpkgs fa13731).
+                    generationDeviceTree = config.boot.loader.generic-extlinux-compatible.useGenerationDeviceTree;
                   };
                 in
                 assert pkgs.lib.assertMsg
-                  (loader == { grub = false; systemdBoot = false; extlinux = true; })
+                  (loader == { grub = false; systemdBoot = false; extlinux = true; generationDeviceTree = false; })
                   "${variant}: installed Pi loader is ${builtins.toJSON loader}";
                 builtins.seq config.system.build.toplevel.drvPath true;
             in

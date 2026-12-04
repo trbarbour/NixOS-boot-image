@@ -1,0 +1,101 @@
+[root@nixos:~]# uptime
+ 14:34:02  up   0:00,  1 user,  load average: 0.29, 0.08, 0.03
+
+[root@nixos:~]# modprobe i2c-dev; ls /dev/i2c-*
+/dev/i2c-0  /dev/i2c-10  /dev/i2c-22
+
+[root@nixos:~]# nix-shell -p i2c-tools --run 'sudo i2cdetect -y 10'
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- 0c -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 2f
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- 43 -- -- -- -- -- -- -- -- -- -- -- --
+50: -- 51 -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+
+[root@nixos:~]# modprobe rtc-pcf85063
+
+[root@nixos:~]# echo pcf85063 0x51 | sudo tee /sys/bus/i2c/devices/i2c-10/new_device
+pcf85063 0x51
+
+[root@nixos:~]# ls /dev/rtc*; dmesg | tail -3
+/dev/rtc  /dev/rtc0
+[  905.403291] rtc rtc0: Power loss detected, invalid time
+[  905.403301] rtc-pcf85063 10-0051: hctosys: unable to read the hardware clock
+[  905.409982] i2c i2c-10: new_device: Instantiated device pcf85063 at 0x51
+
+[root@nixos:~]# hwclock -r
+hwclock: ioctl(RTC_RD_NAME) to /dev/rtc to read the time failed: Invalid argument
+
+[root@nixos:~]# ls /dev/rtc
+rtc   rtc0
+
+[root@nixos:~]# ls /dev/rtc0
+/dev/rtc0
+
+[root@nixos:~]# hwclock --rtc=/dev/rtc0 -r
+2026-12-02 14:51:30.538856+00:00
+
+[root@nixos:~]# timedatectl
+               Local time: Wed 2026-12-02 14:51:53 UTC
+           Universal time: Wed 2026-12-02 14:51:53 UTC
+                 RTC time: Wed 2026-12-02 14:51:53
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+[root@nixos:~]# timedatectl
+               Local time: Wed 2026-12-02 14:52:16 UTC
+           Universal time: Wed 2026-12-02 14:52:16 UTC
+                 RTC time: Wed 2026-12-02 14:52:17
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+[root@nixos:~]# timedatectl
+               Local time: Wed 2026-12-02 14:52:22 UTC
+           Universal time: Wed 2026-12-02 14:52:22 UTC
+                 RTC time: Wed 2026-12-02 14:52:23
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+[root@nixos:~]# timedatectl; hwclock --rtc=/dev/rtc0 -r
+               Local time: Wed 2026-12-02 14:52:35 UTC
+           Universal time: Wed 2026-12-02 14:52:35 UTC
+                 RTC time: Wed 2026-12-02 14:52:36
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+2026-12-02 14:52:36.498537+00:00
+
+[root@nixos:~]# timedatectl; hwclock --rtc=/dev/rtc0 -r
+               Local time: Wed 2026-12-02 14:52:41 UTC
+           Universal time: Wed 2026-12-02 14:52:41 UTC
+                 RTC time: Wed 2026-12-02 14:52:42
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+2026-12-02 14:52:42.138607+00:00
+
+[root@nixos:~]# hwclock -w --utc; sudo hwclock -r
+2026-12-02 14:53:01.533204+00:00
+
+[root@nixos:~]# timedatectl; hwclock --rtc=/dev/rtc0 -r
+               Local time: Wed 2026-12-02 14:53:04 UTC
+           Universal time: Wed 2026-12-02 14:53:04 UTC
+                 RTC time: Wed 2026-12-02 14:53:04
+                Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+2026-12-02 14:53:04.987610+00:00
+
+[root@nixos:~]#
