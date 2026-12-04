@@ -188,3 +188,6 @@
 
 ### v0.45 — 2026-12-02
 - §7.8.3 (new): the installers' initrd emergency shell is reachable on the console without a password; the SD installer's was locked (R-A4, task queue item 60, #364).
+
+### v0.46 — 2026-12-04
+- §7.6.1: the installed Pi keeps the firmware's device tree on purpose (`useGenerationDeviceTree = false`, no `FDTDIR`); before, only a failing fdtdir lookup kept it (task queue item 61).

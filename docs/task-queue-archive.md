@@ -297,3 +297,11 @@ Closed task-queue items, kept verbatim with their full history when they leave `
         - Then `hwclock -w --utc` set it explicitly.
       - Next: power B3 off completely for a few minutes; boot; attach the driver as above. Expect no "Power loss detected" and `hwclock --rtc=/dev/rtc0 -r` within seconds of `date -u`. Then design how the image enables it (the overlay vs a boot-time `new_device`; `i2c_vc` in `config.txt`).
       - **Result (user, B3, 2026-12-02):** after a full power-off, the RTC kept time on its own cell, matching `date -u` to the second. **The hardware works; only its configuration is missing.** Next: the design (a design debate for the user), then implement test first.
+
+## Closed 2026-12-04: item 61 (fixed in 0.34.2)
+
+61. **The installed Pi gets the firmware's device tree by accident; make it intentional.** *(finding, 2026-12-03, user's suggestion during item 31)*
+   - `boot.loader.generic-extlinux-compatible.useGenerationDeviceTree` defaults to `true` (nixpkgs fa13731, `generic-extlinux-compatible/default.nix:41`), so extlinux has an `FDTDIR` line. `pre_nixos/templates/boot-rpi4-uboot-extlinux.nix` does not set it.
+   - On every boot U-Boot logs `Skipping fdtdir …-dtbs for failure retrieving dts` and falls back to the firmware's device tree, which carries `config.txt`'s `dtparam`/`dtoverlay` (seen in `docs/test-reports/2026-12-02T132658Z-cm4-0.34-install-serial.txt`, both boots).
+   - If the lookup ever succeeded, Linux would get the bare kernel tree, silently losing `config.txt` settings (e.g. the RTC's `i2c_vc`).
+   - Plan, test first: set it to `false` in the installed-Pi template (nixos-hardware's U-Boot mode does the same, `mkDefault false`). The flake check `installed-rpi-boot-loader` asserts it, and the rendered extlinux has no `FDTDIR`. The installer SD image stays stock (R-P2). Version patch.

@@ -1,6 +1,6 @@
 # Automated Pre-NixOS Setup — Design (per Design-Debate Template)
 
-**Doc status:** Draft v0.45
+**Doc status:** Draft v0.46
 **Date:** 2026-10-30 (UTC)
 **Author:** ChatGPT  
 **Based on:** `generic-debate-design-prompt-template.md` → applied to `automated-pre-nixos-setup.md` requirements
@@ -174,6 +174,7 @@ Provision bare-metal servers to a **known, repeatable disk + network baseline** 
 - **Chain:** EEPROM (`BOOT_ORDER`, NVMe first) → stock `start4.elf`/`config.txt` → **NVMe-capable U-Boot** → `bootflow scan` (`nvme` first) → `/boot/extlinux/extlinux.conf` → NixOS kernel/initrd (md + LVM root).
 - **Why a modified U-Boot:** nixpkgs' `ubootRaspberryPi4_64bit` has no NVMe driver and scans `mmc` first, so it would boot the SD card. Ours (`nix/uboot-rpi4-nvme.nix`) adds only `CONFIG_NVME_PCI=y` and puts `nvme` first in `boot_targets`.
 - **Layout:** unchanged from x86. Partition 1 is a vfat (EF00) on `/boot`, sized as in §7.3 (R-B3), and it holds the firmware files beside `extlinux/` and `nixos/`.
+- **Device tree:** the firmware's, which carries `config.txt`'s `dtparam`/`dtoverlay`. The installed system sets `boot.loader.generic-extlinux-compatible.useGenerationDeviceTree = false`, so `extlinux.conf` has no `FDTDIR` line and U-Boot keeps the firmware's tree (task queue item 61). Before 0.34.2 this held only because U-Boot's fdtdir lookup failed on every boot.
 - **Firmware files:** built by `nix/rpi4-nvme-firmware.nix`, which runs the stock `sdImage.populateFirmwareCommands` and then swaps in our U-Boot.
   - pre-nixos copies them to `/mnt/boot` after disko and before `nixos-install`.
   - For a manual install, run `pre-nixos-install-boot-files`.

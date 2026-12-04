@@ -196,18 +196,13 @@ _Last updated: 2026-12-02T14-15Z_
         - Remaining: the end-to-end install VM test (item 12), the hardware test on the user's old machines (U1 `pmbr_boot`), and syncing the other boot disks' ESPs (D3 (b)).
     - **2026-11-12, audit:** done apart from one point. The guard (0.23.1) and full BIOS support (0.24.0) are in; the end-to-end install is covered on x86 BIOS (item 12, `tests/vm/test_installed_system_vm.py`); the user's BIOS PC has been installed. **Remaining:** keep the other boot disks' ESPs in sync (plan D3 (b)), so the machine still boots if the first disk fails.
 
-61. **The installed Pi gets the firmware's device tree by accident; make it intentional.** *(finding, 2026-12-03, user's suggestion during item 31)*
-   - `boot.loader.generic-extlinux-compatible.useGenerationDeviceTree` defaults to `true` (nixpkgs fa13731, `generic-extlinux-compatible/default.nix:41`), so extlinux has an `FDTDIR` line. `pre_nixos/templates/boot-rpi4-uboot-extlinux.nix` does not set it.
-   - On every boot U-Boot logs `Skipping fdtdir …-dtbs for failure retrieving dts` and falls back to the firmware's device tree, which carries `config.txt`'s `dtparam`/`dtoverlay` (seen in `docs/test-reports/2026-12-02T132658Z-cm4-0.34-install-serial.txt`, both boots).
-   - If the lookup ever succeeded, Linux would get the bare kernel tree, silently losing `config.txt` settings (e.g. the RTC's `i2c_vc`).
-   - Plan, test first: set it to `false` in the installed-Pi template (nixos-hardware's U-Boot mode does the same, `mkDefault false`). The flake check `installed-rpi-boot-loader` asserts it, and the rendered extlinux has no `FDTDIR`. The installer SD image stays stock (R-P2). Version patch.
-
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
     - Evidence: the controller is present (`pci 0000:00:04.0: [1000:0054]`), and `modules.alias` maps `pci:v00001000d00000054` to `mptsas`. `modprobe -n -v mptsas` resolves, and `systemd-udev-trigger` ran, yet the driver is unbound and nothing is loaded.
     - On the user's PC (SAS1068E, 1000:0058, 0.27.0 image), stage 2 did load it.
     - Unknown why. Next: `udevadm test /sys/bus/pci/devices/0000:00:04.0` and udevd's debug log in the VM. Since item 48 the driver is in the initrd, so this no longer affects that controller.
 
 ## Recently Completed
+- 2026-12-04T00-58Z - Item 61 fixed (0.34.2): the installed Pi sets `useGenerationDeviceTree = false`, so `extlinux.conf` has no `FDTDIR` and U-Boot keeps the firmware's device tree (with `config.txt`'s settings) on purpose, not because its fdtdir lookup fails. Test first: flake check `installed-rpi-boot-loader` failed (`generationDeviceTree: true`), then passed. Design §7.6.1 (v0.46).
 - 2026-12-03 - Item 31 closed (user decision): the RTC is left to post-install configuration. Verified on CM4 B3: PCF85063A at i2c-10/0x51 (after `dtparam=i2c_vc=on`), own lithium cell, keeps time across a power-off to the second; `rtc-pcf85063` plus `new_device` works. Route after install: nixos-hardware's `hardware.raspberry-pi.configtxt` (item 13). New item 61 from the same discussion. Full text in `docs/task-queue-archive.md`.
 - 2026-12-02T14-15Z - Item 18 done (0.34.1), merged in trbarbour/NixOS-boot-image#367 (all CI green, Codex clean after re-review): CI tiers 2 and 3.
   - Tier 2 runs the x86 VM tests under KVM on `ubuntu-24.04` (16 tests, 25 min). Tier 3 builds the AArch64 SD image natively on `ubuntu-24.04-arm` and runs its VM tests (5 tests, 13 min).
