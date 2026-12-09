@@ -31,6 +31,9 @@ ubootRaspberryPi4_64bit.overrideAttrs (old: {
     CONFIG_NVME_PCI=y
   '';
   # E9b-3 (2026-10-20, #316): reads must be translated like admin commands.
+  # Upstream: the bug is 09b1c0f98c0b's, still in v2026.10 and `next`
+  # (2026-12-04); a format-patch for the list is in docs/upstream/ (task queue
+  # item 62).  Drop this patch once a nixpkgs U-Boot includes the fix.
   patches = (old.patches or [ ]) ++ [ ./patches/uboot-nvme-rw-dma-translation.patch ];
   postPatch = old.postPatch + ''
     substituteInPlace board/raspberrypi/rpi/rpi.env \
