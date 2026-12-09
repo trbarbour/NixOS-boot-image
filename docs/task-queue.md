@@ -200,6 +200,7 @@ _Last updated: 2026-12-02T14-15Z_
    - Prepared: `docs/upstream/2026-12-09T135929Z-u-boot-nvme-rw-translation.patch` (on `next` e82ab63cb18f, with `Fixes: 09b1c0f98c0b`) and instructions in `docs/upstream/2026-12-09T135929Z-u-boot-nvme-rw-translation.md`.
    - The bug is still in v2026.10 and in `next` (2026-12-04). Whether a fix is already pending on the list is unchecked (lore and patchwork unreachable here).
    - The user sends it: authorship and `Signed-off-by` (DCO) are theirs.
+   - 2026-12-09: the prepared patch and instructions merged in trbarbour/NixOS-boot-image#369 (CI green incl. VM tiers, Codex clean). **Next step is the user's: send it to the list.**
    - After it lands in a nixpkgs U-Boot, drop `nix/patches/uboot-nvme-rw-dma-translation.patch` (and reconsider the v2026.10 pin in `nix/uboot-rpi4-nvme.nix`).
 
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
