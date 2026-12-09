@@ -1,0 +1,44 @@
+From f87edc53384c06155b638755af12e37b9dd8a72c Mon Sep 17 00:00:00 2001
+From: AUTHOR NAME <author@example.invalid>
+Date: Wed, 9 Dec 2026 13:59:03 +0000
+Subject: [PATCH] nvme: translate read/write buffers through the controller
+
+Commit 09b1c0f98c0b ("nvme: Fix missing address translation for PCIe
+inbound access") translates every DMA address through the NVMe
+controller device, dev->udev, except the I/O buffer in nvme_blk_rw(),
+which it translates through udev, the block (namespace) device.  The
+block device has no dma-ranges, so dev_phys_to_bus() on it is the
+identity, and reads and writes DMA to the untranslated address behind a
+bridge with a non-zero inbound offset.
+
+On a Raspberry Pi CM4 (BCM2711) the firmware passes pcie0
+
+  dma-ranges = <0x02000000 0x4 0x0  0x0 0x0  0x2 0x0>;
+
+(PCIe bus address 0x4_0000_0000 is CPU address 0).  Admin commands
+work, so the controller probes and "nvme scan" finds the namespace,
+but "nvme read" reports success while the destination buffer is
+unchanged, and "part list" finds no partition table.  With this
+change the CM4 reads its NVMe disk and boots from it.
+
+Fixes: 09b1c0f98c0b ("nvme: Fix missing address translation for PCIe inbound access")
+---
+ drivers/nvme/nvme.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/nvme/nvme.c b/drivers/nvme/nvme.c
+index c815a96713..382be7ec20 100644
+--- a/drivers/nvme/nvme.c
++++ b/drivers/nvme/nvme.c
+@@ -750,7 +750,7 @@ static ulong nvme_blk_rw(struct udevice *udev, lbaint_t blknr,
+ 	u64 prp2;
+ 	u64 total_len = blkcnt << desc->log2blksz;
+ 	u64 temp_len = total_len;
+-	uintptr_t dma_addr = dev_phys_to_bus(udev, (uintptr_t)buffer);
++	uintptr_t dma_addr = dev_phys_to_bus(dev->udev, (uintptr_t)buffer);
+ 
+ 	u64 slba = blknr;
+ 	u16 lbas = 1 << (dev->max_transfer_shift - ns->lba_shift);
+-- 
+2.43.0
+

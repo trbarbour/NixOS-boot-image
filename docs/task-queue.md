@@ -196,6 +196,12 @@ _Last updated: 2026-12-02T14-15Z_
         - Remaining: the end-to-end install VM test (item 12), the hardware test on the user's old machines (U1 `pmbr_boot`), and syncing the other boot disks' ESPs (D3 (b)).
     - **2026-11-12, audit:** done apart from one point. The guard (0.23.1) and full BIOS support (0.24.0) are in; the end-to-end install is covered on x86 BIOS (item 12, `tests/vm/test_installed_system_vm.py`); the user's BIOS PC has been installed. **Remaining:** keep the other boot disks' ESPs in sync (plan D3 (b)), so the machine still boots if the first disk fails.
 
+62. **Send the U-Boot NVMe read/write translation fix upstream.** *(user request, 2026-12-09)*
+   - Prepared: `docs/upstream/2026-12-09T135929Z-u-boot-nvme-rw-translation.patch` (on `next` e82ab63cb18f, with `Fixes: 09b1c0f98c0b`) and instructions in `docs/upstream/2026-12-09T135929Z-u-boot-nvme-rw-translation.md`.
+   - The bug is still in v2026.10 and in `next` (2026-12-04). Whether a fix is already pending on the list is unchecked (lore and patchwork unreachable here).
+   - The user sends it: authorship and `Signed-off-by` (DCO) are theirs.
+   - After it lands in a nixpkgs U-Boot, drop `nix/patches/uboot-nvme-rw-dma-translation.patch` (and reconsider the v2026.10 pin in `nix/uboot-rpi4-nvme.nix`).
+
 51. **In the VM, stage 2's udev does not auto-load `mptsas` for QEMU's `mptsas1068`** *(anomaly, 2026-11-11, item 48)*.
     - Evidence: the controller is present (`pci 0000:00:04.0: [1000:0054]`), and `modules.alias` maps `pci:v00001000d00000054` to `mptsas`. `modprobe -n -v mptsas` resolves, and `systemd-udev-trigger` ran, yet the driver is unbound and nothing is loaded.
     - On the user's PC (SAS1068E, 1000:0058, 0.27.0 image), stage 2 did load it.
